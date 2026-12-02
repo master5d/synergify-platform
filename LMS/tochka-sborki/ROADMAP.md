@@ -181,7 +181,7 @@
 - Hooks — автоматизация событий PreToolUse / PostToolUse / Stop
 - Superpowers workflow: Brainstorm → Plan → Execute → Verify
 
-**Инструменты:** MCP-серверы (github, stitch, chrome-devtools, vercel), Skills repo, hooks config
+**Инструменты:** MCP-серверы (github, stitch, chrome-devtools), Skills repo, hooks config
 
 **Проекты:**
 - Подключённый MCP-сервер и реальный use case
