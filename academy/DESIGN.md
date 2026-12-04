@@ -46,4 +46,4 @@ rationale: 'Смена ДНК 2026-08-07: владелец принял диза
 
 ## Доктрина
 
-- `C:\telo\Efforts\Ongoing\NAUTILUS\core\desops\doctrine\INDEX.md`
+- `C:\telo\🧭-NAUTILUS\core\desops\doctrine\INDEX.md`
