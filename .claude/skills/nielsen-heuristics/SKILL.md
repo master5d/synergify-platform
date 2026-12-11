@@ -94,6 +94,8 @@ Findings are always **grouped by heuristic** with a **max-severity rollup**, fol
 
 Select the format from the user's request; if ambiguous and they only said "report", default to `markdown`.
 
+Under **Verification**, give each of the ten heuristics a coverage status and point to the screen, state, or transition reviewed. For any transition unavailable in the provided mode, write `not observed` and name the missing interaction. Evaluate screenshots only for the states shown.
+
 ## Verdict (scoped — never "ready to ship")
 
 A single evaluator finds only ~1/3 of usability problems (Nielsen); 3–5 evaluators are recommended for confidence. The verdict must carry this caveat and use these defined levels (evaluation mode):
