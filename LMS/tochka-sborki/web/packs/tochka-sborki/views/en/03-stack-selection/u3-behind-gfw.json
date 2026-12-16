@@ -5,7 +5,7 @@
   "unit": "u3-behind-gfw",
   "locale": "en",
   "title": "Behind a censorship firewall: no VPN",
-  "sourceHash": "sha256:71a124a6522a0f44f60eb807068bec7acf654c3f7a53952d0e0ff777c44102c9",
+  "sourceHash": "sha256:34f2b87a9e1666559da4f5c9f24fb1fe9961fdbca2aae803bd9184d5e4ba1895",
   "outline": [
     {
       "heading": "Access map",
@@ -30,7 +30,17 @@
           "heading": "Russia",
           "points": [
             {
-              "text": "Claude, OpenAI, and Gemini (AI Studio) are closed to Russia by the companies themselves: they don't serve users in Russia, and a VPN doesn't change that — signing in through a VPN breaks their terms, and accounts get banned.",
+              "text": "Russia is absent from the supported regions lists for Claude, ChatGPT and the OpenAI API, and Google AI Studio and the Gemini API.",
+              "origin": "extract"
+            }
+          ],
+          "children": []
+        },
+        {
+          "heading": "How to choose a route before paying",
+          "points": [
+            {
+              "text": "If the provider doesn't support your region, check your backup before signing up or paying.",
               "origin": "extract"
             }
           ],
@@ -127,12 +137,6 @@
       {
         "sourceHash": "sha256:e7803d424079a7eba8411a6e3f30ba67f1a6c6eb6ba94171478dd8a904271bed",
         "verbatim": "near-identical"
-      },
-      {
-        "sourceHash": "sha256:dc9df0f5a4725806fd57c3ff0540e8c2931a29941982c73d2df527502638fe51",
-        "points": [
-          "Claude, OpenAI, and Gemini (AI Studio) are closed to Russia; signing in through a VPN breaks their terms and leads to banned accounts."
-        ]
       },
       {
         "sourceHash": "sha256:79e982204507ba9b0e543e9b6e7ed3d03e236551aa3e5d249646bfb87efd51c4",

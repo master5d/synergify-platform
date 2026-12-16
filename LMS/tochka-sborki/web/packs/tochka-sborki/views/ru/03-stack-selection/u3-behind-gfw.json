@@ -5,7 +5,7 @@
   "unit": "u3-behind-gfw",
   "locale": "ru",
   "title": "За цензурным файрволом: без VPN",
-  "sourceHash": "sha256:2f7d08715739520f518ee6dd997159d494c2122a9165716bde359f48e46841d5",
+  "sourceHash": "sha256:bf22e2728e2c9a4706cbc5456942b230a1e495492e42fa9a6e57a43b05bb9d41",
   "outline": [
     {
       "heading": "Карта доступов",
@@ -30,7 +30,17 @@
           "heading": "Россия",
           "points": [
             {
-              "text": "Claude, OpenAI и Gemini (AI Studio) закрыты для России самими компаниями: они не обслуживают пользователей из РФ, и VPN этого не меняет — вход через VPN нарушает их условия, аккаунты блокируют.",
+              "text": "Россия отсутствует в списках поддерживаемых регионов Claude, ChatGPT и OpenAI API и Google AI Studio и Gemini API.",
+              "origin": "extract"
+            }
+          ],
+          "children": []
+        },
+        {
+          "heading": "Как выбрать маршрут до оплаты",
+          "points": [
+            {
+              "text": "Если провайдер не поддерживает твой регион, проверь запасной вариант до регистрации и оплаты.",
               "origin": "extract"
             }
           ],
@@ -129,12 +139,6 @@
       {
         "sourceHash": "sha256:50a33bd6c8e6cd71e3b074195757de2dafce442ccc357b296ab6907b0ea9e849",
         "verbatim": "near-identical"
-      },
-      {
-        "sourceHash": "sha256:406836cefb488dbe89079cdfd102025dcef4ffb5b1e118a043411e690eb05c6a",
-        "points": [
-          "Компании сами закрыли доступ к Claude, OpenAI и Gemini для России, поэтому VPN не поможет: это нарушает правила и твои аккаунты заблокируют."
-        ]
       },
       {
         "sourceHash": "sha256:746e3c515c9387024e0d1523f4e46e7704e0ed08395c90184b7e402b7aa1c886",
