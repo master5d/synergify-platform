@@ -1,6 +1,6 @@
 # synergify-platform (lms-engine) — PRD (продуктовая спецификация)
 
-**Статус:** ЧЕРНОВИК, ждёт утверждения владельцем (правило «Product spec (PRD) and backlog», C:\telo\AGENTS.md).
+**Статус:** ЧЕРНОВИК, ждёт утверждения владельцем (правило «Product spec (PRD) and backlog», корневой AGENTS.md лаборатории).
 **Автор:** агент (Claude Code) по README, `AGENTS.md`, `docs/`, спекам `docs/superpowers/` и коду, 2026-12-16.
 
 **Как читать пометки.** Каждое утверждение помечено:
