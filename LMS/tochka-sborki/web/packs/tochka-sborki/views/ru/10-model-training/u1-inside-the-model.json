@@ -5,7 +5,7 @@
   "unit": "u1-inside-the-model",
   "locale": "ru",
   "title": "Что внутри модели",
-  "sourceHash": "sha256:ff74cbf40592f1bef26b54ef210d70730b6550ba55960d37c0ab200d0126e1de",
+  "sourceHash": "sha256:9954d90c7352eb7b5deef5c3e4023d586e2e2b787cb691358a00af34f274ab85",
   "outline": [
     {
       "heading": "Токены: как модель видит текст",

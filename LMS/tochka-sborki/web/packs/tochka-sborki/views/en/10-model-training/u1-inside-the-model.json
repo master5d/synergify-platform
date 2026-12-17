@@ -5,7 +5,7 @@
   "unit": "u1-inside-the-model",
   "locale": "en",
   "title": "What's inside a model",
-  "sourceHash": "sha256:44534d5a69839211eff39ba0207914600fa06daf395654792df0241ed7f6edfa",
+  "sourceHash": "sha256:31a795c588d1a9c56ac5736d24bf309e1913efa87b71bf7d65b2695889dcb858",
   "outline": [
     {
       "heading": "Tokens: how the model sees text",

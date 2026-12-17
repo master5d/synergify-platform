@@ -5,7 +5,7 @@
   "unit": "u5-practice",
   "locale": "ru",
   "title": "Практика: дообучить малую модель",
-  "sourceHash": "sha256:c7f20b28dbef25dc13a797414cc86730c68942341e9bc3b3f1996e8cab5ecb0e",
+  "sourceHash": "sha256:b423828396dddf032e8116acefdbd6b5174b52ac50a2ae775782721786b52dad",
   "outline": [
     {
       "heading": "Основа практики — smol-course",

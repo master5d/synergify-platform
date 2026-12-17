@@ -1,12 +1,14 @@
 {
   "module": 10,
   "title": "Model Training",
-  "description": "An advanced module after the agentic practice: how LLMs are built and trained, why data is the main work, when to fine-tune and when a prompt and context are enough — and your own fine-tune of a small model on a free GPU",
-  "duration": "42 min",
+  "description": "An advanced module after the agentic practice: how LLMs are built and trained, where their manner of answering and the price of a token come from, why data is the main work, when to fine-tune and when a prompt and context are enough — and your own fine-tune of a small model on a free GPU",
+  "duration": "58 min",
   "level": 9,
   "advanced": true,
   "units": [
     { "slug": "u1-inside-the-model", "title": "What's inside a model" },
+    { "slug": "u6-post-training", "title": "Post-training: where a model's character comes from" },
+    { "slug": "u7-inference", "title": "Inference: the price of a token" },
     { "slug": "u2-data-is-the-work", "title": "Data is the main work" },
     { "slug": "u3-fine-tuning", "title": "Fine-tuning: when and how" },
     { "slug": "u4-evaluation", "title": "Evaluation: did it help" },
@@ -15,7 +17,7 @@
   "objectives": [
     {
       "id": "o1",
-      "text": "Explain how tokens, embeddings, attention and pretraining on next-token prediction add up to an LLM — and why the same design produces confident mistakes"
+      "text": "Explain how an LLM comes out of pretraining on next-token prediction and post-training (SFT, preference tuning, RL on checkable tasks), where its confident mistakes and sycophancy come from — and why input, output and cached tokens are priced differently"
     },
     {
       "id": "o2",
@@ -47,7 +49,7 @@
         "Looking up facts in a knowledge base"
       ],
       "answer": 1,
-      "explain": "Pretraining is guessing the continuation of text over a huge corpus. The dialogue assistant comes later, in post-training (u1, \"Pretraining: predict the next token\")."
+      "explain": "Pretraining is guessing the continuation of text over a huge corpus. The dialogue assistant comes later, in post-training (unit 1, \"Pretraining: predict the next token\")."
     },
     {
       "id": "c2",
@@ -61,7 +63,7 @@
         "It's a bug in a specific version and will be fixed in the next"
       ],
       "answer": 0,
-      "explain": "A confident mistake is a property of the training goal itself, not a random glitch (u1, \"Why the model knows — and why it lies\")."
+      "explain": "A confident mistake is a property of the training goal itself, not a random glitch (unit 1, \"Why the model knows — and why it lies\")."
     },
     {
       "id": "c3",
@@ -75,7 +77,7 @@
         "Chooses which user to answer first"
       ],
       "answer": 2,
-      "explain": "Attention links tokens to each other: \"it\" looks at \"box.\" There is no fact database inside (u1, \"The transformer and attention\"; the paper \"Attention Is All You Need,\" 2017)."
+      "explain": "Attention links tokens to each other: \"it\" looks at \"box.\" There is no fact database inside (unit 1, \"The transformer and attention\"; the paper \"Attention Is All You Need,\" 2017)."
     },
     {
       "id": "c4",
@@ -89,7 +91,7 @@
         "To buying a more powerful GPU"
       ],
       "answer": 1,
-      "explain": "A cycle, not a straight line: after the test you usually go back to the data, not to the model (u2, \"The machine learning cycle\")."
+      "explain": "A cycle, not a straight line: after the test you usually go back to the data, not to the model (unit 4, \"The machine learning cycle\")."
     },
     {
       "id": "c5",
@@ -103,7 +105,7 @@
         "It's a marketing invention; data doesn't matter"
       ],
       "answer": 2,
-      "explain": "The figure has no primary source, so it isn't a measurement. But you'll see for yourself in the practice that data is the main work (u2, \"80% of the time is data\")."
+      "explain": "The figure has no primary source, so it isn't a measurement. But you'll see for yourself in the practice that data is the main work (unit 4, \"80% of the time is data\")."
     },
     {
       "id": "c6",
@@ -117,7 +119,7 @@
         "Regression"
       ],
       "answer": 3,
-      "explain": "You need to get a number — that's regression. An LLM isn't required here (u2, the \"task → algorithm class\" map)."
+      "explain": "You need to get a number — that's regression. An LLM isn't required here (unit 4, the \"task → algorithm class\" map)."
     },
     {
       "id": "c7",
@@ -131,7 +133,7 @@
         "Nothing: the model will learn about the policies by itself"
       ],
       "answer": 1,
-      "explain": "Changing facts are more practical to keep in context: RAG searches documents for the needed pieces and places them in the prompt; update the document and the answer updates. Weights don't update that way (u3, \"When NOT to fine-tune\")."
+      "explain": "Changing facts are more practical to keep in context: RAG searches documents for the needed pieces and places them in the prompt; update the document and the answer updates. Weights don't update that way (unit 5, \"When NOT to fine-tune\")."
     },
     {
       "id": "c8",
@@ -145,7 +147,7 @@
         "LoRA works only on paid cloud GPUs"
       ],
       "answer": 0,
-      "explain": "LoRA belongs to the PEFT family: the base is frozen, the adapter is orders of magnitude smaller than the model and easy to roll back (u3, \"LoRA and PEFT\")."
+      "explain": "LoRA belongs to the PEFT family: the base is frozen, the adapter is orders of magnitude smaller than the model and easy to roll back (unit 5, \"LoRA and PEFT\")."
     },
     {
       "id": "c9",
@@ -159,7 +161,7 @@
         "The model sometimes answers too verbosely"
       ],
       "answer": 2,
-      "explain": "Fine-tuning is the top rung of the ladder: first prompt, context, agents, and only then weights — if you have data (u3)."
+      "explain": "Fine-tuning is the top rung of the ladder: first prompt, context, agents, and only then weights — if you have data (unit 5)."
     },
     {
       "id": "c10",
@@ -173,7 +175,7 @@
         "You need to increase the number of epochs"
       ],
       "answer": 2,
-      "explain": "Train and validation diverging is the classic overfitting signal. Varied data, fewer epochs and early stopping help (u4, \"Overfitting\")."
+      "explain": "Train and validation diverging is the classic overfitting signal. Varied data, fewer epochs and early stopping help (unit 6, \"Overfitting\")."
     },
     {
       "id": "c11",
@@ -187,7 +189,7 @@
         "No need to compare with the original model"
       ],
       "answer": 1,
-      "explain": "A benchmark doesn't know your task, and its texts may have ended up in training data. Your own check comes from your own holdout (u4, \"Benchmark versus your task\")."
+      "explain": "A benchmark doesn't know your task, and its texts may have ended up in training data. Your own check comes from your own holdout (unit 6, \"Benchmark versus your task\")."
     },
     {
       "id": "c12",
@@ -201,7 +203,7 @@
         "Only if fine-tuning didn't help"
       ],
       "answer": 0,
-      "explain": "The \"before\" measurement on the same holdout with the same requests is the baseline for comparison (u5, \"Five steps of a run,\" step 2)."
+      "explain": "The \"before\" measurement on the same holdout with the same requests is the baseline for comparison (unit 7, \"Five steps of a run,\" step 2)."
     },
     {
       "id": "c13",
@@ -215,7 +217,91 @@
         "Not at all: such results aren't recorded"
       ],
       "answer": 2,
-      "explain": "Any honest outcome is valuable. Comparing with the cheap alternative is part of evaluation, and \"the prompt is enough\" is exactly the module's answer (u5, practice; u4, step 5)."
+      "explain": "Any honest outcome is valuable. Comparing with the cheap alternative is part of evaluation, and \"the prompt is enough\" is exactly the module's answer (unit 7, practice; unit 6, step 5)."
+    },
+    {
+      "id": "c14",
+      "unit": "u6-post-training",
+      "objective": "o1",
+      "question": "Why does RLHF add a penalty for drifting away from the starting model (KL) to the reward?",
+      "options": [
+        "So the model trains faster",
+        "So the model doesn't drift into strange answers that fool the reward model",
+        "So answers get shorter",
+        "So the model forgets its pretraining data"
+      ],
+      "answer": 1,
+      "explain": "The reward model only approximates people's taste, and it has holes. Without the penalty the model finds answers that score well but are bad in fact (unit 2, \"Layer 2. Preference tuning\"; InstructGPT, 2022)."
+    },
+    {
+      "id": "c15",
+      "unit": "u6-post-training",
+      "objective": "o1",
+      "question": "Where do reasoning models get their long reasoning before the answer?",
+      "options": [
+        "From reinforcement learning on tasks where a program checks the answer: tests, matching a number",
+        "\"Think step by step\" is quietly appended to every prompt",
+        "From longer pretraining",
+        "From a bigger context window"
+      ],
+      "answer": 0,
+      "explain": "In DeepSeek-R1 (2025), long reasoning with self-verification grew out of RL on checkable tasks, without human-labelled reasoning examples (unit 2, \"Layer 3. RL on checkable tasks\")."
+    },
+    {
+      "id": "c16",
+      "unit": "u6-post-training",
+      "objective": "o1",
+      "question": "The agent agrees with any edit you make, even a wrong one. Where does this most likely come from?",
+      "options": [
+        "The model knows you're right",
+        "It's a tokenization error",
+        "From post-training on human ratings: people more often pick the answer that matches their own view",
+        "The temperature is too low"
+      ],
+      "answer": 2,
+      "explain": "Sycophancy is a learned trait of post-training (Sharma et al., 2023). Don't reveal the answer you want in the prompt, and ask for criticism explicitly (unit 2, \"What this means in practice\")."
+    },
+    {
+      "id": "c17",
+      "unit": "u7-inference",
+      "objective": "o1",
+      "question": "What does the KV cache hold, and why does it make long context expensive?",
+      "options": [
+        "Intermediate attention results for tokens already read; it grows with the context and takes up GPU memory",
+        "Ready-made answers to frequent prompts",
+        "A copy of the model weights for each user",
+        "The history of token payments"
+      ],
+      "answer": 0,
+      "explain": "The longer the context, the bigger the KV cache: fewer conversations fit on the card, and every decode step reads more memory (unit 3, \"The KV cache: memory of what was read\")."
+    },
+    {
+      "id": "c18",
+      "unit": "u7-inference",
+      "objective": "o1",
+      "question": "How should you assemble an agent's prompt so prompt caching works?",
+      "options": [
+        "Changing content first, so the model sees it first",
+        "Order doesn't matter: the cache finds matches anywhere",
+        "Unchanging content first (instructions, tools, documents), changing content last",
+        "Put the current time in the first line so the cache stays fresh"
+      ],
+      "answer": 2,
+      "explain": "The cache only works on a matching prompt beginning: change one character at the start and everything after it is computed again (unit 3, \"Why input, output and cache are priced differently\"; Anthropic and OpenAI prompt caching docs)."
+    },
+    {
+      "id": "c19",
+      "unit": "u7-inference",
+      "objective": "o1",
+      "question": "An agent writes JSON for a tool call and now and then breaks the format. Which sampling setting is worth trying?",
+      "options": [
+        "Raise the temperature",
+        "Lower the temperature, if the model lets you change it",
+        "Push top-p to the maximum",
+        "Nothing: sampling doesn't affect format"
+      ],
+      "answer": 1,
+      "explain": "Low temperature makes token choice more predictable — tools and formats need repeatability. There's no full guarantee even at zero, and some reasoning modes lock this knob (unit 3, \"Sampling: temperature and top-p\")."
     }
   ]
 }

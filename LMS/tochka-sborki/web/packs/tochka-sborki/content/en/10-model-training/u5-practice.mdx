@@ -1,6 +1,6 @@
 ---
 title: "Practice: fine-tune a small model"
-unit: 5
+unit: 7
 module: 10
 duration: "9 min"
 ---
@@ -56,7 +56,7 @@ Paid cloud fine-tuning isn't needed here: the goal of the practice is to go thro
 {"messages": [{"role": "user", "content": "request"}, {"role": "assistant", "content": "desired answer"}]}
 ```
 
-Keep the holdout from unit 4 in a separate file. It does not go into training.
+Keep the holdout from unit 6 in a separate file. It does not go into training.
 
 **2. Measure "before."** Run the holdout through the original model and save the answers:
 
@@ -91,7 +91,7 @@ If the trainer complains about the number format (bf16 — a compact number form
 
 **4. Measure "after."** Load the adapter following `load_lora_adapter.ipynb` and run the same holdout with the same requests.
 
-**5. Compare.** Check the "before" and "after" answers against the criteria from unit 4. Add the cheap alternative: the original model with a good prompt.
+**5. Compare.** Check the "before" and "after" answers against the criteria from unit 6. Add the cheap alternative: the original model with a good prompt.
 
 ## Attribution
 
@@ -105,7 +105,7 @@ This practice is adapted from [huggingface/smol-course](https://github.com/huggi
 
 <Phase type="practice">
 
-Go through the five steps on your task from units 2–4, or on a learning task if the ladder showed fine-tuning isn't needed.
+Go through the five steps on your task from units 4–6, or on a learning task if the ladder showed fine-tuning isn't needed.
 
 ```
 Task: [...]
@@ -113,7 +113,7 @@ Model: [SmolLM2-135M-Instruct / 360M-Instruct]
 Where I trained: [Colab / Kaggle / own hardware — which]
 Examples: train [...] / holdout [...]
 
-Criteria (from unit 4): [...]
+Criteria (from unit 6): [...]
 
 Before:    [how many holdout answers met the criteria]
 After:     [how many met them]

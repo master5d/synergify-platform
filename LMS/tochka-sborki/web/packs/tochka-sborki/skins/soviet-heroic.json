@@ -787,6 +787,34 @@
         "en": "The design is studied. The cause of confident defects is established."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Изделие прошло доводку после сборки: SFT, оценки, обучение с подкреплением. Изучаем техпроцесс доводки.",
+        "en": "The product went through finishing after assembly: SFT, ratings, reinforcement learning. We study the finishing process."
+      },
+      "mentorHint": {
+        "ru": "Изделие доводили по оценкам людей, поэтому оно склонно соглашаться. Не задавай ответ в задании.",
+        "en": "The product was finished on human ratings, so it tends to agree. Don't set the answer in the assignment."
+      },
+      "outro": {
+        "ru": "Техпроцесс доводки изучен. Причины поддакивания установлены.",
+        "en": "Finishing process studied. Causes of the yes-saying established."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Каждый токен — расход ресурса. Составляем смету: вход, выход, кэш.",
+        "en": "Every token is a resource spent. We draw up the estimate: input, output, cache."
+      },
+      "mentorHint": {
+        "ru": "Постоянную часть задания ставь в начало — так она не обрабатывается повторно. Экономия на каждом цикле.",
+        "en": "Put the constant part of the assignment first — then it isn't processed again. Savings on every cycle."
+      },
+      "outro": {
+        "ru": "Смета составлена. Перерасход выявлен и устранён.",
+        "en": "Estimate drawn up. Overspending found and eliminated."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Главный цех — не сборочный, а заготовительный. Сырьё — данные.",

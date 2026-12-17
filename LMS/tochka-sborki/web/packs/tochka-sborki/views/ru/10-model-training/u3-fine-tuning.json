@@ -5,7 +5,7 @@
   "unit": "u3-fine-tuning",
   "locale": "ru",
   "title": "Дообучение: когда и как",
-  "sourceHash": "sha256:b7bf31e27ee452485afb9a7b9df4eff7c2a0d34272aa7c97fb795f794f1b7765",
+  "sourceHash": "sha256:941406c484f9ff862f5ad6e02f7a3e30d165eabfb18bb46684c50b0f320752f4",
   "outline": [
     {
       "heading": "Когда дообучать НЕ надо",

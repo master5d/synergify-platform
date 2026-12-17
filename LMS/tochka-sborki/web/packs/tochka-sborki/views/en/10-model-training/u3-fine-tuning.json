@@ -5,7 +5,7 @@
   "unit": "u3-fine-tuning",
   "locale": "en",
   "title": "Fine-tuning: when and how",
-  "sourceHash": "sha256:690e93668286290de49b47423dd7e28fa2f774580d299eacac138e94790c771e",
+  "sourceHash": "sha256:ee711d5d88e07dcf7f633741cc05541fb323f3f485c8fd579524117aeda4953e",
   "outline": [
     {
       "heading": "When NOT to fine-tune",

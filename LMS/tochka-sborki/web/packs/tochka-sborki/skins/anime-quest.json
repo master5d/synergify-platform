@@ -787,6 +787,34 @@
         "en": "Armor off! Now you see where a confident mistake comes from."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Флешбэк-арка! Как противник выучил свои приёмы — вежливость, отказы, рассуждение перед ударом?",
+        "en": "Flashback arc! How did the opponent learn its moves — politeness, refusals, thinking before it strikes?"
+      },
+      "mentorHint": {
+        "ru": "Его тренировали на похвале. Если сам подскажешь ответ, он с радостью его повторит.",
+        "en": "It was trained on praise. Hint at the answer yourself and it will happily repeat it."
+      },
+      "outro": {
+        "ru": "Тренировка раскрыта! Теперь ты видишь, какие приёмы врождённые, а какие выучены.",
+        "en": "Training revealed! Now you see which moves are innate and which were learned."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Новый уровень: у каждой атаки есть цена в мане. Узнаем, какие токены дорогие, а какие почти бесплатные.",
+        "en": "New level: every attack costs mana. Let's learn which tokens are expensive and which are almost free."
+      },
+      "mentorHint": {
+        "ru": "Заклинание-заготовку держи в начале свитка — тогда его не придётся читать заново.",
+        "en": "Keep the prepared spell at the start of the scroll — then it won't have to be read again."
+      },
+      "outro": {
+        "ru": "Мана под контролем! Теперь ты тратишь её с умом.",
+        "en": "Mana under control! Now you spend it wisely."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Настоящая тренировка — не выбор меча, а тысячи отработанных приёмов. Сегодня твои приёмы — это данные.",

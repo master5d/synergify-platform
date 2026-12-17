@@ -787,6 +787,34 @@
         "en": "The retort is clear. You see where confident illusion comes from."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Оракулу привили манеры уже после первого прозрения. Проследим, кто и чем его воспитывал.",
+        "en": "The oracle was given manners after its first insight. Let's trace who raised it, and how."
+      },
+      "mentorHint": {
+        "ru": "Оракул, которого хвалили за согласие, отражает вопрошающего. Не показывай ему желанный ответ.",
+        "en": "An oracle praised for agreeing mirrors the one who asks. Don't show it the answer you want."
+      },
+      "outro": {
+        "ru": "Воспитание оракула ясно. Его учтивость — выученный ритуал.",
+        "en": "The oracle's upbringing is clear. Its courtesy is a learned ritual."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Каждое прорицание стоит эссенции. Узнаем, за что оракул берёт дороже.",
+        "en": "Every prophecy costs essence. Let's learn what the oracle charges more for."
+      },
+      "mentorHint": {
+        "ru": "Неизменную часть обряда произноси первой — тогда её не придётся творить заново.",
+        "en": "Speak the unchanging part of the rite first — then it needn't be cast anew."
+      },
+      "outro": {
+        "ru": "Цена эссенции понятна. Ты знаешь, где её беречь.",
+        "en": "The price of essence is clear. You know where to save it."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Великое делание начинается не с огня, а с очищения первоматерии. Первоматерия — это данные.",

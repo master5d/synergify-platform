@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "generator": "extract-v2",
+  "module": "10-model-training",
+  "unit": "u7-inference",
+  "locale": "en",
+  "title": "Inference: the price of a token",
+  "sourceHash": "sha256:0720dcce388bdd7349f3ccac44db056a4d4c7b779675d9e87d14406796258384",
+  "outline": [
+    {
+      "heading": "Two modes: prefill and decode",
+      "points": [
+        {
+          "text": "Running a trained model is called inference.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "The KV cache: memory of what was read",
+      "points": [
+        {
+          "text": "Recall attention: each new token looks at all the previous ones.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Why input, output and cache are priced differently",
+      "points": [
+        {
+          "text": "Both share the main rule: the cache only works on a matching prompt beginning.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Batching: why a server wants many users",
+      "points": [
+        {
+          "text": "At a decode step the model reads all its weights from memory for the sake of one token.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Sampling: temperature and top-p",
+      "points": [
+        {
+          "text": "At every step the model outputs not a token but probabilities for every token in the vocabulary.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Speculative decoding: why some models answer faster",
+      "points": [
+        {
+          "text": "Decode is slow because it goes one token at a time.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "What this means in practice",
+      "points": [],
+      "children": []
+    }
+  ],
+  "cards": [
+    "c17",
+    "c18",
+    "c19"
+  ],
+  "audio": null
+}
