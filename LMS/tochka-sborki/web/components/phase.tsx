@@ -6,11 +6,12 @@ import { PHASE_META, phaseLabel, phaseMarker, phaseKolb, type PhaseType } from '
 const PHASE_ORDER: PhaseType[] = ['activation', 'reflection', 'concept', 'practice']
 
 interface Props {
+  'data-src'?: string
   type: PhaseType
   children: React.ReactNode
 }
 
-export function Phase({ type, children }: Props) {
+export function Phase({ type, children, ...attributes }: Props) {
   const { currentStep, locale } = useUnitWizard()
   const stepIndex = PHASE_ORDER.indexOf(type)
 
@@ -22,7 +23,7 @@ export function Phase({ type, children }: Props) {
   const kolb = phaseKolb(type, locale)
 
   return (
-    <div>
+    <div {...attributes} id={`phase-${stepIndex + 1}`} style={{ scrollMarginTop: '4rem' }}>
       <div title={kolb} style={{
         display: 'inline-flex',
         alignItems: 'center',

@@ -1,5 +1,4 @@
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
+import { LessonMdx } from '@/components/lesson-mdx'
 import Link from 'next/link'
 import type { Locale } from '@/lib/dictionaries'
 
@@ -44,7 +43,7 @@ export function LessonProse({
       </p>
 
       <article className="lesson-prose">
-        <MDXRemote source={body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        <LessonMdx lesson="speech" source={body} />
       </article>
 
       <nav style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '3rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', fontSize: '.85rem' }}>

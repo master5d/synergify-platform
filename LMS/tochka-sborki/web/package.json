@@ -13,7 +13,7 @@
     "pretest": "node scripts/select-pack.mjs && node scripts/build-starter.mjs",
     "select-pack": "node scripts/select-pack.mjs",
     "starter": "node scripts/build-starter.mjs",
-    "postbuild": "node scripts/stamp-sw.mjs && node scripts/prune-public.mjs && node scripts/finalize-mirror.mjs && node scripts/check-assembly-weight.mjs out",
+    "postbuild": "node scripts/stamp-sw.mjs && node scripts/prune-public.mjs && node scripts/finalize-mirror.mjs && node scripts/check-assembly-weight.mjs out && node scripts/check-lesson-source.mjs out",
     "check:mirror": "node scripts/check-mirror.mjs out /ts-gitbook"
     ,"check:notion": "node scripts/notion-kb.ts check"
     ,"notion:sync": "node scripts/notion-kb.ts sync"

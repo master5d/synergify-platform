@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { handleFeedback } from './feedback'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import worker from '../index'
+import { handleFeedback, listUnclearFeedback } from './feedback'
 import type { Env } from '../lib/types'
 
 type DbCall = { sql: string; binds: unknown[] }
@@ -28,6 +31,64 @@ function req(body: unknown) {
 }
 
 const feedbackInsert = (calls: DbCall[]) => calls.find(c => /INSERT INTO course_feedback/.test(c.sql))
+
+describe('feedback places', () => {
+  it.each(['', 3, {}, ['phase-1'], '01-intro/u1#phase-0', '01-intro/u1#phase-5',
+    '01-intro/u1#section-0', '01-intro/u1#<b>', '../u1#phase-2', 'file.mdx:8',
+    '01-intro/u1#phase-1?x', '01-intro/' + 'x'.repeat(160) + '#phase-1',
+  ])('rejects invalid place %j before writing', async place => {
+    const calls: DbCall[] = []
+    const response = await handleFeedback(req({ lesson: 'intro', place }), makeEnv({ calls }))
+    expect(response.status).toBe(400)
+    expect(calls).toEqual([])
+  })
+
+  it('keeps the demand feedback route owner-only', async () => {
+    const response = await worker.fetch(new Request('https://example.com/api/admin/content-demand/feedback'),
+      makeEnv(), {} as ExecutionContext)
+    expect(response.status).toBe(401)
+  })
+
+  it('reads and writes both clients across the nullable migration, without exposing survey answers', async () => {
+    const sqlite = new DatabaseSync(':memory:')
+    function migrate(name: string) {
+      sqlite.exec(readFileSync(new URL(`../../migrations/${name}.sql`, import.meta.url), 'utf8'))
+    }
+    const DB = {
+      prepare(sql: string) {
+        const stmt = sqlite.prepare(sql)
+        return {
+          all: async () => ({ results: stmt.all() }),
+          bind: (...args: (string | number | null)[]) => ({ run: async () => stmt.run(...args) }),
+        }
+      },
+    } as unknown as D1Database
+    const env = { ...makeEnv(), DB }
+    const old = { lesson: 'Intro', unclear: 'old', other: 'private' }
+    const placed = { lesson: '01-intro/u1', unclear: 'why?', place: '01-intro/u1#phase-3', locale: 'en' }
+    try {
+      migrate('0013_course_feedback')
+      migrate('0017_course_feedback_retro')
+      for (const body of [old, placed]) expect((await handleFeedback(req(body), env)).status).toBe(200)
+      const before = await (await listUnclearFeedback(DB)).json()
+      expect(before).toHaveLength(2)
+      expect(before).toContainEqual({ id: expect.any(String), lesson: 'Intro', unclear: 'old', place: null, locale: null })
+      expect(before).toContainEqual({ ...placed, id: expect.any(String), place: null })
+
+      migrate('0024_course_feedback_place')
+      const prose = { ...placed, place: '01-intro/u1#section-12' }
+      for (const body of [old, placed, prose, { lesson: 'graduate-retro', other: 'retro' }]) {
+        expect((await handleFeedback(req(body), env)).status).toBe(200)
+      }
+      const after = await (await listUnclearFeedback(DB)).json()
+      expect(after).toHaveLength(5)
+      expect(after).toEqual(expect.arrayContaining([...before, { ...placed, id: expect.any(String) },
+        { ...prose, id: expect.any(String) }]))
+    } finally {
+      sqlite.close()
+    }
+  })
+})
 
 describe('handleFeedback', () => {
   it('returns 400 and writes nothing when lesson is missing', async () => {

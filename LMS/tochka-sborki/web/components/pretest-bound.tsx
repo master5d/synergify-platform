@@ -7,9 +7,9 @@ import { Pretest, PretestEcho } from '@/components/pretest'
 import type { PhaseType } from '@/components/phase-chrome'
 
 export function bindPretestPhase(enabled: boolean, locale: 'ru' | 'en') {
-  return function BoundPhase({ type, children }: { type: PhaseType; children: ReactNode }) {
+  return function BoundPhase({ type, children, ...attributes }: { type: PhaseType; children: ReactNode; 'data-src'?: string }) {
     return (
-      <Phase type={type}>
+      <Phase type={type} {...attributes}>
         {children}
         {enabled && type === 'activation' && <Pretest locale={locale} />}
       </Phase>

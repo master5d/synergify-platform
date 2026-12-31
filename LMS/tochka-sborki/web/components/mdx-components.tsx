@@ -17,17 +17,17 @@ import { IS_MIRROR, MAIN_SITE, mirrorizeCommand } from '@/lib/mirror'
 import { COURSE } from '@/lib/course'
 
 export const mdxComponents: MDXComponents = {
-  h1: ({ children }) => (
-    <h1 style={{ fontSize: '1.875rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>{children}</h1>
+  h1: ({ children, ...attributes }) => (
+    <h1 {...attributes} style={{ fontSize: '1.875rem', fontWeight: 700, marginBottom: '1rem', color: 'var(--text-primary)' }}>{children}</h1>
   ),
-  h2: ({ children }) => (
-    <h2 style={{ fontSize: '1.375rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>{children}</h2>
+  h2: ({ children, ...attributes }) => (
+    <h2 {...attributes} style={{ fontSize: '1.375rem', fontWeight: 600, marginTop: '2rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>{children}</h2>
   ),
-  h3: ({ children }) => (
-    <h3 style={{ fontSize: '1.125rem', fontWeight: 600, marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--text-accent)' }}>{children}</h3>
+  h3: ({ children, ...attributes }) => (
+    <h3 {...attributes} style={{ fontSize: '1.125rem', fontWeight: 600, marginTop: '1.5rem', marginBottom: '0.5rem', color: 'var(--text-accent)' }}>{children}</h3>
   ),
-  p: ({ children }) => (
-    <p style={{ lineHeight: 1.75, marginBottom: '1rem', color: 'var(--text-primary)' }}>{children}</p>
+  p: ({ children, ...attributes }) => (
+    <p {...attributes} style={{ lineHeight: 1.75, marginBottom: '1rem', color: 'var(--text-primary)' }}>{children}</p>
   ),
   // Markdown-ссылки вида [..](/lessons/…) — сырой <a>: basePath их не переписывает (без префикса путь
   // уводит на корень домена). Префикс только у корневых путей; BASE_PATH пуст ⇒ href без изменений.

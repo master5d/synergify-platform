@@ -26,7 +26,7 @@ const SURFACES: Record<string, { kind: Kind; why?: string }> = {
   'app/dashboard/dashboard-client.tsx': { kind: 'route-stubbed' },
   'app/dungeon/dungeon-client.tsx': { kind: 'route-stubbed' },
   'components/alumni-client.tsx': { kind: 'route-stubbed' },
-  'components/feedback-form.tsx': { kind: 'route-stubbed' },
+  'components/feedback-form.tsx': { kind: 'branch' },
   'components/intake/intake-wizard.tsx': { kind: 'route-stubbed' },
   'components/login-form.tsx': { kind: 'route-stubbed' },
   'components/pages/certificate-page.tsx': { kind: 'route-stubbed' },

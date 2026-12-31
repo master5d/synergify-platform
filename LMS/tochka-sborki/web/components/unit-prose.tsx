@@ -1,5 +1,6 @@
 'use client'
 
+import { UnclearFeedback } from './feedback-form'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { getDictionary, type Locale } from '@/lib/dictionaries'
@@ -55,6 +56,14 @@ export function UnitProse({
     void reportUnitViewed({ course: COURSE.progressKey, moduleSlug, unitSlug })
   }, [moduleSlug, unitSlug])
 
+  // The gate may mount the lesson after native fragment navigation has finished.
+  useEffect(() => {
+    const anchor = window.location.hash.slice(1)
+    if (/^(lesson-start|section-[1-9]\d{0,2})$/.test(anchor)) {
+      document.getElementById(anchor)?.scrollIntoView()
+    }
+  }, [moduleSlug, unitSlug])
+
   function handleComplete() {
     markCompleted(moduleSlug, unitSlug)
     void reportUnitCompleted({ course: COURSE.progressKey, moduleSlug, unitSlug, outline })
@@ -78,7 +87,8 @@ export function UnitProse({
         {moduleTitle} · {t.unit(unitIndex + 1, totalUnits)}
       </div>
 
-      <div style={{ minHeight: '40vh' }}>{children}</div>
+      <div id="lesson-start" style={{ minHeight: '40vh', scrollMarginTop: '4rem' }}>{children}</div>
+      <UnclearFeedback key={unitSlug} lesson={`${moduleSlug}/${unitSlug}`} locale={locale} />
 
       <div style={{
         marginTop: '2.5rem',

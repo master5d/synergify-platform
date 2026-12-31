@@ -1,5 +1,4 @@
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
+import { LessonMdx } from '@/components/lesson-mdx'
 import {
   getModuleMeta,
   getUnitContent,
@@ -49,7 +48,8 @@ export function UnitPage({ moduleSlug, unitSlug, locale }: Props) {
 
   // Разметка приходит из pack'а (_meta.json). Фазовый мастер и сплошная проза —
   // две оболочки над ОДНИМ MDX: контент-контракт у курсов общий.
-  const Shell = unitLayout(moduleMeta) === 'prose' ? UnitProse : UnitWizard
+  const prose = unitLayout(moduleMeta) === 'prose'
+  const Shell = prose ? UnitProse : UnitWizard
   const lc = locale === 'en' ? 'en' : 'ru'
 
   // Pretest в активации (LMS#20): вопросы — данные (_meta.json / правило «первый в концепте»), MDX не правится.
@@ -84,7 +84,9 @@ export function UnitPage({ moduleSlug, unitSlug, locale }: Props) {
             outline={outlineFromNav(navItems)}
             reference={reference}
           >
-            <MDXRemote
+            <LessonMdx
+              prose={prose}
+              lesson={`${locale}/${moduleSlug}/${unitSlug}`}
               source={content}
               components={{
                 ...mdxComponents,
@@ -95,7 +97,6 @@ export function UnitPage({ moduleSlug, unitSlug, locale }: Props) {
                 FadedExample: bindFadedExample(moduleSlug, unitSlug, locale === 'en' ? 'en' : 'ru'),
                 NoAiCheck: bindNoAiCheck(moduleSlug, unitSlug, locale === 'en' ? 'en' : 'ru'),
               }}
-              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
             />
           </Shell>
           </PretestProvider>

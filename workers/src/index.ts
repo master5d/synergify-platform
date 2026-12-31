@@ -1,5 +1,5 @@
 import type { Env } from './lib/types'
-import { handleFeedback } from './handlers/feedback'
+import { handleFeedback, listUnclearFeedback } from './handlers/feedback'
 import { handleCare, handleCareConfig } from './handlers/care'
 import { handleSendLink, handleVerify, handleMe, handleLogout } from './handlers/auth'
 import { handleTelegramAuth } from './handlers/telegram-auth'
@@ -193,6 +193,9 @@ export default {
       } else if (path === '/api/admin/content-demand/briefs' && method === 'GET') {
         const auth = await requireOwner(request, env)
         response = auth instanceof Response ? auth : await listBriefs(env.DB, url.searchParams.get('status') ?? undefined)
+      } else if (path === '/api/admin/content-demand/feedback' && method === 'GET') {
+        const auth = await requireOwner(request, env)
+        response = auth instanceof Response ? auth : await listUnclearFeedback(env.DB)
       } else if (path === '/api/admin/content-demand/signals' && method === 'GET') {
         const auth = await requireOwner(request, env)
         response = auth instanceof Response ? auth : await listSignals(env.DB, url.searchParams.get('classification') ?? undefined)

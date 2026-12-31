@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { phaseStep } from '@/lib/feedback-place'
+import { UnclearFeedback } from './feedback-form'
 import { useRouter } from 'next/navigation'
 import { UnitWizardContext } from './unit-wizard-context'
 import { useUnitProgress } from '@/lib/unit-progress'
@@ -87,6 +89,23 @@ export function UnitWizard({
   const [relational, setRelational] = useState<RelationalStyle | null>(null)
 
   const unitKey = `${moduleSlug}/${unitSlug}`
+  // A hidden phase has no DOM node until the wizard switches steps.
+  useEffect(() => {
+    function followLink() {
+      const step = phaseStep(window.location.hash)
+      if (step !== null) setCurrentStep(step)
+    }
+    followLink()
+    window.addEventListener('hashchange', followLink)
+    return () => window.removeEventListener('hashchange', followLink)
+  }, [unitKey])
+
+  useEffect(() => {
+    if (phaseStep(window.location.hash) === currentStep) {
+      document.getElementById(`phase-${currentStep + 1}`)?.scrollIntoView()
+    }
+  }, [unitKey, currentStep])
+
   const { award, setMode, getMode, ready: shardsReady } = useShards()
   const chosenMode: Mode | undefined = getMode(unitKey)
   const { state: pacingState, logCompletion: logPacing } = usePacing()
@@ -352,6 +371,8 @@ export function UnitWizard({
           accent={accent}
         />
       )}
+
+      <UnclearFeedback key={`${unitKey}:${currentStep}`} lesson={unitKey} phase={currentStep + 1} locale={locale} />
 
       {/* Actions */}
       <div style={{

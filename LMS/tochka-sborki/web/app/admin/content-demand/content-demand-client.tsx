@@ -1,5 +1,26 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { feedbackHref } from '@/lib/feedback-place'
+import { pagePath } from '@/lib/base-path'
+
+interface Feedback {
+  id: string
+  lesson: string
+  locale: string | null
+  unclear: string
+  place: string | null
+}
+
+export function FeedbackRow({ row }: { row: Feedback }) {
+  const href = feedbackHref(row.place, row.locale)
+  return (
+    <li style={{ marginBottom: '1rem', overflowWrap: 'anywhere' }}>
+      {row.lesson}
+      {href && <> · <a href={pagePath(href)}>{row.place}</a></>}
+      <div>«{row.unclear}»</div>
+    </li>
+  )
+}
 
 interface Brief {
   id: string
@@ -29,6 +50,7 @@ interface Signal {
 
 export function ContentDemandClient() {
   const [briefs, setBriefs] = useState<Brief[] | null>(null)
+  const [feedback, setFeedback] = useState<Feedback[] | 'failed' | null>(null)
   const [signals, setSignals] = useState<Signal[]>([])
   const [error, setError] = useState<string | null>(null)
 
@@ -40,6 +62,13 @@ export function ContentDemandClient() {
       })
       .then(d => { if (d) setBriefs(d) })
       .catch(() => setError('Не удалось загрузить.'))
+    fetch('/api/admin/content-demand/feedback', { credentials: 'include', signal: AbortSignal.timeout(15000) })
+      .then(r => {
+        if (!r.ok) throw new Error('feedback')
+        return r.json()
+      })
+      .then(setFeedback)
+      .catch(() => setFeedback('failed'))
     fetch('/api/admin/content-demand/signals', { credentials: 'include' })
       .then(r => r.ok ? r.json() : null)
       .then(d => { if (d) setSignals(d) })
@@ -82,6 +111,12 @@ export function ContentDemandClient() {
           </div>
         </div>
       ))}
+
+      <h2 style={{ fontSize: '1.2rem', margin: '2.5rem 0 1rem' }}>Что было непонятно</h2>
+      {feedback === 'failed' ? <p role="alert">Не удалось загрузить отзывы.</p>
+        : feedback === null ? <p>Загрузка…</p>
+        : feedback.length === 0 ? <p>Отзывов пока нет.</p>
+        : <ul>{feedback.map(row => <FeedbackRow key={row.id} row={row} />)}</ul>}
 
       <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '2.5rem 0 1rem' }}>Сигналы спроса</h2>
       {signals.length === 0 && <p style={{ color: 'var(--text-secondary)' }}>Сигналов пока нет.</p>}

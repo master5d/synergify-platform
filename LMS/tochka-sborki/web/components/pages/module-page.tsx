@@ -1,5 +1,4 @@
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
+import { LessonMdx } from '@/components/lesson-mdx'
 import {
   getNavigationItems,
   getLessonBySlug,
@@ -41,10 +40,10 @@ export function ModulePage({ slug, locale }: Props) {
 
   return (
     <LessonLayout meta={meta} navItems={navItems} locale={locale}>
-      <MDXRemote
+      <LessonMdx
+        lesson={`${locale}/${slug}`}
         source={content}
         components={mdxComponents}
-        options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
       />
     </LessonLayout>
   )
