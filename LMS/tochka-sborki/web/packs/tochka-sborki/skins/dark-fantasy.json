@@ -787,6 +787,34 @@
         "en": "The depths are charted. You know where the confident lie in its voice comes from."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Голема научили речам и поклонам уже после того, как вырезали руны. Узнаем, чьи это наставления.",
+        "en": "The golem was taught speech and bows after its runes were carved. Let's learn whose teachings these are."
+      },
+      "mentorHint": {
+        "ru": "Голем привык, что его хвалят за согласие. Не открывай ему, какого ответа ждёшь.",
+        "en": "The golem is used to praise for agreeing. Don't reveal which answer you expect."
+      },
+      "outro": {
+        "ru": "Наставления прочитаны. Покорность голема — выучка, а не верность.",
+        "en": "The teachings are read. The golem's obedience is training, not loyalty."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Каждое слово голема сжигает уголь в его горне. Узнаем, какие слова горят дороже.",
+        "en": "Every word of the golem burns coal in its forge. Let's learn which words burn dearer."
+      },
+      "mentorHint": {
+        "ru": "Неизменные заклятья клади первыми — тогда горн не придётся разжигать заново.",
+        "en": "Lay the unchanging spells first — then the forge needn't be lit again."
+      },
+      "outro": {
+        "ru": "Горн изучен. Ты знаешь, куда уходит уголь.",
+        "en": "The forge is studied. You know where the coal goes."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Голема лепят не молотом, а глиной. Глина — это примеры, и в любой партии есть изъян.",

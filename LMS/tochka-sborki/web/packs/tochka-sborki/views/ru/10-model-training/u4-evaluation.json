@@ -5,7 +5,7 @@
   "unit": "u4-evaluation",
   "locale": "ru",
   "title": "Оценка: помогло ли",
-  "sourceHash": "sha256:52779bc6199ea18b9ce45d6272fee2e0fcd1818f82052f1384e9d797f1729067",
+  "sourceHash": "sha256:ba8ee32e279535b3901df609ca8955267a8c049a22955b79b989bf3a91b383e0",
   "outline": [
     {
       "heading": "Holdout: отложи до начала",

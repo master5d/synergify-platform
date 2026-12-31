@@ -787,6 +787,34 @@
         "en": "Mechanism exposed. Now it is clear why testimony without a source is worthless."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Откуда у свидетеля эта манера — соглашаться со всеми, кто давит? Поднимаем протоколы его обучения.",
+        "en": "Where did the witness get the habit of agreeing with whoever leans on him? We pull the records of his training."
+      },
+      "mentorHint": {
+        "ru": "Свидетель, которого хвалили за согласие, скажет то, что ты хочешь услышать. Не подсказывай ему ответ.",
+        "en": "A witness praised for agreeing will tell you what you want to hear. Don't feed him the answer."
+      },
+      "outro": {
+        "ru": "Протоколы прочитаны. Манера — не характер, а выучка.",
+        "en": "Records read. The manner isn't character — it's training."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Каждое слово в этом городе стоит денег. Выясним, кто выставляет счёт и за что.",
+        "en": "Every word in this city costs money. Let's find out who sends the bill and for what."
+      },
+      "mentorHint": {
+        "ru": "Постоянное — в начало досье, свежие улики — в конец. Тогда старые страницы не перечитывают за твой счёт.",
+        "en": "Fixed facts at the front of the file, fresh evidence at the back. Then nobody rereads the old pages on your dime."
+      },
+      "outro": {
+        "ru": "Счёт разобран по строкам. Теперь ты знаешь, где переплачивал.",
+        "en": "The bill is itemized. Now you know where you were overpaying."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "В этом деле главная работа — не выбор ствола, а грязные досье. Данные.",

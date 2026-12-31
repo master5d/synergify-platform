@@ -787,6 +787,34 @@
         "en": "The core is studied. It is clear where confident navigation errors come from."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Бортовой разум прошёл лётную подготовку уже после сборки ядра. Поднимаем журнал его тренировок.",
+        "en": "The onboard mind went through flight training after its core was built. We pull up its training log."
+      },
+      "mentorHint": {
+        "ru": "Разум привык к одобрению экипажа. Не подсказывай ему курс, который хочешь услышать.",
+        "en": "The mind is used to the crew's approval. Don't hint at the course you want to hear."
+      },
+      "outro": {
+        "ru": "Журнал прочитан. Покладистость разума — выучка, а не расчёт.",
+        "en": "Log read. The mind's compliance is training, not calculation."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Каждый токен сжигает топливо реактора. Узнаем, какие манёвры дороже.",
+        "en": "Every token burns reactor fuel. Let's find out which maneuvers cost more."
+      },
+      "mentorHint": {
+        "ru": "Неизменную часть полётного задания держи в начале — её не придётся пересчитывать.",
+        "en": "Keep the unchanging part of the flight plan at the start — it won't need recomputing."
+      },
+      "outro": {
+        "ru": "Расход топлива рассчитан. Ты знаешь, где экономить на каждом прыжке.",
+        "en": "Fuel use calculated. You know where to save on every jump."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Главное в навигации — не двигатель, а карты. Наши карты — данные.",

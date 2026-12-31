@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "generator": "extract-v2",
+  "module": "10-model-training",
+  "unit": "u6-post-training",
+  "locale": "en",
+  "title": "Post-training: where a model's character comes from",
+  "sourceHash": "sha256:03c78be28b7acb710edfd802f8fc34cfcec506d26650971c5e5fc04f84c400ab",
+  "outline": [
+    {
+      "heading": "From text continuer to conversation partner",
+      "points": [
+        {
+          "text": "After pretraining, a base model knows language well and knows a lot about the world.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Layer 1. SFT: show what a good answer looks like",
+      "points": [
+        {
+          "text": "People write model dialogues: a user's prompt and the answer as it should be.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Layer 2. Preference tuning",
+      "points": [
+        {
+          "text": "Here people no longer need to write answers.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "Layer 3. RL on checkable tasks",
+      "points": [
+        {
+          "text": "For many tasks a program can check the answer: the number in a math problem matches or not, the code passes the tests or not.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    },
+    {
+      "heading": "What this means in practice",
+      "points": [
+        {
+          "text": "Sycophancy is learned.",
+          "origin": "extract"
+        },
+        {
+          "text": "Refusals and tone are post-training too.",
+          "origin": "extract"
+        },
+        {
+          "text": "\"Think step by step\" became a habit.",
+          "origin": "extract"
+        },
+        {
+          "text": "Stronger where there is a check.",
+          "origin": "extract"
+        }
+      ],
+      "children": []
+    }
+  ],
+  "cards": [
+    "c14",
+    "c15",
+    "c16"
+  ],
+  "audio": null
+}

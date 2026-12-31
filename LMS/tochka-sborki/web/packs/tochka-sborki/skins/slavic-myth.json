@@ -787,6 +787,34 @@
         "en": "Now you see where its confident tall tale comes from."
       }
     },
+    "10-model-training/u6-post-training": {
+      "intro": {
+        "ru": "Истукана выучили кланяться и поддакивать уже после того, как вырезали. Узнаем, кто учил.",
+        "en": "The idol was taught to bow and nod after it was carved. Let's learn who taught it."
+      },
+      "mentorHint": {
+        "ru": "Истукана хвалили за согласие. Не подсказывай ему, что хочешь услышать.",
+        "en": "The idol was praised for agreeing. Don't hint at what you want to hear."
+      },
+      "outro": {
+        "ru": "Теперь видно: поддакивание — выучка, а не мудрость.",
+        "en": "Now it's clear: the nodding is training, not wisdom."
+      }
+    },
+    "10-model-training/u7-inference": {
+      "intro": {
+        "ru": "Всякое слово истукана стоит дров в печи. Сочтём, какие слова дороже.",
+        "en": "Every word of the idol costs wood in the stove. Let's count which words cost more."
+      },
+      "mentorHint": {
+        "ru": "Что не меняется — клади в начало. Тогда старое не придётся растапливать заново.",
+        "en": "What doesn't change goes first. Then the old needn't be fired up again."
+      },
+      "outro": {
+        "ru": "Дрова сочтены. Знаешь теперь, где их беречь.",
+        "en": "The wood is counted. Now you know where to save it."
+      }
+    },
     "10-model-training/u2-data-is-the-work": {
       "intro": {
         "ru": "Хороший кузнец больше времени тратит на руду, чем на ковку. Наша руда — примеры.",

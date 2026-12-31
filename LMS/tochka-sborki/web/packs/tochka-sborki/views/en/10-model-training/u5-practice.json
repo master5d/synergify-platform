@@ -5,7 +5,7 @@
   "unit": "u5-practice",
   "locale": "en",
   "title": "Practice: fine-tune a small model",
-  "sourceHash": "sha256:3af667fedfc5cf8be06168d1edd36eeb5112f814c407adb9c116bd9743b89fb2",
+  "sourceHash": "sha256:b33a55f91d93e6dfa3c67bffff5d097a470ebc9013a0907c35bf047572de941d",
   "outline": [
     {
       "heading": "The basis of the practice — smol-course",

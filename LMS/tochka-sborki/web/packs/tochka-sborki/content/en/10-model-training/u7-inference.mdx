@@ -1,0 +1,135 @@
+---
+title: "Inference: the price of a token"
+unit: 3
+module: 10
+duration: "8 min"
+---
+
+<Phase type="activation">
+
+The agent has been working on a task for an hour. Each new answer arrives a little later than the previous one, and the token bill grows faster than the amount of work done.
+
+Then something odd: you run the same long prompt twice in a row, and the second time the answer starts noticeably faster. On the bill, part of the input tokens is marked "cached" and costs less.
+
+Same model, same text. What do you think changed between the first run and the second?
+
+</Phase>
+
+<Phase type="reflection">
+
+Until now the price was one line for you: so much per token. But the model's work on your prompt and on its own answer is organized differently, and providers charge differently for them.
+
+Recall module [05](/en/lessons/05-context-memory/): you kept the context short and clean. In module [08](/en/lessons/08-agent-engineering/) the agent called the model dozens of times per task.
+
+Think about your agent: which part of the prompt stays the same from call to call, and which changes every time? That question will turn out to be about money.
+
+</Phase>
+
+<Phase type="concept">
+
+## Two modes: prefill and decode
+
+Running a trained model is called **inference**. It has two phases.
+
+**Prefill** — the model reads your whole prompt. All its tokens are known in advance, so they are processed in parallel, in large chunks. Prompt length determines how soon the first token of the answer arrives.
+
+**Decode** — the model writes the answer. There's nothing to parallelize here: the next token depends on the previous one, and each new token is a separate pass through the whole model. Hence answer speed in "tokens per second." The difference between these phases and the cost of generating one token at a time are analysed in detail in Google's ["Efficiently Scaling Transformer Inference"](https://arxiv.org/abs/2211.05102) (Pope et al., 2022).
+
+## The KV cache: memory of what was read
+
+Recall [attention](/en/lessons/10-model-training/u1-inside-the-model/): each new token looks at all the previous ones. Recomputing them at every step would be wasteful, so intermediate results for tokens already read (keys and values) are kept in GPU memory. This is the **KV cache**.
+
+It grows with every token of context. A long context means:
+
+- more memory per conversation — fewer simultaneous conversations fit on the same card;
+- more memory reads at every decode step — the answer comes slower.
+
+Managing this memory is one of the main bottlenecks of server inference; the vLLM and PagedAttention paper ([Kwon et al., 2023](https://arxiv.org/abs/2309.06180)) is devoted to it.
+
+This is a second reason to keep context short that module 05 didn't mention: extra tokens cost not only money but time.
+
+## Why input, output and cache are priced differently
+
+Open any provider's pricing page: input tokens, output tokens and "cached" input tokens cost different amounts. The mechanics above explain where the difference comes from.
+
+- **Output** is born one token per pass. It's usually the most expensive line on the price list.
+- **Input** is processed in parallel, so an input token is cheaper.
+- **Cached input** — the provider saved the prefill result for a prompt beginning it has already seen and doesn't compute it again. That's cheaper and faster.
+
+How much cheaper — check your provider's documentation; the numbers change. As an example: in Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) docs, a cache read in the base case costs 0.1 of the regular input price (even less for some models), while a cache write costs more than regular input. At OpenAI, caching is [on by default](https://developers.openai.com/api/docs/guides/prompt-caching), and the minimum cacheable prompt length depends on the model.
+
+Both share the main rule: **the cache only works on a matching prompt beginning**. Change one character at the start, and everything after it is computed again. Hence the order:
+
+1. First what doesn't change: instructions, tool descriptions, reference documents, examples.
+2. At the end — what changes: the latest message, the result of the last step, the current time.
+
+A timestamp in the first line of the system prompt quietly switches off the cache for everything else.
+
+## Batching: why a server wants many users
+
+At a decode step the model reads all its weights from memory for the sake of one token. For a single user the GPU sits mostly idle. A server packs tokens from many conversations into one pass — this is **batching**: one read of the weights serves dozens of sequences.
+
+The Orca system ([Yu et al., OSDI 2022](https://www.usenix.org/conference/osdi22/presentation/yu)) proposed adding new conversations to the batch between generation steps, without waiting for the old ones to finish. That's why cloud inference is so cheap per token, and many providers also offer a batch mode at a discount — if the answer can wait.
+
+## Sampling: temperature and top-p
+
+At every step the model outputs not a token but probabilities for every token in the vocabulary. Which one to take is decided by **sampling**.
+
+- **Temperature** changes the shape of the distribution. Low — the model almost always takes the most likely token, and answers repeat. High — the chances even out, and answers become more varied and riskier.
+- **Top-p** (nucleus sampling, [Holtzman et al., 2020](https://arxiv.org/abs/1904.09751)) cuts off the tail: the choice is made only among the most likely tokens that together reach probability p.
+
+For agents that call tools, write JSON or code, temperature is usually lowered: you need repeatability, not imagination. For brainstorming it's raised.
+
+Two caveats. Zero temperature doesn't guarantee identical answers: on a server the result can depend on what else is in the batch ([Thinking Machines, 2025](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)). And with some providers' reasoning modes you can't touch these knobs — for example, Anthropic's [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) docs state that thinking is incompatible with changing temperature and top-p.
+
+## Speculative decoding: why some models answer faster
+
+Decode is slow because it goes one token at a time. **Speculative decoding** ([Leviathan et al., 2023](https://arxiv.org/abs/2211.17192); independently [Chen et al., 2023](https://arxiv.org/abs/2302.01318)) gets around this:
+
+1. A small, fast draft model proposes several next tokens.
+2. The large model checks them all in one parallel pass — as in prefill.
+3. Matching tokens are accepted; at the first mismatch the large model puts its own token.
+
+The method is built so that the final distribution of answers doesn't change — it's the same large model, only faster. In Leviathan et al.'s experiments on T5-XXL the speed-up was 2–3x. The more predictable the text, the more often the draft guesses right.
+
+## What this means in practice
+
+- **Prompt order is money.** Unchanging content first, changing content last. Especially for the agents from module 08, which call the model many times with the same long beginning.
+- **You pay for long context twice** — in tokens and in latency. Compress history and don't drag extras into the context (module 05).
+- **Output tokens are the most expensive.** Ask subagents for short reports, not a retelling of all their work.
+- **Temperature to fit the task.** Tools and formats — low; ideas — higher.
+
+<SelfCheck id="c17"/>
+
+<SelfCheck id="c18"/>
+
+<SelfCheck id="c19"/>
+
+</Phase>
+
+<Phase type="practice">
+
+Measure the price of a token on your agent or on an API you have access to.
+
+```
+1. Cache.
+   Send the same long prompt (a couple of thousand tokens or more) twice in a row.
+   → time to first token: [1st] / [2nd]
+   → in the response's usage field: how many tokens came from the cache?
+     (for example, cache_read_input_tokens at Anthropic, cached_tokens at OpenAI)
+
+2. Break the cache.
+   Put the current time in the first line of the prompt and repeat.
+   → what happened to the cache? move the time to the end — what changed?
+
+3. Temperature.
+   Run one prompt "return JSON with the fields …" five times at high and at low
+   temperature (if the model lets you change it).
+   → how many answers diverged in format?
+```
+
+Save your observations in `my-experiments/inference-cost.md`.
+
+The second item is the main one: check in what order your agent's system prompt is assembled, and whether something that changes sits at its very beginning.
+
+</Phase>

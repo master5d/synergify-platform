@@ -123,6 +123,9 @@ export const ASSEMBLY_MAP: AssemblyMap = {
     '09-ai-notebook/u4-formats': 'atlas.printouts',
     '09-ai-notebook/u5-practice': 'atlas.bookmark',
     '10-model-training/u1-inside-the-model': 'dyno.engine-cutaway',
+    // Пост-трейн и инференс (2026-12-17) — пока корпус узла: своя деталь = правка геометрии assembly-machine.
+    '10-model-training/u6-post-training': N,
+    '10-model-training/u7-inference': N,
     '10-model-training/u2-data-is-the-work': 'dyno.additive-barrel',
     '10-model-training/u3-fine-tuning': 'dyno.tuning-chip',
     '10-model-training/u4-evaluation': 'dyno.gauge',

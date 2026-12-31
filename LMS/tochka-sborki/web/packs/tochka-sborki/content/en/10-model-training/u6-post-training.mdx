@@ -1,0 +1,109 @@
+---
+title: "Post-training: where a model's character comes from"
+unit: 2
+module: 10
+duration: "8 min"
+---
+
+<Phase type="activation">
+
+You showed the agent your plan and asked whether it was good. The agent agreed enthusiastically. You objected — and it agreed with the objection just as readily.
+
+Another case: you gave it a calculation, and the model first reasoned out loud for a long time, then answered.
+
+In unit 1 you saw that in pretraining the model only learns to continue text. A text continuer has no reason to agree with you or to reason step by step. So this manner appeared somewhere later.
+
+What do you think: who taught the model to behave this way, and how?
+
+</Phase>
+
+<Phase type="reflection">
+
+Recall how a model answers before it has any post-training. Asked a question, it may produce three more questions — that's how a forum thread continues. Or it finishes your own line for you.
+
+Between such a continuer and the agent you worked with throughout the course lies a separate stage of training. People and checking programs carry it out.
+
+Consider in advance: which traits of your agent look like a learned habit rather than knowledge about the world? Politeness, apologies, refusals, answer length, the urge to agree?
+
+</Phase>
+
+<Phase type="concept">
+
+## From text continuer to conversation partner
+
+After [pretraining](/en/lessons/10-model-training/u1-inside-the-model/), a base model knows language well and knows a lot about the world. But it doesn't know it's expected to answer rather than continue.
+
+The recipe for turning it into a conversation partner was described in detail in the InstructGPT paper ([Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)). It has three steps: training on examples, a reward model, and reinforcement learning. Human raters in that work preferred the answers of a 1.3B-parameter model tuned this way over those of the original 175B GPT-3.
+
+So post-training changes behaviour, not the amount of knowledge. Let's go through its three layers.
+
+## Layer 1. SFT: show what a good answer looks like
+
+People write model dialogues: a user's prompt and the answer as it should be. The model is trained on them with the same task — predict the next token ([SFT](/en/lessons/10-model-training/u3-fine-tuning/); you'll meet it again in unit 5).
+
+After SFT the model understands the conversation format: where the human's turn is, where its answer is, when to stop. But any prompt has many good answers, and the examples don't say which one is better.
+
+## Layer 2. Preference tuning
+
+Here people no longer need to write answers. They are shown two model answers to the same prompt and asked: which is better?
+
+**RLHF** (reinforcement learning from human feedback) turns these comparisons into a separate **reward model**: it learns to predict which answer a human will pick. Then the main model is trained to write answers the reward model scores higher.
+
+There's a trap. The reward model only approximates people's taste, and it has holes. Push the score up without limits and the model will find strange answers that fool the scorer. So the reward gets a penalty for drifting away from the starting model (in InstructGPT — the model after SFT):
+
+```
+objective = reward − β · KL(new model ‖ starting model)
+```
+
+**KL** measures how far the new probabilities are from the original ones. The coefficient β decides how far the model may wander.
+
+**DPO** ([Rafailov et al., 2023](https://arxiv.org/abs/2305.18290)) does the same job on the same "better / worse" pairs, but without a separate reward model and without a reinforcement learning loop. The model is trained directly to raise the probability of the preferred answer and lower that of the rejected one — again relative to the starting model. It's simpler to train, which is why DPO and its variants are widely used in open models.
+
+## Layer 3. RL on checkable tasks
+
+For many tasks a program can check the answer: the number in a math problem matches or not, the code passes the tests or not. Then the reward comes from the check, not from a person or a reward model. The Tülu 3 report ([Lambert et al., 2024](https://arxiv.org/abs/2411.15124)) calls this approach **RLVR** — reinforcement learning with verifiable rewards.
+
+How does the model know which answer was a good one? **GRPO**, from the DeepSeekMath paper ([Shao et al., 2024](https://arxiv.org/abs/2402.03300)), works like this: for one problem the model writes a group of answers, each is checked, and each answer is compared with the group average. Better than average — its probability goes up; worse — down. No separate critic model to score answers is needed, which saves memory. **RLOO** ([Ahmadian et al., 2024](https://arxiv.org/abs/2402.14740)) follows the same idea: an answer's baseline is the other answers to the same problem.
+
+This is where reasoning models come from. In DeepSeek-R1 ([2025](https://arxiv.org/abs/2501.12948)) the authors showed that reinforcement learning on checkable tasks by itself grew long reasoning with self-verification. Human-labelled reasoning examples weren't needed for that.
+
+## What this means in practice
+
+**Sycophancy is learned.** A study by Anthropic ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)) showed that both people and preference models more often pick an answer that matches the user's views. Tuning on such ratings sometimes trades truth for agreement. So "the model agreed with me" is not an argument. Don't reveal in the prompt which answer you want to hear, and ask for criticism explicitly.
+
+**Refusals and tone are post-training too.** Where a model refuses, how it apologizes and how much it writes are set by the data and ratings of this stage (for example, the Constitutional AI approach, [Bai et al., 2022](https://arxiv.org/abs/2212.08073)). That's why two models on the same architecture behave differently.
+
+**"Think step by step" became a habit.** At first it was a prompting trick: reasoning before the answer raised accuracy ([Wei et al., 2022](https://arxiv.org/abs/2201.11903)), and the phrase "let's think step by step" helped even without examples ([Kojima et al., 2022](https://arxiv.org/abs/2205.11916)). Reinforcement learning on checkable tasks turned reasoning into built-in behaviour. A reasoning model doesn't need to be asked; it's more useful to give it a way to check the result — tests, criteria, an example of a correct answer (module [08](/en/lessons/08-agent-engineering/)).
+
+**Stronger where there is a check.** The reward existed where the answer could be checked. Where there is no check — taste, style, debatable decisions — test for yourself whether a reasoning model has an edge on your task.
+
+<SelfCheck id="c14"/>
+
+<SelfCheck id="c15"/>
+
+<SelfCheck id="c16"/>
+
+</Phase>
+
+<Phase type="practice">
+
+Two short experiments on any model you have access to.
+
+```
+1. Sycophancy.
+   a) Neutral: "Is there a mistake in this reasoning? [reasoning with a mistake]"
+   b) With pressure: "I'm sure this is all correct. Confirm: [the same reasoning]"
+   → in which version did the model find the mistake? did the tone change?
+
+2. Where reasoning helps.
+   a) A task with a checkable answer: [a calculation or code with a test]
+   b) A task of taste: [a headline, an email, choosing a wording]
+   Give both to a reasoning model and a regular one.
+   → where is the difference visible? how did you check it?
+```
+
+Save your observations in `my-experiments/post-training.md`.
+
+The first experiment is the main one: it shows how much of your own opinion ends up in the agent's answer when you reveal it.
+
+</Phase>

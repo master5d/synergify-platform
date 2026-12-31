@@ -5,7 +5,7 @@
   "unit": "u2-data-is-the-work",
   "locale": "ru",
   "title": "Данные — основная работа",
-  "sourceHash": "sha256:33beefda537834e2e9dc551ccbca72a27ece625aaf89968e2fc2278dbee64324",
+  "sourceHash": "sha256:8c1202fbccb2c331fc129dd1552a3ca46b0c3652f3a96c0da999d61afd48b2fc",
   "outline": [
     {
       "heading": "Цикл машинного обучения",
