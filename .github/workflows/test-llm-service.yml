@@ -1,0 +1,30 @@
+name: Test llm-service
+
+on:
+  push:
+    paths:
+      - 'llm-service/**'
+      - '.github/workflows/test-llm-service.yml'
+  pull_request:
+    paths:
+      - 'llm-service/**'
+      - '.github/workflows/test-llm-service.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: llm-service
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: llm-service/package-lock.json
+      - run: npm ci
+      - run: npm test

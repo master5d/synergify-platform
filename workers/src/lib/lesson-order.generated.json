@@ -1,0 +1,166 @@
+{
+  "living-practice": {
+    "01-living-practice": [
+      "u1-dogovor",
+      "u2-dyhanie",
+      "u3-telo",
+      "u4-imenovanie",
+      "u5-neudobnoe",
+      "u6-bez-zakuporki",
+      "u7-razgovor-s-ii",
+      "u8-krug"
+    ]
+  },
+  "one-to-one": {
+    "01-karta": [
+      "u1-gde-ya",
+      "u2-priznaki-potolka",
+      "u3-glazami-klienta",
+      "u4-granica"
+    ],
+    "02-metod": [
+      "u1-povtoryaemoe",
+      "u2-struktura",
+      "u3-na-dvoih"
+    ],
+    "03-predel": [
+      "u1-chasy-i-cena",
+      "u2-cikl",
+      "u3-predel"
+    ],
+    "04-shag": [
+      "u1-kakaya-vstrecha",
+      "u2-kogo-pozvat",
+      "u3-kak-skazat",
+      "u4-plan"
+    ]
+  },
+  "retreat": {
+    "01-sdelka": [
+      "u1-roli",
+      "u2-odna-sdelka",
+      "u3-pribyl-i-cena",
+      "u4-kassa"
+    ],
+    "02-otmeny-zakon": [
+      "u1-dva-kalendarya",
+      "u2-nevozvratnyj",
+      "u3-paketnyj-tur",
+      "u4-strahovka-kurs-telo"
+    ],
+    "03-vedushchiy-zamysel": [
+      "u1-gost",
+      "u2-auditoriya-sovedushchij",
+      "u3-prodazhi-kassa",
+      "u4-do-zaezda",
+      "u5-buklet",
+      "u6-auditoriya-do-retrita",
+      "u7-region"
+    ],
+    "04-vedushchiy-programma": [
+      "u1-kartochka-praktiki",
+      "u2-setka-dnej",
+      "u3-anketa-menyu",
+      "u4-logistika",
+      "u5-retrit-i-posle",
+      "u6-kogda-ne-tak"
+    ],
+    "05-ploshchadka-model": [
+      "u1-paket-stavka",
+      "u2-pitanie",
+      "u3-zagruzka",
+      "u4-okupaemost"
+    ],
+    "06-ploshchadka-vedushchie": [
+      "u1-kogo-puskat",
+      "u2-usloviya-ploshchadki",
+      "u3-soprovozhdenie"
+    ]
+  },
+  "tochka-sborki": {
+    "00-kickstart": [
+      "u0-azbuka",
+      "u1-map",
+      "u2-tools",
+      "u3-first-steps",
+      "u4-sources"
+    ],
+    "01-introduction": [
+      "u1-activation",
+      "u2-four-shifts",
+      "u3-clones",
+      "u4-practice"
+    ],
+    "02-setup-guide": [
+      "u1-env-check",
+      "u2-install",
+      "u3-first-project"
+    ],
+    "03-stack-selection": [
+      "u1-activation",
+      "u2-stack-matrix",
+      "u3-behind-gfw",
+      "u4-hermes-sovereign",
+      "u5-migrate"
+    ],
+    "04-prompt-engineering": [
+      "u1-activation",
+      "u2-spec-formula",
+      "u3-magic-words",
+      "u4-sins",
+      "u5-practice"
+    ],
+    "05-context-memory": [
+      "u1-activation",
+      "u2-context-vs-prompt",
+      "u3-memory",
+      "u4-practice"
+    ],
+    "06-audio-pipeline": [
+      "u1-activation",
+      "u2-pipeline-theory",
+      "u3-build",
+      "u4-reflect",
+      "u5-schedule"
+    ],
+    "07-tools": [
+      "u1-activation",
+      "u2-mcp",
+      "u3-hooks",
+      "u4-skills",
+      "u5-practice",
+      "u6-pendel"
+    ],
+    "08-agent-engineering": [
+      "u1-activation",
+      "u2-jagged-intelligence",
+      "u3-orchestration",
+      "u4-production-infra",
+      "u5-practice",
+      "u6-agent-sdk"
+    ],
+    "09-ai-notebook": [
+      "u1-first-notebook",
+      "u2-how-it-works",
+      "u3-where-it-lies",
+      "u4-formats",
+      "u5-practice"
+    ],
+    "10-model-training": [
+      "u1-inside-the-model",
+      "u6-post-training",
+      "u7-inference",
+      "u2-data-is-the-work",
+      "u3-fine-tuning",
+      "u4-evaluation",
+      "u5-practice"
+    ],
+    "11-second-brain": [
+      "u1-your-own-brain",
+      "u2-channel",
+      "u3-skills-travel",
+      "u4-untrusted-input",
+      "u5-practice"
+    ]
+  }
+}

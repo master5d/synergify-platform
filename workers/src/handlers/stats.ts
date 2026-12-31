@@ -1,5 +1,6 @@
 // Authoritative learner counts for the owner-gated admin + lesson drop-off funnel.
 import { loadSpacedReviewStats } from '../lib/check-reviews'
+import lessonOrder from '../lib/lesson-order.generated.json'
 
 // Сколько дней без активности в курсе считается «бросил»: последний завершённый
 // урок такого ученика идёт в dropoff. Совпадает с LAPSE_SEC из lib/nudge-policy
@@ -15,14 +16,12 @@ function splitSlug(slug: string): { module: string; unit: string | null } {
   return i < 0 ? { module: slug, unit: null } : { module: slug.slice(0, i), unit: slug.slice(i + 1) }
 }
 
-// Порядок курса — из данных pack'а, без списка слагов в движке: модули и юниты
-// в _meta.json пронумерованы префиксами (`03-…`, `u2-…`), и веб сортирует их так же.
 // Сравнение посегментно и численно (u10 после u2); без номера — в конец, по алфавиту.
 const collator = new Intl.Collator('en', { numeric: true })
 function segKey(seg: string): [number, string] {
   return /^[a-z]*\d/i.test(seg) ? [0, seg] : [1, seg]
 }
-export function compareLessonSlugs(a: string, b: string): number {
+function compareNumberedSlugs(a: string, b: string): number {
   const as = a.split('/'), bs = b.split('/')
   for (let i = 0; i < Math.max(as.length, bs.length); i++) {
     if (as[i] === undefined) return -1          // модуль раньше своих юнитов
@@ -33,6 +32,25 @@ export function compareLessonSlugs(a: string, b: string): number {
     if (c !== 0) return c
   }
   return 0
+}
+
+// Assign known units to the natural sort positions of the pack's unit slugs,
+// in _meta.json order. Unknown slugs keep their natural position, including
+// when they appear between known units. One sort key per slug keeps ties transitive.
+const lessonSortKeys = new Map<string, Map<string, string>>()
+for (const [course, modules] of Object.entries(lessonOrder)) {
+  const keys = new Map<string, string>()
+  for (const [module, units] of Object.entries(modules)) {
+    const slugs = units.map(unit => `${module}/${unit}`)
+    const slots = [...slugs].sort(compareNumberedSlugs)
+    slugs.forEach((slug, index) => keys.set(slug, slots[index]))
+  }
+  lessonSortKeys.set(course, keys)
+}
+
+export function compareLessonSlugs(a: string, b: string, course: string): number {
+  const keys = lessonSortKeys.get(course)
+  return compareNumberedSlugs(keys?.get(a) ?? a, keys?.get(b) ?? b)
 }
 
 export async function getStats(
@@ -67,7 +85,7 @@ export async function getStats(
   }
   const funnel: Record<string, FunnelRow[]> = {}
   for (const course of Object.keys(bySlug).sort()) {
-    funnel[course] = bySlug[course].sort((a, b) => compareLessonSlugs(a.slug, b.slug)).map(x => x.row)
+    funnel[course] = bySlug[course].sort((a, b) => compareLessonSlugs(a.slug, b.slug, course)).map(x => x.row)
   }
 
   // Dropoff: ученики, неактивные в курсе дольше STALL_DAYS, сгруппированы по последнему
@@ -96,7 +114,7 @@ export async function getStats(
     .sort((a, b) =>
       b.r.stalled - a.r.stalled
       || a.r.course.localeCompare(b.r.course)
-      || (a.r.last_done == null ? -1 : b.r.last_done == null ? 1 : compareLessonSlugs(a.r.last_done, b.r.last_done)))
+      || (a.r.last_done == null ? -1 : b.r.last_done == null ? 1 : compareLessonSlugs(a.r.last_done, b.r.last_done, a.r.course)))
     .map(({ r, module, unit }) => ({ course: r.course, module, unit, stalled: r.stalled }))
 
   // Стоп-критерий пилота интервального повтора — только при включённом флаге: до миграции 0022 таблицы нет.

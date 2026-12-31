@@ -1,0 +1,30 @@
+name: Test synergify
+
+on:
+  push:
+    paths:
+      - 'synergify/**'
+      - '.github/workflows/test-synergify.yml'
+  pull_request:
+    paths:
+      - 'synergify/**'
+      - '.github/workflows/test-synergify.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: synergify
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: synergify/package-lock.json
+      - run: npm ci
+      - run: npm test

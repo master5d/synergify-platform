@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { getStats, compareLessonSlugs, STALL_DAYS } from './stats'
 import { LAPSE_SEC } from '../lib/nudge-policy'
+import lessonOrder from '../lib/lesson-order.generated.json'
 
 function fakeDb(counts: { users: number; progress: number; intake: number }) {
   return {
@@ -177,6 +178,19 @@ describe('getStats — funnel & dropoff on D1 (SQLite)', () => {
     seed(db, ['a'], [['a', 'c1', '00-start', OLD, OLD], ['a', 'c1', '01-next', FRESH, null]])
     expect((await stats(d1)).dropoff).toEqual([])
   })
+
+  it('uses pack order for known lessons and natural positions for old slugs in both reports', async () => {
+    const { db, d1 } = sqliteD1()
+    const course = 'tochka-sborki'
+    const module = '10-model-training'
+    const units = ['u2-legacy', 'u2-data-is-the-work', 'u7-inference', 'u6-post-training', 'u1-inside-the-model', 'u10-legacy']
+    seed(db, units, units.map(unit => [unit, course, `${module}/${unit}`, OLD, OLD]))
+
+    const s = await stats(d1)
+    const expected = ['u1-inside-the-model', 'u6-post-training', 'u2-legacy', 'u7-inference', 'u2-data-is-the-work', 'u10-legacy']
+    expect(s.funnel[course].map((r: { unit: string }) => r.unit)).toEqual(expected)
+    expect(s.dropoff.map((r: { unit: string }) => r.unit)).toEqual(expected)
+  })
 })
 
 describe('STALL_DAYS', () => {
@@ -185,8 +199,7 @@ describe('STALL_DAYS', () => {
   })
 })
 
-// Порядок в воронке выводится из слагов; сверяем его с настоящим порядком каждого pack'а
-// (module из _meta.json + массив units), чтобы расхождение нумерации ловилось здесь.
+// Сверяем данные воркера и порядок сортировки с _meta.json каждого pack'а.
 describe('compareLessonSlugs vs real course packs', () => {
   const PACKS = fileURLToPath(new URL('../../../LMS/tochka-sborki/web/packs/', import.meta.url))
   const packs = readdirSync(PACKS, { withFileTypes: true })
@@ -194,6 +207,9 @@ describe('compareLessonSlugs vs real course packs', () => {
     .map(d => d.name)
 
   it('finds at least one pack', () => expect(packs.length).toBeGreaterThan(0))
+  it('has generated order for every pack with content', () => {
+    expect(Object.keys(lessonOrder).sort()).toEqual([...packs].sort())
+  })
 
   for (const pack of packs) {
     it(`${pack}: slug order == module number + _meta units order`, () => {
@@ -204,7 +220,10 @@ describe('compareLessonSlugs vs real course packs', () => {
         .sort((a, b) => a.meta.module - b.meta.module)
       const canonical = modules.flatMap(m => [m.slug, ...m.meta.units.map((u: { slug: string }) => `${m.slug}/${u.slug}`)])
       const shuffled = [...canonical].reverse()
-      expect(shuffled.sort(compareLessonSlugs)).toEqual(canonical)
+      expect(shuffled.sort((a, b) => compareLessonSlugs(a, b, pack))).toEqual(canonical)
+      expect(lessonOrder[pack as keyof typeof lessonOrder]).toEqual(Object.fromEntries(
+        modules.map(m => [m.slug, m.meta.units.map((u: { slug: string }) => u.slug)]),
+      ))
     })
   }
 })

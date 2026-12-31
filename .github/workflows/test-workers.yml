@@ -1,0 +1,48 @@
+name: Test workers
+
+on:
+  workflow_call:
+  push:
+    # Main uses the same job as a required dependency of deploy-workers.
+    branches-ignore: [main]
+    paths:
+      - 'workers/**'
+      - 'LMS/tochka-sborki/web/lib/**'
+      - 'LMS/tochka-sborki/web/packs/**'
+      - 'LMS/tochka-sborki/web/scripts/select-pack.mjs'
+      - 'LMS/registry.json'
+      - 'LMS/care.json'
+      - '.github/workflows/test-workers.yml'
+  pull_request:
+    paths:
+      - 'workers/**'
+      - 'LMS/tochka-sborki/web/lib/**'
+      - 'LMS/tochka-sborki/web/packs/**'
+      - 'LMS/tochka-sborki/web/scripts/select-pack.mjs'
+      - 'LMS/registry.json'
+      - 'LMS/care.json'
+      - '.github/workflows/test-workers.yml'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: workers/package-lock.json
+      - name: Materialize course pack (@pack alias)
+        working-directory: LMS/tochka-sborki/web
+        run: node scripts/select-pack.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck

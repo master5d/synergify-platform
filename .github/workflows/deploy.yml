@@ -12,6 +12,7 @@ on:
       - 'workers/**'
       - 'scripts/merge-course.mjs'
       - '.github/workflows/deploy.yml'
+      - '.github/workflows/test-workers.yml'
 
 env:
   CF_ACCOUNT: '252b28b0ef2e1866c532e2622060c809'
@@ -252,7 +253,13 @@ jobs:
             --commit-message="${{ github.sha }}"
 
   # ── workers (platform API) ────────────────────────────────
+  test-workers:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test-workers.yml
+
   deploy-workers:
+    needs: test-workers
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -133,6 +133,14 @@ deploy-workers + **build-packs** — матрица остальных pack'ов
 `COURSE_PACK`) с кросс-проверкой изоляции бренда. Апгрейд движка пересобирает все курсы.
 Новый pack = slug в matrix. Секрет: `CLOUDFLARE_API_TOKEN`.
 
+Push и PR с изменениями в `workers`, `synergify` или `llm-service` запускают
+тесты затронутых пакетов. Задача `test-workers` материализует `packs/_active`,
+выполняет `npm test` и `npm run typecheck` и открывает допуск к `deploy-workers`.
+
+Порядок юнитов в статистике админки берётся из `_meta.json` каждого курса.
+После изменения списка или порядка юнитов выполни `cd workers && npm run generate:lesson-order`.
+Сгенерированный файл содержит только слаги, а тест сверяет его с исходными метаданными.
+
 Для локальной сборки зеркала запусти `npm run build:mirror` из `LMS/tochka-sborki/web`. Node передаст `COURSE_MIRROR=1` и `COURSE_BASE_PATH=/ts-gitbook` всему циклу `npm run build`, включая постобработку экспорта.
 
 ## Актуальность переводов
