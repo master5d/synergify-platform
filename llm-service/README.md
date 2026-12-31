@@ -42,3 +42,8 @@ SOVERN-гейтвей по тайнету. Наружу выставлен `ener
     npm install && npm test
     cp .env.example .env   # заполнить GATEWAY_API_KEY и API_TOKEN
     npm start
+
+## Проверка промптов автором
+
+Из `llm-service` доступны `npm run eval:prompts -- --base <git-ref>` и `npm run eval:roleplay`.
+Настройка окружения, проверки и формат журнала описаны в [руководстве eval](./eval/README.md).
