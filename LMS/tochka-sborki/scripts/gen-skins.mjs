@@ -1,5 +1,5 @@
 // scripts/gen-skins.mjs
-// Dev-time only. Generates web/lib/rpg/skins/<skin>.json via the SOVERN LiteLLM gateway.
+// Dev-time only. Generates web/lib/rpg/skins/<skin>.json via the SOVRN LiteLLM gateway.
 // Usage: LITELLM_KEY=... node scripts/gen-skins.mjs [skin1 skin2 ...]
 // 2026-09-04 (Task 9): прямой вызов Gemini убран из lms-engine — теперь идём через
 // гейтвей (SOVRN LLM routing hard rule), как и весь остальной код лабы. Ключ и модель

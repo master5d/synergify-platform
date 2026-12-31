@@ -28,7 +28,7 @@ const STACKS: StackCard[] = [
     key: 'sovereign',
     glyph: '🛡️',
     name: 'Sovereign',
-    tagline: 'Полный суверенитет, по SOVERN v3.3',
+    tagline: 'Полный суверенитет, по SOVRN v3.3',
     when: 'Есть GPU или Mac M-series. Хочешь zero-vendor-lock-in. Готов настраивать',
     tools: ['Hermes (boss-orchestrator)', 'Claude Code / Codex (workers)', 'llama-server + Qwen3-Coder-30B', 'LiteLLM gateway'],
     price: '$0 софт + железо',

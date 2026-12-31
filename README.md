@@ -32,7 +32,7 @@ cd LMS/tochka-sborki/web && npm install && npm run dev
 - **Academy storefront** (`academy/`) — the school shell at academy.synergify.com.
 - **Home** (`synergify/`) — the synergify.com umbrella site.
 - **LLM service** (`llm-service/`) — a narrow Hono service that fronts the platform's LLM calls,
-  keeping direct model access out of the edge worker. It calls the SOVERN gateway by pool alias only
+  keeping direct model access out of the edge worker. It calls the SOVRN gateway by pool alias only
   (`prose-pool`, `reasoning`, `draft-pool`; a test forbids raw provider model names) and runs on the
   hub as a hand-built container, not via compose.
 

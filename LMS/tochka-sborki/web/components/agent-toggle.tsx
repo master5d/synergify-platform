@@ -4,7 +4,7 @@ import type { Stack } from './agent-block'
 
 const STACKS: { key: Stack; glyph: string; name: string; short: string }[] = [
   { key: 'claude',     glyph: '🤖', name: 'Claude Code',   short: 'CC' },
-  { key: 'sovereign',  glyph: '🛡️', name: 'Sovereign',     short: 'SOVERN' },
+  { key: 'sovereign',  glyph: '🛡️', name: 'Sovereign',     short: 'SOVRN' },
   { key: 'cloud-oss',  glyph: '☁️', name: 'Cloud-OSS',     short: 'OSS' },
   { key: 'behind-gfw', glyph: '🌏', name: 'Behind Firewall', short: 'FW' },
 ]

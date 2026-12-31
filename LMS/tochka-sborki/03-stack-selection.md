@@ -7,7 +7,7 @@
 Курс перестал быть «Claude Code only». Модуль показывает 4 жизнеспособных стека для разных контекстов:
 
 - **Claude Code** — paid, max capability ($20+/мес)
-- **Sovereign (SOVERN)** — Hermes + локальные модели ($0 + железо)
+- **Sovereign (SOVRN)** — Hermes + локальные модели ($0 + железо)
 - **Cloud-OSS** — Hermes + OpenRouter / Cerebras free ($0–5/мес)
 - **Behind-Firewall** — Cerebras + Gemini Flash + local llama-server, для Mainland China и России без VPN (в РФ вместо Gemini — GigaChat)
 
@@ -26,7 +26,7 @@
 - В 06-audio-pipeline и 07-tools — callouts «case-study на Claude Code, паттерн агностичный»
 - AgentToggle / AgentBlock компоненты позволяют фильтровать команды в любом уроке по выбранному стеку (`localStorage.stack`)
 
-## SOVERN integration
+## SOVRN integration
 
 Модуль выровнен с `Efforts/Ongoing/SOVERN/SOVRN-PRINCIPLES.md`:
 - Free-clouds-first routing

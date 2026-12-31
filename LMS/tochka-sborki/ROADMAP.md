@@ -202,7 +202,7 @@
 - Jagged Intelligence — что AI делает блестяще, где проваливается
 - Карта делегирования: AI / AI+tool / Human
 - Архитектура multi-agent pipeline (на примере ENERV: Gmail Trigger → Gemini Router → ACL Transformer)
-- Production stack: Hetzner + Cloudflare Tunnel + Docker + n8n + Langfuse (SOVERN)
+- Production stack: Hetzner + Cloudflare Tunnel + Docker + n8n + Langfuse (SOVRN)
 - 5 блоков production-инфры: Execution / Observability / Reliability / Cost / Security
 - Грабли двойного cloudflared, hairpin через публичный IP, Langfuse v3 vs v2
 - 5-fallback LLM routing через LiteLLM
