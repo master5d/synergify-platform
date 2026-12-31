@@ -16,6 +16,8 @@ import { PassportBar } from '../retreat-core/passport-bar'
 import { download } from '../retreat-timeline/download'
 import { AnswersPanel } from './answers-panel'
 import { button, card, field, GOLD, h2, label, printPart } from './styles'
+import { QuestionnaireStyles } from './questionnaire-styles'
+import { AFTER_FORM_PATH } from '../../lib/retreat-after-form/paths'
 import { GF_UI } from './ui'
 
 const SECTIONS: SectionId[] = ['contact', 'travel', 'food', 'health', 'other']
@@ -63,21 +65,7 @@ export function RetreatGuestForm({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      <style>{`
-        .gf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.9rem; }
-        .gf-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
-        .gf-q { display: flex; gap: 0.55rem; align-items: flex-start; font-size: var(--text-sm); padding: 0.35rem 0; }
-        .gf-route { color: var(--text-secondary); font-size: var(--text-xs); }
-        .gf-print-form, .gf-print-safety, .gf-print-wishes { display: none; }
-        .gf-print-safety table, .gf-print-wishes table { width: 100%; border-collapse: collapse; font-size: 10pt; }
-        .gf-print-safety th, .gf-print-safety td, .gf-print-wishes th, .gf-print-wishes td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-align: top; }
-        @media print {
-          .gf-screen { display: none !important; }
-          body:not([data-gf-print]) .gf-print-form, body[data-gf-print="form"] .gf-print-form { display: block; }
-          body[data-gf-print="safety"] .gf-print-safety { display: block; }
-          body[data-gf-print="wishes"] .gf-print-wishes { display: block; }
-        }
-      `}</style>
+      <QuestionnaireStyles />
 
       <div className="gf-screen">
         <PassportBar locale={locale} passport={f.passport} links={[
@@ -85,6 +73,7 @@ export function RetreatGuestForm({ locale }: { locale: Locale }) {
           { href: localePath(MENU_PATH, locale) + menuHashFromPassport(f.passport), label: t.openMenuBar },
           { href: localePath(CALC_PATH, locale) + calcHashFromPassport(f.passport), label: t.openCalc },
           { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(f.passport), label: t.openProgram },
+          { href: localePath(AFTER_FORM_PATH, locale), label: locale === 'ru' ? 'Анкета после ретрита' : 'Post-retreat form' },
         ]} />
         {notice && <p role="status" style={{ ...card, color: GOLD, margin: '0 0 1.25rem', whiteSpace: 'pre-wrap' }}>{notice}</p>}
 

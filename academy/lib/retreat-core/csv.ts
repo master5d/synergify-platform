@@ -46,27 +46,33 @@ export function decodeCsvBytes(bytes: Uint8Array, fallback: 'windows-1251' | 'wi
 
 /** Разбор CSV (RFC 4180): BOM, разделитель `;` или `,` — по первой строке, кавычки с `;`, `,` и переводом строки внутри.
  *  У записи — её номер в файле (с 1, как строка таблицы): пустые строки отброшены, номера остальных не сдвинуты. */
-export function parseCsvNumbered(text: string): { row: number; cells: string[] }[] {
+export function parseCsvNumbered(text: string, strict = false): { row: number; cells: string[] }[] {
   const s = text.startsWith(BOM) ? text.slice(1) : text
-  const firstLine = s.split(/\r?\n/, 1)[0] ?? ''
+  // В строгом режиме разделитель определяют только символы вне кавычек первой записи.
+  const firstLine = strict
+    ? (s.match(/^(?:"(?:[^"]|"")*"|[^"\r\n])*/)?.[0] ?? '').replace(/"(?:[^"]|"")*"/g, '')
+    : s.split(/\r?\n/, 1)[0] ?? ''
   const sep = (firstLine.match(/;/g)?.length ?? 0) >= (firstLine.match(/,/g)?.length ?? 0) ? ';' : ','
   const rows: string[][] = []
   let row: string[] = []
   let field = ''
   let quoted = false
+  let closedQuote = false
   for (let i = 0; i < s.length; i++) {
     const c = s[i]
     if (quoted) {
       if (c === '"' && s[i + 1] === '"') { field += '"'; i++ }
-      else if (c === '"') quoted = false
+      else if (c === '"') { quoted = false; closedQuote = true }
       else field += c
-    } else if (c === '"' && field === '') quoted = true
-    else if (c === sep) { row.push(field); field = '' }
+    } else if (c === sep) { row.push(field); field = ''; closedQuote = false }
     else if (c === '\n' || c === '\r') {
       if (c === '\r' && s[i + 1] === '\n') i++
-      row.push(field); rows.push(row); row = []; field = ''
-    } else field += c
+      row.push(field); rows.push(row); row = []; field = ''; closedQuote = false
+    } else if (strict && (closedQuote || (c === '"' && field !== ''))) throw new Error('Invalid CSV quoting')
+    else if (c === '"' && field === '') quoted = true
+    else field += c
   }
+  if (strict && quoted) throw new Error('Unclosed CSV quote')
   if (field !== '' || row.length) { row.push(field); rows.push(row) }
   return rows.map((r, i) => ({ row: i + 1, cells: r.map(unsafe) })).filter((r) => r.cells.some((v) => v.trim() !== ''))
 }

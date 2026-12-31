@@ -20,6 +20,7 @@ const PATHS: string[] = [
   'instrumenty/tajmlajn',
   'instrumenty/generator-menyu',
   'instrumenty/anketa-gostya',
+  'instrumenty/anketa-posle',
   'instrumenty/konstruktor-programmy',
   'instrumenty/god-ploshchadki',
   'instrumenty/buklet',

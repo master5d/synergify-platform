@@ -3,14 +3,15 @@
 // Из сводки наружу без файла уходят только числа по диетам (агрегаты без имён).
 
 import type { Lang } from '../retreat-calc/engine'
-import { parseCsvNumbered, toCsv } from '../retreat-core/csv'
+import { toCsv } from '../retreat-core/csv'
+import { foldAnswer, lastAnswerByName, matchQuestionColumns, type AnswersTable } from '../retreat-core/form-answers'
 import type { DietId } from '../retreat-menu/engine'
 import { emptyArrival, normalizeDate, type ArrivalRow } from '../retreat-timeline/arrivals'
 import { guestLabel, PICKUP_NOTE } from './labels'
 import { normalizeOn, QUESTIONS, type ChoiceId, type Question, type QuestionId } from './questions'
 
-/** `lines[i]` — номер строки `rows[i]` в файле: пустые строки выброшены, номера не сдвигаются. */
-export interface AnswersTable { header: string[]; rows: string[][]; lines: number[] }
+export { normalizeHeader, readAnswers, type AnswersTable } from '../retreat-core/form-answers'
+
 export type ColumnMap = Partial<Record<QuestionId, number>>
 
 export interface GuestAnswer {
@@ -36,32 +37,8 @@ export interface Summary {
 
 const BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]))
 
-/** Без регистра, «ё» = «е», пробелы схлопнуты: так ведущий набирает варианты и вопросы в своём сервисе. */
-const fold = (s: string) => s.normalize('NFC').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim()
-
-/** Заголовок колонки и текст вопроса сравниваются без номера в начале, без вариантов в скобках и знаков в конце:
- *  строка из текста анкеты («13. Как вы едите (всё / …)») целиком в заголовке тоже узнаётся. */
-export function normalizeHeader(s: string): string {
-  return fold(s).replace(/^\d+[.)]\s*/, '').replace(/[\s?:.*]+$/, '').replace(/\s*\([^)]*\)$/, '').replace(/[\s?:.*]+$/, '')
-}
-
-export function readAnswers(text: string): AnswersTable {
-  const recs = parseCsvNumbered(text)
-  return { header: (recs[0]?.cells ?? []).map((h) => h.trim()), rows: recs.slice(1).map((r) => r.cells), lines: recs.slice(1).map((r) => r.row) }
-}
-
-/** Колонка совпадает с текстом вопроса или его короткой подписью на любом языке; первое совпадение выигрывает. */
 export function matchColumns(header: string[], on: QuestionId[]): ColumnMap {
-  const map: ColumnMap = {}
-  const taken = new Set<number>()
-  const cols = header.map(normalizeHeader)
-  for (const id of normalizeOn(on)) {
-    const q = BY_ID.get(id)!
-    const names = new Set([q.text.ru, q.text.en, q.short.ru, q.short.en].map(normalizeHeader))
-    const i = cols.findIndex((c, idx) => !taken.has(idx) && names.has(c))
-    if (i >= 0) { map[id] = i; taken.add(i) }
-  }
-  return map
+  return matchQuestionColumns(header, normalizeOn(on).map((id) => BY_ID.get(id)!))
 }
 
 const OTHER_PREFIX = /^(other|другое)\s*:\s*([\s\S]*)$/i
@@ -81,9 +58,9 @@ const SYNONYMS: Partial<Record<QuestionId, Record<ChoiceId, string[]>>> = {
 function recognize(q: Question, raw: string): { choice?: ChoiceId; otherText?: string } {
   const m = OTHER_PREFIX.exec(raw)
   if (m && q.choices?.includes('other')) return { choice: 'other', otherText: m[2].trim() }
-  const n = fold(raw)
-  const choice = q.choices?.find((c) => c === n || fold(q.choiceText![c].ru) === n || fold(q.choiceText![c].en) === n
-    || (SYNONYMS[q.id]?.[c] ?? []).some((s) => fold(s) === n))
+  const n = foldAnswer(raw)
+  const choice = q.choices?.find((c) => c === n || foldAnswer(q.choiceText![c].ru) === n || foldAnswer(q.choiceText![c].en) === n
+    || (SYNONYMS[q.id]?.[c] ?? []).some((s) => foldAnswer(s) === n))
   return choice ? { choice, otherText: choice === 'other' ? '' : undefined } : {}
 }
 
@@ -99,12 +76,10 @@ export function summarize(t: AnswersTable, map: ColumnMap, on: QuestionId[], gue
     return i !== undefined && i >= 0 && i < t.header.length && enabled.includes(id) ? i : undefined
   }
 
-  const guests: GuestAnswer[] = []
   const otherText = new Map<GuestAnswer, string>()
   // проблемы строки копятся при ней: строка, вытесненная повтором, уносит свои проблемы с собой
   const rowIssues = new Map<GuestAnswer, SummaryIssue[]>()
-  const byName = new Map<string, number>()
-  t.rows.forEach((cells, idx) => {
+  const answers = t.rows.map((cells, idx) => {
     const g: GuestAnswer = { row: t.lines[idx], values: {}, choice: {} }
     const own: SummaryIssue[] = []
     rowIssues.set(g, own)
@@ -124,22 +99,11 @@ export function summarize(t: AnswersTable, map: ColumnMap, on: QuestionId[], gue
         own.push({ id: 'unknown-choice', row: g.row, question: id })
       }
     }
-    // имя — без срезания скобок: «Иван Петров (Ваня)» и «Иван Петров» — разные гости
-    const key = fold(g.values.name ?? '')
-    if (!key) {
-      own.push({ id: 'no-name', row: g.row })
-      guests.push(g)
-      return
-    }
-    const prev = byName.get(key)
-    if (prev === undefined) {
-      byName.set(key, guests.length)
-      guests.push(g)
-    } else {
-      // повторная отправка формы: остаётся последняя строка, убранная называется
-      issues.push({ id: 'duplicate-guest', row: guests[prev].row, guest: g.values.name })
-      guests[prev] = g
-    }
+    if (!g.values.name) own.push({ id: 'no-name', row: g.row })
+    return g
+  })
+  const guests = lastAnswerByName(answers, (g) => g.values.name, (previous, latest) => {
+    issues.push({ id: 'duplicate-guest', row: previous.row, guest: latest.values.name })
   })
 
   const diets: Summary['diets'] = {}
