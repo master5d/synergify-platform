@@ -14,6 +14,16 @@ const BANNED: RegExp[] = [
   /воронк[аи] продаж/i, /инфобизнес/i, /пассивный доход/i, /гуру/i, /допродаж/i,
 ]
 
+const SPRINT_MARKERS = [
+  /\$\s*\d[\d,.]*(?:[km])?[ \t]+in[ \t]+\d+[ \t]+months?\b/gi,
+  /\bworth[ \t]+\$\s*\d[\d,.]*(?:[km])?[ \t]*(?:[-–—:][ \t]*)?free\b/gi,
+  /\bfirst[ \t]+\d[\d,]*(?=[ \t]+(?:people|buyers?|customers?|sign[- ]?ups?|registrants?|participants?|students?|members?|spots?|to[ \t]+(?:join|register|apply|buy))\b|[ \t]*(?:$|[!?."'»”]))/gi,
+  /\$\s*\d[\d,.]*(?:[km])?[ \t]+(?:in[ \t]+)?bonuses\b/gi,
+]
+
+// An explicitly labelled example exempts only the quoted span.
+const ANTIPATTERN_QUOTE = /(?:\banti[- ]?pattern|антипаттерн)[ \t]*:[ \t]*(?:"[^"\r\n]*"|“[^”\r\n]*”|«[^»\r\n]*»|`[^`\r\n]*`)/gi
+
 /** Banned marketing terms found in one string (lowercased matches). */
 export function lintDehustle(text: string): string[] {
   return findDehustle(text).map(m => m[0].toLowerCase())
@@ -24,6 +34,13 @@ export function findDehustle(text: string): RegExpExecArray[] {
   for (const re of BANNED) {
     const m = re.exec(text)
     if (m) found.push(m)
+  }
+  const examples = [...text.matchAll(ANTIPATTERN_QUOTE)]
+  for (const marker of SPRINT_MARKERS) {
+    const match = [...text.matchAll(marker)].find(m => !examples.some(example =>
+      m.index >= example.index && m.index + m[0].length <= example.index + example[0].length,
+    ))
+    if (match) found.push(match)
   }
   return found
 }

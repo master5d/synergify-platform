@@ -35,8 +35,17 @@ export async function decideBrief(db: D1Database, id: string, status: string): P
   if (!VALID_STATUS.includes(status)) {
     return Response.json({ error: 'invalid_status' }, { status: 400 })
   }
-  await db.prepare('UPDATE content_demand_briefs SET status = ?, decided_at = ? WHERE id = ?')
-    .bind(status, Date.now(), id).run()
+  // Guard the transition in the write so concurrent decisions cannot both succeed.
+  const previousStatus = status === 'shipped' ? 'accepted' : status === 'open' ? null : 'open'
+  const result = await db.prepare(
+    'UPDATE content_demand_briefs SET status = ?, decided_at = ? WHERE id = ? AND status = ?',
+  ).bind(status, Date.now(), id, previousStatus).run()
+  if (result.meta.changes === 0) {
+    const exists = await db.prepare('SELECT id FROM content_demand_briefs WHERE id = ?').bind(id).first()
+    return exists
+      ? Response.json({ error: 'invalid_transition' }, { status: 409 })
+      : Response.json({ error: 'not_found' }, { status: 404 })
+  }
   return Response.json({ ok: true })
 }
 

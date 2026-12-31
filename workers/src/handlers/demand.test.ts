@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
 import { listBriefs, listSignals, decideBrief } from './demand'
 
 // fake D1 that records the last SQL + bindings and returns canned rows
@@ -42,12 +44,53 @@ describe('decideBrief', () => {
     expect(res.status).toBe(400)
   })
   it('accepts a valid status', async () => {
-    const db = fakeDb()
+    const db = sqliteD1('open')
     const res = await decideBrief(db, 'b1', 'accepted')
     expect(res.status).toBe(200)
-    expect(db.calls.some((c: any) => c.binds.includes('accepted') && c.binds.includes('b1'))).toBe(true)
+    expect(db.brief('b1')).toEqual({ status: 'accepted', decided_at: expect.any(Number) })
+  })
+  it('rejects a repeated decision and rollback, preserving the stored decision', async () => {
+    const db = sqliteD1('open')
+    expect((await decideBrief(db, 'b1', 'rejected')).status).toBe(200)
+    const decision = db.brief('b1')
+    for (const next of ['rejected', 'accepted', 'open', 'shipped']) {
+      expect((await decideBrief(db, 'b1', next)).status, next).toBe(409)
+      expect(db.brief('b1')).toEqual(decision)
+    }
+  })
+  it('only ships accepted briefs and returns 404 for an unknown id', async () => {
+    const db = sqliteD1('open')
+    expect((await decideBrief(db, 'missing', 'accepted')).status).toBe(404)
+    expect((await decideBrief(db, 'b1', 'shipped')).status).toBe(409)
+    expect((await decideBrief(db, 'b1', 'accepted')).status).toBe(200)
+    expect((await decideBrief(db, 'b1', 'shipped')).status).toBe(200)
+    expect(db.brief('b1')).toMatchObject({ status: 'shipped' })
+    expect((await decideBrief(db, 'b1', 'shipped')).status).toBe(409)
   })
 })
+
+function sqliteD1(status: string) {
+  const sqlite = new DatabaseSync(':memory:')
+  sqlite.exec(readFileSync(new URL('../../migrations/0004_content_demand.sql', import.meta.url), 'utf8'))
+  sqlite.prepare('INSERT INTO content_demand_briefs VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .run('b1', 'topic', status, '{}', 3, 1, null)
+  return {
+    prepare(sql: string) {
+      const statement = sqlite.prepare(sql)
+      return {
+        bind(...args: (string | number | null)[]) {
+          return {
+            run: async () => ({ meta: { changes: statement.run(...args).changes } }),
+            first: async () => statement.get(...args) ?? null,
+          }
+        },
+      }
+    },
+    brief(id: string) {
+      return sqlite.prepare('SELECT status, decided_at FROM content_demand_briefs WHERE id = ?').get(id)
+    },
+  } as unknown as D1Database & { brief(id: string): unknown }
+}
 
 describe('listSignals', () => {
   it('returns 200 with rows', async () => {

@@ -18,8 +18,8 @@ export function outlineFindings(file: string, source: string) {
         node = node.elements[key]
         position = node.getStart(document)
       } else if (typeof key === 'string' && ts.isObjectLiteralExpression(node)) {
-        const field = node.properties.findLast(p =>
-          ts.isPropertyAssignment(p) && ts.isStringLiteral(p.name) && p.name.text === key)
+        const field = node.properties.filter(p =>
+          ts.isPropertyAssignment(p) && ts.isStringLiteral(p.name) && p.name.text === key).at(-1)
         if (!field || !ts.isPropertyAssignment(field)) break
         node = field.initializer
         position = field.getStart(document)

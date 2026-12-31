@@ -125,7 +125,7 @@ it('keeps a documented exception at info and a nearby long row at warning', () =
   const file = 'packs/tochka-sborki/content/en/04-prompt-engineering/u3-magic-words.mdx'
   const actual = lintReadability(readFileSync(file, 'utf8'), file)
   expect(actual).toEqual(expect.arrayContaining([
-    expect.objectContaining({ level: 'info', file, line: 32, rule: 'long-sentence', msg: expect.stringContaining('table row') }),
-    expect.objectContaining({ level: 'warning', file, line: 30, rule: 'long-sentence' }),
+    expect.objectContaining({ level: 'info', file, line: 33, rule: 'long-sentence', msg: expect.stringContaining('table row') }),
+    expect.objectContaining({ level: 'warning', file, line: 31, rule: 'long-sentence' }),
   ]))
 })

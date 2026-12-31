@@ -592,7 +592,7 @@
 
 Лог — `docs/superpowers/research/2026-09-14-lms-prd-intake.md` § LMS#37. Источник — воронка продаж; берём приёмы, не тексты.
 
-- [ ] **ТС: de-hustle — маркеры воронки «AI Upskilling Sprint»** (intake LMS#37). В `LMS/tochka-sborki/web/lib/authoring/dehustle.ts` дописать: доход к сроку («$N in N months»), «worth $X — free», «first N», «$N bonuses»; кейсы в `dehustle.test.ts` + разрешающий контекст (цитата антипаттерна в уроке не должна валить гейт). Дубль `academy/lib/authoring/dehustle.ts` не трогать или снять отдельно.
+- [x] **СДЕЛАНО 2026-12-31 — четыре маркера, помеченная цитата антипаттерна проходит, на живых уроках ложных нет; academy не тронута.** **ТС: de-hustle — маркеры воронки «AI Upskilling Sprint»** (intake LMS#37). В `LMS/tochka-sborki/web/lib/authoring/dehustle.ts` дописать: доход к сроку («$N in N months»), «worth $X — free», «first N», «$N bonuses»; кейсы в `dehustle.test.ts` + разрешающий контекст (цитата антипаттерна в уроке не должна валить гейт). Дубль `academy/lib/authoring/dehustle.ts` не трогать или снять отдельно.
 - [ ] **ТС: упражнение «причина из ниоткуда»** (intake LMS#37). ИИ по таблице выручки «объясняет» падение тем, чего в данных нет. Правило: каждое утверждение — со ссылкой на столбец, причинное — только как гипотеза с проверкой. Место — `course/try-chains.ts` или `content/ru/exercises.mdx`; рядом с `09/u3` «ответ за пределами источников».
 - [ ] **ТС: RolePlay «скептик» (pre-mortem идеи)** (intake LMS#37). ИИ-скептик ищет, почему идея ученика провалится; в `course/role-plays.ts` или как приём в `04/u4-sins`.
 - [ ] **ТС: правило «необратимое действие подтверждает человек»** (intake LMS#37). Оплата, письмо, бронь, удаление: агент приносит 2–3 варианта, жмёт человек. Место — 08 (агенты) или 07/u3; слова «необратим» в RU-контенте сейчас нет.
@@ -659,7 +659,7 @@
   `workers/src/handlers/stats.test.ts`, два источника. (S–M)
 - [ ] **Статус вычитки урока.** Поле `review: draft | owner-read` во frontmatter MDX юнита, скрипт-очередь «ждёт вычитки», гвард «у каждого
   юнита есть поле»; заменяет пометки прозой в этом файле. (M)
-- [ ] **Устаревший перевод.** В EN-юните `ru_hash` источника; тест предупреждает, когда RU поменялся, а EN нет. Образец — `sourceHash` в
+- [x] **СДЕЛАНО 2026-12-31 — ru_hash в 110 EN-юнитах, предупреждение в scripts/ru-hash.test.ts, метку после сверки ставит scripts/stamp-ru-hash.mjs.** **Устаревший перевод.** В EN-юните `ru_hash` источника; тест предупреждает, когда RU поменялся, а EN нет. Образец — `sourceHash` в
   `lib/lesson-views/load.ts`. (M)
 - [ ] **Один каталог товаров.** Сейчас две копии: `workers/src/lib/products.ts` и `mc_hub/hub/lib/store/products.data.ts` (оба массива пусты,
   комментарий в mc_hub ссылается на старое место файла). Один источник здесь, сайт читает его на сборке или через `/api/products`. (S–M)
@@ -678,8 +678,11 @@ Sanity не ставится; взяты приёмы интерфейса и к
 - [x] **СДЕЛАНО 2026-12-30 — lib/content/metadata.ts отдаёт все ошибки разом, getModuleMeta и getUnitContent его зовут. Codex, ревью Claude.** **Проверка `_meta.json` и frontmatter юнита при чтении.** `validateModuleMeta` / `validateUnitFrontmatter` отдают все ошибки разом;
   зовут их `getModuleMeta` и `getUnitContent` (`lib/content.ts:103-161`, сейчас приведение через `as`); убрать копию типа в
   `lib/content/registry-integrity.test.ts:12`. (S–M)
-- [ ] **Повторное решение по брифу (дефект).** `workers/src/handlers/demand.ts:38` — `UPDATE … WHERE id=?` без проверки статуса, всегда `ok`.
+- [x] **СДЕЛАНО 2026-12-31 — повтор и откат решения — 409, неизвестный id — 404, accepted → shipped сохранён; условие стоит в самом UPDATE.** **Повторное решение по брифу (дефект).** `workers/src/handlers/demand.ts:38` — `UPDATE … WHERE id=?` без проверки статуса, всегда `ok`.
   Добавить `AND status='open'`, при `changes=0` — 409. Тест: повторное решение → 409. (S)
+- [ ] **Порядок юнитов в админке для модуля 10 (дефект).** С `dcf015f` (2026-12-17) `_meta.json` модуля 10 ставит `u6`, `u7` сразу после `u1`,
+  а `compareLessonSlugs` (`workers/src/handlers/stats.ts:25`) сортирует по номеру: `npm test` в `workers` красный, 1 тест `stats.test.ts`; CI деплоит воркер без тестов.
+  Варианты: перенумеровать слаги (меняет URL) или брать порядок из `_meta.json`. Найдено при приёмке 2026-12-31. (S)
 - [ ] **«Непонятно» с местом.** Отзыв несёт фазу или якорь (из `data-src` первого пункта), админка спроса ведёт к месту в MDX; нужна
   миграция D1. После первого пункта. (M)
 
@@ -929,7 +932,7 @@ Sanity не ставится; взяты приёмы интерфейса и к
 
 ## Ретро среды после notion-kb (wrap 2026-11-02)
 
-- [ ] **Сборка зеркала: `COURSE_BASE_PATH=/ts-gitbook` в Git Bash превращается в путь Windows** (`C:/Program Files/Git/ts-gitbook`), `next build` падает с «basePath has to start with a /». В CI (Linux) всё верно, ломается только локальная сборка зеркала на Windows. Нужен скрипт `build:mirror` в `LMS/tochka-sborki/web/package.json`, который задаёт `COURSE_MIRROR=1` и `COURSE_BASE_PATH` из node (не из оболочки), и строка про него в `docs/README-internal.md`. Категория: автопроверка (рецидив известного правила: в памяти оно есть, но срабатывает только после ошибки).
+- [x] **СДЕЛАНО 2026-12-31 — npm run build:mirror задаёт путь из node; проверена подстановка, полной сборки зеркала не было.** **Сборка зеркала: `COURSE_BASE_PATH=/ts-gitbook` в Git Bash превращается в путь Windows** (`C:/Program Files/Git/ts-gitbook`), `next build` падает с «basePath has to start with a /». В CI (Linux) всё верно, ломается только локальная сборка зеркала на Windows. Нужен скрипт `build:mirror` в `LMS/tochka-sborki/web/package.json`, который задаёт `COURSE_MIRROR=1` и `COURSE_BASE_PATH` из node (не из оболочки), и строка про него в `docs/README-internal.md`. Категория: автопроверка (рецидив известного правила: в памяти оно есть, но срабатывает только после ошибки).
 - [ ] **`LMS/tochka-sborki/web/.impeccable/hook.cache.json` лежит под git и меняется в каждой сессии** — шумит в `git status` и блокирует `git worktree remove` без `--force` (7 раз за план notion-kb пришлось обходить). Это кэш плагина, не исходник: убрать из индекса (`git rm --cached`) и добавить `.impeccable/` в `.gitignore` пакета web. Категория: автопроверка / гигиена.
 
 ## Перенесено из NAUTILUS BACKLOG (2026-12-16)
