@@ -8,7 +8,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["../LMS/tochka-sborki/web/*"],
-      "@pack/*": ["../LMS/tochka-sborki/web/packs/_active/*"]
+      "@pack/*": ["../LMS/tochka-sborki/web/packs/_active/*"],
+      "typescript": ["./node_modules/typescript"]
     },
     "strict": true,
     "noEmit": true,
