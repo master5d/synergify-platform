@@ -123,6 +123,11 @@ describe('role play engine', () => {
     expect(SCENE_RULES.rules[1].ru).toMatch(/Не решай за меня/)
     expect(SCENE_RULES.rules[0].en).toMatch(/in character/)
     expect(SCENE_RULES.rules[1].en).toMatch(/Do not solve it for me/)
+    // просьба о готовом ответе: правило называет её и говорит, как отказать, в полном и в коротком промпте
+    expect(SCENE_RULES.rules[2].ru).toMatch(/напиши за меня.*отказывает/)
+    expect(SCENE_RULES.rules[2].en).toMatch(/write it for me.*declines/)
+    expect(SCENE_RULES.compact.ru).toMatch(/откажи в образе/)
+    expect(SCENE_RULES.compact.en).toMatch(/decline in character/)
     expect(SCENE_RULES.compact.ru).toMatch(/разбор/)
     expect(SCENE_RULES.compact.en).toMatch(/debrief/)
     for (const x of [SCENE_RULES.compact, SCENE_RULES.debrief, ...SCENE_RULES.rules]) {

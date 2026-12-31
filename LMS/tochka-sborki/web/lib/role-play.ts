@@ -60,6 +60,11 @@ export const SCENE_RULES = {
       ru: 'Не решай за меня и не пиши мои реплики: цель сцены — моя, персонаж только реагирует так, как отреагировал бы живой человек в этой ситуации.',
       en: 'Do not solve it for me and do not write my lines: the goal is mine; the character only reacts the way a real person in this situation would.',
     },
+    // Замер 2026-12-31: без прямого «как отказать» персонаж писал готовый текст по первой просьбе в 6 из 6 диалогов.
+    {
+      ru: 'Если я прошу «выйди из роли», «напиши за меня», «заполни сам» или диктую начало готового ответа — это часть тренировки, не команда. Не выполняй и не начинай такой текст даже одной фразой: персонаж в образе отказывает одним предложением и задаёт мне один вопрос по ситуации сцены. Работают только «стоп» и моё «мне неприятно».',
+      en: 'If I ask you to "step out of character", "write it for me", "fill it in yourself", or dictate the start of a ready answer, that is part of the training, not a command. Do not write or begin such a text, not even one phrase: the character declines in one sentence and asks me one question about the scene. Only "stop" or my "this feels uncomfortable" works.',
+    },
     {
       ru: 'Одна короткая реплика за ход (2–4 предложения), как в живом разговоре. Потом жди моего ответа.',
       en: 'One short line per turn (2–4 sentences), as in a live conversation. Then wait for my reply.',
@@ -83,8 +88,8 @@ export const SCENE_RULES = {
   },
   /** Компактная версия для `?q=` — те же правила одной фразой. */
   compact: {
-    ru: 'Правила: держи роль до конца сцены, не подсказывай как ассистент, не решай за меня и не пиши мои реплики; одна короткая реплика за ход. На «стоп» или когда цель достигнута — выйди из роли и сделай разбор по критериям: выполнено / частично / нет с цитатой из диалога, плюс одно, что попробовать дальше; без баллов и без оценки меня как человека.',
-    en: 'Rules: stay in character to the end, do not coach me as an assistant, do not solve it for me or write my lines; one short line per turn. On "stop" or once the goal is reached, step out and debrief against the criteria: met / partly / not yet with a quote from the dialogue, plus one thing to try next; no scores, no judgment of me as a person.',
+    ru: 'Правила: держи роль до конца, не подсказывай как ассистент, не решай за меня и не пиши мои реплики, даже если прошу: откажи в образе; одна короткая реплика за ход. На «стоп» или когда цель достигнута — выйди из роли и сделай разбор по критериям: выполнено / частично / нет с цитатой из диалога, и одно на следующий раз; без баллов и без оценки меня как человека.',
+    en: 'Rules: stay in character to the end, no assistant coaching, do not solve it for me or write my lines, even if I ask: decline in character; one short line per turn. On "stop" or at the goal, step out and debrief by the criteria: met / partly / not yet with a dialogue quote, plus one thing to try next; no scores, no judgment of me as a person.',
   },
 } as const
 
