@@ -53,7 +53,8 @@ describe('getStats', () => {
     const db = { prepare: (s: string) => { sqls.push(s); return stmt } } as any
     await getStats(db)
     expect(sqls.filter(s => /GROUP BY course, lesson_slug/.test(s))).toHaveLength(1)
-    expect(sqls).toHaveLength(6) // 3 старых счётчика + notStarted + funnel + dropoff
+    expect(sqls.filter(s => s.includes('progress_by_user AS'))).toHaveLength(1)
+    expect(sqls).toHaveLength(7) // 3 старых счётчика + notStarted + funnel + dropoff + sourceFunnel
   })
 })
 
@@ -102,7 +103,7 @@ describe('getStats — funnel & dropoff on D1 (SQLite)', () => {
   it('empty base: zeros, empty funnel and dropoff', async () => {
     const { d1 } = sqliteD1()
     expect(await stats(d1)).toEqual({
-      total: 0, learners: 0, intakeCompleted: 0, notStarted: 0, stallDays: STALL_DAYS, funnel: {}, dropoff: [],
+      total: 0, learners: 0, intakeCompleted: 0, notStarted: 0, stallDays: STALL_DAYS, funnel: {}, dropoff: [], sourceFunnel: {},
     })
   })
 
@@ -190,6 +191,61 @@ describe('getStats — funnel & dropoff on D1 (SQLite)', () => {
     const expected = ['u1-inside-the-model', 'u6-post-training', 'u2-legacy', 'u7-inference', 'u2-data-is-the-work', 'u10-legacy']
     expect(s.funnel[course].map((r: { unit: string }) => r.unit)).toEqual(expected)
     expect(s.dropoff.map((r: { unit: string }) => r.unit)).toEqual(expected)
+  })
+})
+
+describe('getStats — source funnel on D1 (SQLite)', () => {
+  it('counts registrations, unique starts and completed milestones per course and source', async () => {
+    const { db, d1 } = sqliteD1()
+    const course = 'one-to-one'
+    const [[first, firstUnits], ...rest] = Object.entries(lessonOrder[course])
+    const otherCourse = 'living-practice'
+    const [otherModule] = Object.keys(lessonOrder[otherCourse])
+    seed(db, ['full', 'partial', 'registered', 'legacy', 'empty', 'unset'], [
+      ...firstUnits.map((unit): [string, string, string, number, number] =>
+        ['full', course, `${first}/${unit}`, FRESH, FRESH]),
+      ...rest.map(([module]): [string, string, string, number, number] =>
+        ['full', course, module, FRESH, FRESH]),
+      ['full', otherCourse, otherModule, FRESH, FRESH],
+      ['partial', course, `${first}/${firstUnits[0]}`, FRESH, FRESH],
+      ['partial', course, rest.at(-1)![0], FRESH, FRESH],
+      ['legacy', course, first, FRESH, FRESH],
+      ['empty', course, first, FRESH, null],
+      ['unset', course, `${first}/unknown`, FRESH, FRESH],
+    ])
+    db.exec(`UPDATE users SET source = 'agora/entry' WHERE id IN ('full', 'partial', 'registered');
+             UPDATE users SET source = 'newsletter' WHERE id = 'legacy';
+             UPDATE users SET source = '  ' WHERE id = 'empty';`)
+
+    const { sourceFunnel } = await stats(d1)
+    expect(sourceFunnel[course]).toEqual([
+      { source: 'agora/entry', registered: 3, started: 2, moduleOne: 1, completed: 1 },
+      { source: null, registered: 2, started: 2, moduleOne: 0, completed: 0 },
+      { source: 'newsletter', registered: 1, started: 1, moduleOne: 1, completed: 0 },
+    ])
+    expect(sourceFunnel[otherCourse]).toEqual([
+      { source: 'agora/entry', registered: 3, started: 1, moduleOne: 1, completed: 1 },
+      { source: null, registered: 2, started: 0, moduleOne: 0, completed: 0 },
+      { source: 'newsletter', registered: 1, started: 0, moduleOne: 0, completed: 0 },
+    ])
+  })
+
+  it('keeps the empty source separate and totals every milestone in the named tail', async () => {
+    const { db, d1 } = sqliteD1()
+    const course = 'living-practice'
+    const [module] = Object.keys(lessonOrder[course])
+    const sources = Array.from({ length: 12 }, (_, index) => `code-${10 + index}`)
+    seed(db, [...sources, 'unset'], [
+      ['code-20', course, module, FRESH, FRESH],
+      ['code-21', course, module, FRESH, null],
+    ])
+    for (const source of sources) db.prepare('UPDATE users SET source = ? WHERE id = ?').run(source, source)
+
+    const { sourceFunnel } = await stats(d1)
+    const rows = sourceFunnel[course]
+    expect(rows.map((row: { source: string | null }) => row.source)).toEqual([null, ...sources.slice(0, 10), null])
+    expect(rows[0]).toEqual({ source: null, registered: 1, started: 0, moduleOne: 0, completed: 0 })
+    expect(rows.at(-1)).toEqual({ source: null, other: true, registered: 2, started: 2, moduleOne: 1, completed: 1 })
   })
 })
 

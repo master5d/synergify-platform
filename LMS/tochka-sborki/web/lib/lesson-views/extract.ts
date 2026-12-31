@@ -49,16 +49,23 @@ export function normalizeEol(s: string): string {
   return s.replace(/\r\n?/g, '\n')
 }
 
+const withoutField = (mdx: string, field: RegExp) =>
+  mdx.replace(/^---\r?\n(?:[\s\S]*?\r?\n)?---(?=\r?\n|$)/, header => header.replace(field, ''))
+
 /** The translation stamp records editorial review and does not change the lesson view. */
 export function withoutRuHash(mdx: string): string {
-  return mdx.replace(/^---\r?\n(?:[\s\S]*?\r?\n)?---(?=\r?\n|$)/,
-    header => header.replace(/^ru_hash:[^\r\n]*\r?\n/m, ''))
+  return withoutField(mdx, /^ru_hash:[^\r\n]*\r?\n/m)
+}
+
+/** The proofreading status is editorial too: it changes neither the lesson view nor the translation. */
+export function withoutReview(mdx: string): string {
+  return withoutField(mdx, /^review:[^\r\n]*\r?\n/m)
 }
 
 /** Хэш источника: MDX юнита (LF) + самопроверки этого юнита. Меняется при правке урока или его вопросов. */
 export function sourceHash(mdx: string, checks: SelfCheckItem[]): string {
   const h = createHash('sha256')
-  h.update(normalizeEol(withoutRuHash(mdx)))
+  h.update(normalizeEol(withoutReview(withoutRuHash(mdx))))
   h.update('\n\u0000checks\u0000\n')
   h.update(JSON.stringify(checks))
   return `sha256:${h.digest('hex')}`

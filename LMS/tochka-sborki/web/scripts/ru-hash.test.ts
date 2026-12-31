@@ -31,3 +31,12 @@ it('reports stale or missing translation stamps as warnings', () => {
     warnIfStale(readFileSync(unit.ru, 'utf8'), readFileSync(unit.en, 'utf8'), unit.id)
   }
 })
+
+it('keeps an existing translation stamp through review status changes', () => {
+  const ru = '---\ntitle: Урок\n---\nПервый шаг.\n'
+  const en = '---\ntitle: Lesson\n---\nFirst step.\n'
+  const stamped = stampRuHash(ru, en)
+  const reviewed = ru.replace('title: Урок', 'title: Урок\nreview: owner-read')
+  expect(stampRuHash(reviewed, en)).toBe(stamped)
+  expect(stampRuHash(reviewed.replace('Первый', 'Второй'), en)).not.toBe(stamped)
+})

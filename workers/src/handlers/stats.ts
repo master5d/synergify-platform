@@ -9,6 +9,14 @@ export const STALL_DAYS = 14
 
 export interface FunnelRow { module: string; unit: string | null; reached: number; completed: number }
 export interface DropoffRow { course: string; module: string | null; unit: string | null; stalled: number }
+interface SourceFunnelRow {
+  source: string | null
+  registered: number
+  started: number
+  moduleOne: number
+  completed: number
+  other?: true
+}
 
 // lesson_slug — «модуль» или «модуль/юнит»; плоские уроки (cheatsheet…) — как модуль без юнита.
 function splitSlug(slug: string): { module: string; unit: string | null } {
@@ -51,6 +59,89 @@ for (const [course, modules] of Object.entries(lessonOrder)) {
 export function compareLessonSlugs(a: string, b: string, course: string): number {
   const keys = lessonSortKeys.get(course)
   return compareNumberedSlugs(keys?.get(a) ?? a, keys?.get(b) ?? b)
+}
+
+const SOURCE_LIMIT = 10
+const sourceFunnelCatalog = JSON.stringify(Object.fromEntries(
+  Object.entries(lessonOrder).map(([course, modules]) =>
+    [course, Object.entries(modules).map(([slug, units]) => ({ slug, units }))]),
+))
+
+async function loadSourceFunnel(db: D1Database): Promise<Record<string, SourceFunnelRow[]>> {
+  // Registration is shared across courses. Progress is counted once per registered user and course.
+  const { results } = await db.prepare(
+    `WITH modules AS (
+       SELECT pack.key AS course, m.key AS position,
+              json_extract(m.value, '$.slug') AS slug,
+              json_extract(m.value, '$.units') AS units,
+              json_array_length(m.value, '$.units') AS unit_count
+       FROM json_each(?) pack, json_each(pack.value) m
+     ), courses AS (
+       SELECT course, COUNT(*) AS module_count FROM modules GROUP BY course
+     ), lessons AS (
+       SELECT course, position, unit_count, slug AS lesson_slug, 1 AS whole_module FROM modules
+       UNION ALL
+       SELECT course, position, unit_count, slug || '/' || unit.value, 0
+       FROM modules, json_each(modules.units) unit
+     ), progress_by_module AS (
+       SELECT p.user_id, p.course, l.position,
+              MAX(CASE WHEN p.completed_at IS NOT NULL AND l.whole_module = 1 THEN 1 ELSE 0 END) AS legacy_done,
+              COUNT(DISTINCT CASE WHEN p.completed_at IS NOT NULL AND l.whole_module = 0 THEN l.lesson_slug END) AS units_done,
+              MAX(l.unit_count) AS unit_count
+       FROM progress p
+       JOIN courses c ON c.course = p.course
+       LEFT JOIN lessons l ON l.course = p.course AND l.lesson_slug = p.lesson_slug
+       GROUP BY p.user_id, p.course, l.position
+     ), progress_by_user AS (
+       SELECT user_id, course,
+              MAX(CASE WHEN position = 0 AND done THEN 1 ELSE 0 END) AS module_one,
+              SUM(done) AS modules_done
+       FROM (
+         SELECT user_id, course, position,
+                CASE WHEN legacy_done OR (unit_count > 0 AND units_done = unit_count)
+                     THEN 1 ELSE 0 END AS done
+         FROM progress_by_module
+       )
+       GROUP BY user_id, course
+     ), registered AS (
+       SELECT NULLIF(TRIM(source), '') AS source, COUNT(*) AS registered
+       FROM users GROUP BY NULLIF(TRIM(source), '')
+     ), milestones AS (
+       SELECT p.course, NULLIF(TRIM(u.source), '') AS source, COUNT(*) AS started,
+              SUM(p.module_one) AS moduleOne,
+              SUM(CASE WHEN p.modules_done = c.module_count THEN 1 ELSE 0 END) AS completed
+       FROM progress_by_user p
+       JOIN users u ON u.id = p.user_id
+       JOIN courses c ON c.course = p.course
+       GROUP BY p.course, NULLIF(TRIM(u.source), '')
+     )
+     SELECT c.course, r.source, r.registered, COALESCE(m.started, 0) AS started,
+            COALESCE(m.moduleOne, 0) AS moduleOne, COALESCE(m.completed, 0) AS completed
+     FROM courses c CROSS JOIN registered r
+     LEFT JOIN milestones m ON m.course = c.course AND m.source IS r.source
+     ORDER BY c.course, r.registered DESC, r.source`
+  ).bind(sourceFunnelCatalog).all<SourceFunnelRow & { course: string }>()
+
+  const funnel: Record<string, SourceFunnelRow[]> = {}
+  const named = new Map<string, number>()
+  const other = new Map<string, SourceFunnelRow>()
+  for (const { course, ...row } of results ?? []) {
+    const rows = funnel[course] ??= []
+    const count = named.get(course) ?? 0
+    if (row.source === null || count < SOURCE_LIMIT) {
+      rows.push(row)
+      if (row.source !== null) named.set(course, count + 1)
+      continue
+    }
+    const tail = other.get(course) ?? { source: null, other: true, registered: 0, started: 0, moduleOne: 0, completed: 0 }
+    tail.registered += row.registered
+    tail.started += row.started
+    tail.moduleOne += row.moduleOne
+    tail.completed += row.completed
+    other.set(course, tail)
+  }
+  for (const [course, row] of other) funnel[course].push(row)
+  return funnel
 }
 
 export async function getStats(
@@ -119,6 +210,7 @@ export async function getStats(
 
   // Стоп-критерий пилота интервального повтора — только при включённом флаге: до миграции 0022 таблицы нет.
   const spacedReview = opts.spacedReview ? await loadSpacedReviewStats(db, nowSec) : undefined
+  const sourceFunnel = await loadSourceFunnel(db)
 
-  return Response.json({ total, learners, intakeCompleted, notStarted, stallDays: STALL_DAYS, funnel, dropoff, spacedReview })
+  return Response.json({ total, learners, intakeCompleted, notStarted, stallDays: STALL_DAYS, funnel, dropoff, spacedReview, sourceFunnel })
 }

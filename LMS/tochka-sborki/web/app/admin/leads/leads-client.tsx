@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useMemo, useState } from 'react'
+import { SourceFunnel, type SourceFunnelRow } from '@/components/admin/source-funnel'
 
 interface Lead {
   id: string
@@ -21,6 +22,7 @@ interface Stats {
   stallDays?: number
   funnel?: Record<string, FunnelRow[]>
   dropoff?: DropoffRow[]
+  sourceFunnel?: Record<string, SourceFunnelRow[]>
   /** Стоп-критерий пилота интервального повтора; приходит только при SPACED_REVIEW_ENABLED="1" в воркере. */
   spacedReview?: { course: string; eligible: number; answered: number }[]
 }
@@ -124,6 +126,7 @@ export function LeadsClient() {
           ))}
         </div>
       )}
+      {stats?.sourceFunnel && <SourceFunnel courses={stats.sourceFunnel} />}
       {stats?.funnel && Object.keys(stats.funnel).length > 0 && (
         <section style={{ marginBottom: '2rem' }}>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '.75rem' }}>Воронка по урокам</h2>
