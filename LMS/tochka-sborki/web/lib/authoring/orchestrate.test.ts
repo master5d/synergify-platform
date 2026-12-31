@@ -36,6 +36,6 @@ describe('runAuthoringPass', () => {
     const r = runAuthoringPass(SAMPLE_OUTLINE, { '01-sample/u1-intro': longHook }, 'en')
     const u1 = r.units.find(u => u.unitSlug === 'u1-intro')!
     expect(u1.status).toBe('needs-polish')
-    expect(u1.findings?.some(f => /long sentence/.test(f))).toBe(true)
+    expect(u1.findings?.some(f => /long sentence/.test(f.msg))).toBe(true)
   })
 })

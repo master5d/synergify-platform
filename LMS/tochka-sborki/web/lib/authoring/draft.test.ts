@@ -43,11 +43,11 @@ describe('validateDraftMdx', () => {
   })
   it('flags a missing/reordered phase', () => {
     const noReflection = valid.replace(/<Phase type="reflection">[\s\S]*?<\/Phase>\n\n/, '')
-    expect(validateDraftMdx(noReflection).some(e => /phase/i.test(e))).toBe(true)
+    expect(validateDraftMdx(noReflection).some(e => /phase/i.test(e.msg))).toBe(true)
   })
   it('flags a write/type imperative in activation', () => {
     const dirty = valid.replace('Run it in your head', 'Write it down and run it')
-    expect(validateDraftMdx(dirty).some(e => /activation/.test(e))).toBe(true)
+    expect(validateDraftMdx(dirty).some(e => /activation/.test(e.msg))).toBe(true)
   })
   it('does not flag write/type inside quotes, code or descriptive use (EN false positives, wave 18)', () => {
     // 01-introduction/u2-four-shifts (activation): quoted prompt
@@ -72,6 +72,6 @@ describe('validateDraftMdx', () => {
   })
   it('flags a de-hustle term', () => {
     const dirty = valid.replace('Do this:', 'Do this for passive income:')
-    expect(validateDraftMdx(dirty).some(e => /passive income/.test(e))).toBe(true)
+    expect(validateDraftMdx(dirty).some(e => /passive income/.test(e.msg))).toBe(true)
   })
 })

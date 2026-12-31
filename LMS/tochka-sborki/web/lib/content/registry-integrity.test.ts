@@ -2,24 +2,18 @@ import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync } from 'fs'
 import { dirname, join } from 'path'
 import { CONTENT_ROOT } from '../pack'
+import { getModuleMeta, getUnitContent } from '../content'
 import { fileURLToPath } from 'url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const CONTENT = CONTENT_ROOT // S3: контент в course-pack
 const LOCALES = ['ru', 'en'] as const
 
-interface UnitMeta { slug: string; title: string }
-interface ModuleMeta { module: number; title: string; units: UnitMeta[] }
-
 function modules(locale: string): string[] {
   return readdirSync(join(CONTENT, locale), { withFileTypes: true })
     .filter((e) => e.isDirectory() && /^\d{2}-/.test(e.name))
     .map((e) => e.name)
     .sort()
-}
-
-function meta(locale: string, mod: string): ModuleMeta {
-  return JSON.parse(readFileSync(join(CONTENT, locale, mod, '_meta.json'), 'utf8'))
 }
 
 function unitFiles(locale: string, mod: string): string[] {
@@ -49,7 +43,7 @@ describe('каждый юнит объявлен ровно один раз', ()
   for (const locale of LOCALES) {
     for (const mod of modules(locale)) {
       it(`${locale}/${mod}: _meta и файлы совпадают`, () => {
-        const declared = meta(locale, mod).units.map((u) => u.slug).sort()
+        const declared = getModuleMeta(mod, locale).units.map((u) => u.slug).sort()
         const onDisk = unitFiles(locale, mod)
         const notDeclared = onDisk.filter((s) => !declared.includes(s))
         const noFile = declared.filter((s) => !onDisk.includes(s))
@@ -92,13 +86,14 @@ describe('локали содержат одинаковый набор мате
 describe('фронтматтер согласован с местом юнита в курсе', () => {
   for (const locale of LOCALES) {
     for (const mod of modules(locale)) {
-      const m = meta(locale, mod)
+      const m = getModuleMeta(mod, locale)
       it(`${locale}/${mod}: module и unit совпадают с деревом`, () => {
         const expectedModule = Number(mod.slice(0, 2))
         expect(m.module, `_meta.module не совпадает с именем каталога`).toBe(expectedModule)
 
         const wrong: string[] = []
         m.units.forEach((u, i) => {
+          const { unitMeta } = getUnitContent(mod, u.slug, locale)
           const fm = frontmatter(locale, mod, u.slug)
           const unitNo = Number(/^unit:\s*(\d+)/m.exec(fm)?.[1])
           const modNo = Number(/^module:\s*(\d+)/m.exec(fm)?.[1])
@@ -106,6 +101,7 @@ describe('фронтматтер согласован с местом юнита
           if (unitNo !== i + 1) wrong.push(`${u.slug}: unit=${unitNo}, а стоит ${i + 1}-м`)
           if (modNo !== expectedModule) wrong.push(`${u.slug}: module=${modNo}, а лежит в ${mod}`)
           if (title !== u.title) wrong.push(`${u.slug}: заголовок «${title}» ≠ «${u.title}» из _meta`)
+          expect(unitMeta).toMatchObject({ slug: u.slug, unit: i + 1, module: expectedModule, title: u.title })
         })
         expect(wrong, wrong.join('; ')).toEqual([])
       })

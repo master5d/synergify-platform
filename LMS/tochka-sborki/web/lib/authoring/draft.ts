@@ -3,7 +3,10 @@
 // into a valid 4-Phase MDX lesson draft (S4 polishes the prose later). Pure, no LLM/I/O.
 import type { Locale } from '@/lib/dictionaries'
 import type { ResearchNotes } from './research'
-import { lintDehustle } from './dehustle'
+import { findDehustle } from './dehustle'
+import { lineAt, normalizeEol, phaseBlock, phaseOrderFinding, type Finding } from './finding'
+
+export { normalizeEol } from './finding'
 
 export interface DraftInput {
   unitTitle: string
@@ -109,14 +112,6 @@ export function draftLesson(i: DraftInput): string {
   ].join('\n') + sources
 }
 
-/** Reusable MDX conformance check (also validates S4's polished output later).
- *  [] = conforms. */
-/** Файл урока с CRLF (Windows-чекаут, autocrlf) или BOM → LF без BOM. Без этого `^---\ntitle:` не видит
- *  фронтматтер и линтер кричит «missing title» у полностью годного урока (хвост волны 18). */
-export function normalizeEol(text: string): string {
-  return text.replace(/^﻿/, '').replace(/\r\n?/g, '\n')
-}
-
 /** Activation/reflection must stay mental: the learner is never told to write or type.
  *  The rule catches the DIRECTIVE, not the word. Cut first: quoted speech ("…", “…”, «…», „…“),
  *  inline/fenced code and `>` blockquotes — those quote someone else's prompt («"write me a post"»,
@@ -124,35 +119,42 @@ export function normalizeEol(text: string): string {
  *  after `:;,—–`, or after and/then/now/please/first/next) — «learned to write prompts» and
  *  «code you still need to write» are descriptive and stay clean. RU «напиши/запиши» are imperative
  *  forms by themselves, so they count anywhere outside quotes (хвост волны 18, 2026-09-28). */
-export function hasWriteTypeImperative(text: string): boolean {
+function writeTypeImperativeLine(text: string): number | undefined {
   const prose = text
-    .replace(/```[\s\S]*?```/g, ' ')
-    .split('\n').filter(l => !/^\s*>/.test(l)).map(l => l.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')).join('\n')
+    .replace(/```[\s\S]*?```/g, block => block.replace(/[^\n]+/g, ' '))
+    .split('\n').map(l => /^\s*>/.test(l) ? '' : l.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')).join('\n')
     .replace(/`[^`\n]*`/g, ' ')
     .replace(/"[^"\n]*"|“[^”\n]*”|«[^»\n]*»|„[^“”\n]*[“”]/g, ' ')
-  if (/(^|[^\p{L}])(напиши|запиши)(?![\p{L}])/iu.test(prose)) return true
-  return /(^|[.!?:;,—–]\s*|\b(?:and|then|now|please|first|next)\s+)(?:write|type)\b/im.test(prose)
+  const match = /(^|[^\p{L}])(напиши|запиши)(?![\p{L}])/iu.exec(prose)
+    ?? /(^|[.!?:;,—–]\s*|\b(?:and|then|now|please|first|next)\s+)(?:write|type)\b/im.exec(prose)
+  if (match) return lineAt(prose, match.index + match[0].length)
 }
 
-export function validateDraftMdx(raw: string): string[] {
+export function hasWriteTypeImperative(text: string): boolean {
+  return writeTypeImperativeLine(text) !== undefined
+}
+
+/** An empty list means the draft conforms. */
+export function validateDraftMdx(raw: string, file = '<draft>'): Finding[] {
   const mdx = normalizeEol(raw)
-  const errors: string[] = []
-  if (!/^---\ntitle: "/.test(mdx)) errors.push('frontmatter: missing title')
+  const errors: Finding[] = []
+  const add = (line: number, rule: string, msg: string) => errors.push({ level: 'error', file, line, rule, msg })
+  if (!/^---\ntitle: "/.test(mdx)) add(1, 'frontmatter-title', 'frontmatter: missing title')
 
-  const phases = [...mdx.matchAll(/<Phase type="(\w+)">/g)].map(m => m[1])
-  const expected = ['activation', 'reflection', 'concept', 'practice']
-  if (phases.join(',') !== expected.join(',')) {
-    errors.push(`phases must be ${expected.join(' -> ')} (got ${phases.join(' -> ') || 'none'})`)
-  }
+  const phaseError = phaseOrderFinding(mdx, file)
+  if (phaseError) errors.push(phaseError)
 
-  const block = (type: string) =>
-    new RegExp(`<Phase type="${type}">([\\s\\S]*?)</Phase>`).exec(mdx)?.[1] ?? ''
-  for (const type of ['activation', 'reflection']) {
-    if (hasWriteTypeImperative(block(type))) {
-      errors.push(`${type}: contains a write/type imperative (must be mental)`)
+  for (const type of ['activation', 'reflection'] as const) {
+    const block = phaseBlock(mdx, type)
+    if (!block) continue
+    const line = writeTypeImperativeLine(block[1])
+    if (line !== undefined) {
+      add(lineAt(mdx, block.index) + line - 1, 'mental-phase', `${type}: contains a write/type imperative (must be mental)`)
     }
   }
 
-  for (const term of lintDehustle(mdx)) errors.push(`de-hustle: banned term "${term}"`)
+  for (const match of findDehustle(mdx)) {
+    add(lineAt(mdx, match.index), 'de-hustle', `de-hustle: banned term "${match[0].toLowerCase()}"`)
+  }
   return errors
 }

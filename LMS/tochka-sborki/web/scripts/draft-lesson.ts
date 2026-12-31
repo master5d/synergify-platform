@@ -9,6 +9,7 @@ import { parseResearchNotes } from '../lib/authoring/research'
 import { extractOutlineOption, loadOutline } from '../lib/authoring/outline-io'
 import { SAMPLE_OUTLINE } from '../lib/authoring/sample-outline'
 import type { CourseOutline } from '../lib/authoring/outline'
+import { formatFinding } from '../lib/authoring/finding'
 
 let outlinePath: string | undefined
 let rest: string[] = []
@@ -65,5 +66,5 @@ const mdx = draftLesson({
   objective: unit.objective[locale], notes, locale,
 })
 
-for (const issue of validateDraftMdx(mdx)) console.error(`# ${issue}`)
+for (const issue of validateDraftMdx(mdx, `${moduleSlug}/${unitSlug}.mdx`)) console.error(formatFinding(issue))
 console.log(mdx)

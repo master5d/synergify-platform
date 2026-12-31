@@ -9,6 +9,7 @@ import type { Bi } from '@/lib/course'
 import { validateOutline } from './outline'
 import type { CourseOutline } from './outline'
 import type { ModuleOutline as WizardModuleOutline } from './module-outline'
+import { formatFinding } from './finding'
 
 /** Читает и валидирует CourseOutline из JSON-файла. Бросает Error с понятным
  *  сообщением: файл не читается / не JSON / не проходит validateOutline. */
@@ -32,10 +33,10 @@ export function loadOutline(path: string): CourseOutline {
   }
 
   const outline = parsed as CourseOutline
-  const errors = validateOutline(outline)
+  const errors = validateOutline(outline, path, raw)
   if (errors.length) {
     throw new Error(
-      `outline "${path}" is invalid:\n` + errors.map(e => `  - ${e}`).join('\n'),
+      `outline "${path}" is invalid:\n` + errors.map(formatFinding).join('\n'),
     )
   }
   return outline

@@ -10,6 +10,7 @@ import { validateModuleOutline } from '../lib/authoring/module-outline'
 import type { ModuleOutline } from '../lib/authoring/module-outline'
 import { scaffoldModule, writeModuleScaffold } from '../lib/authoring/module-scaffold'
 import { buildResearchPrompt } from '../lib/authoring/research'
+import { formatFinding } from '../lib/authoring/finding'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 
@@ -36,8 +37,10 @@ if (!existsSync(ruRoot)) {
 }
 
 let outline: ModuleOutline
+let source: string
 try {
-  outline = JSON.parse(readFileSync(outlinePath, 'utf8'))
+  source = readFileSync(outlinePath, 'utf8')
+  outline = JSON.parse(source)
 } catch (e) {
   console.error(`cannot read/parse outline: ${outlinePath}: ${(e as Error).message}`)
   process.exit(1)
@@ -46,10 +49,10 @@ try {
 const existingModuleDirs = readdirSync(ruRoot)
   .filter(name => statSync(join(ruRoot, name)).isDirectory())
 
-const errors = validateModuleOutline(outline, existingModuleDirs)
+const errors = validateModuleOutline(outline, existingModuleDirs, outlinePath, source)
 if (errors.length) {
   console.error('Module outline invalid:')
-  for (const e of errors) console.error('  - ' + e)
+  for (const e of errors) console.error(formatFinding(e))
   process.exit(1)
 }
 

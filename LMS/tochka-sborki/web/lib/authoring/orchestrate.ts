@@ -7,6 +7,7 @@ import type { Locale } from '@/lib/dictionaries'
 import { validateOutline } from './outline'
 import { draftLesson, validateDraftMdx } from './draft'
 import { lintReadability } from './review'
+import type { Finding } from './finding'
 
 export type UnitStatus = 'needs-research' | 'ready' | 'needs-polish'
 
@@ -15,11 +16,11 @@ export interface UnitResult {
   unitSlug: string
   status: UnitStatus
   mdx?: string          // present when a draft was produced (ready | needs-polish)
-  findings?: string[]   // present + non-empty for needs-polish
+  findings?: Finding[]
 }
 
 export interface AuthoringReport {
-  outlineErrors: string[]
+  outlineErrors: Finding[]
   units: UnitResult[]
 }
 
@@ -29,8 +30,9 @@ export function runAuthoringPass(
   outline: CourseOutline,
   notesByUnit: Record<string, ResearchNotes>,
   locale: Locale,
+  outlineFile?: string,
 ): AuthoringReport {
-  const outlineErrors = validateOutline(outline)
+  const outlineErrors = validateOutline(outline, outlineFile)
   const units: UnitResult[] = []
   outline.modules.forEach((m, mi) => {
     m.units.forEach((u, ui) => {
@@ -43,10 +45,11 @@ export function runAuthoringPass(
         unitTitle: u.title[locale], unitIndex: ui, moduleIndex: mi,
         objective: u.objective[locale], notes, locale,
       })
-      const findings = [...validateDraftMdx(mdx), ...lintReadability(mdx)]
+      const file = `${m.slug}/${u.slug}.mdx`
+      const findings = [...validateDraftMdx(mdx, file), ...lintReadability(mdx, file)]
       units.push({
         moduleSlug: m.slug, unitSlug: u.slug,
-        status: findings.length ? 'needs-polish' : 'ready',
+        status: findings.some(f => f.level !== 'info') ? 'needs-polish' : 'ready',
         mdx,
         ...(findings.length ? { findings } : {}),
       })

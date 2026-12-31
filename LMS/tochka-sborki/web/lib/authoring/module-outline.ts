@@ -4,6 +4,7 @@
 // Pure-валидатор, no I/O; список занятых модульных каталогов приносит caller.
 import type { Bi } from '@/lib/course'
 import { lintDehustle } from './dehustle'
+import { outlineFindings } from './outline-findings'
 
 export interface ModuleAuthor { name: string; contact?: string }
 export interface ModuleUnitOutline { slug: string; title: Bi; objective: Bi }
@@ -27,49 +28,69 @@ function biComplete(b: Bi | undefined | null): boolean {
     && typeof b.en === 'string' && b.en.trim().length > 0
 }
 
-/** Возвращает [] когда outline валиден, иначе список человекочитаемых ошибок.
+/** Возвращает [] когда outline валиден, иначе ошибки с местом в JSON.
  *  existingModuleDirs — имена модульных каталогов content/ru/ целевого pack'а. */
-export function validateModuleOutline(o: ModuleOutline, existingModuleDirs: string[]): string[] {
-  const errors: string[] = []
+export function validateModuleOutline(
+  o: ModuleOutline, existingModuleDirs: string[], file = '<module-outline>', source = JSON.stringify(o, null, 2),
+) {
+  const { findings, add } = outlineFindings(file, source)
+  if (!o || typeof o !== 'object' || Array.isArray(o)) {
+    add([], 'module', 'module must be an object')
+    return findings
+  }
 
-  if (!MODULE_SLUG.test(o.slug ?? '')) {
-    errors.push(`module slug "${o.slug}" must match NN-slug (e.g. 02-astrologia)`)
+  if (typeof o.slug !== 'string' || !MODULE_SLUG.test(o.slug)) {
+    add(['slug'], 'module-slug', `module slug "${o.slug}" must match NN-slug (e.g. 02-astrologia)`)
   } else {
     const nn = o.slug.slice(0, 2)
     const taken = existingModuleDirs.find(d => d.slice(0, 2) === nn)
-    if (taken) errors.push(`module number ${nn} is already taken by "${taken}" — pick a free NN`)
+    if (taken) add(['slug'], 'module-number-taken', `module number ${nn} is already taken by "${taken}" — pick a free NN`)
   }
 
   if (!o.author || typeof o.author.name !== 'string' || o.author.name.trim().length === 0) {
-    errors.push('author.name must be a non-empty string')
+    add(['author', 'name'], 'author-name', 'author.name must be a non-empty string')
   }
   if (o.author && o.author.contact !== undefined && typeof o.author.contact !== 'string') {
-    errors.push('author.contact, when present, must be a string')
+    add(['author', 'contact'], 'author-contact', 'author.contact, when present, must be a string')
   }
-
-  if (!biComplete(o.title)) errors.push('module title must be non-empty in ru and en')
-  if (!biComplete(o.description)) errors.push('module description must be non-empty in ru and en')
-
-  if (!o.units || o.units.length === 0) errors.push('module must have at least one unit')
-  if (o.units && o.units.length > MAX_UNITS) errors.push(`module must have at most ${MAX_UNITS} units`)
+  if (!biComplete(o.title)) add(['title'], 'module-title', 'module title must be non-empty in ru and en')
+  if (!biComplete(o.description)) add(['description'], 'module-description', 'module description must be non-empty in ru and en')
+  const units = Array.isArray(o.units) ? o.units : []
+  if (units.length === 0) add(['units'], 'module-units', 'module must have at least one unit')
+  if (units.length > MAX_UNITS) add(['units'], 'module-units', `module must have at most ${MAX_UNITS} units`)
 
   const unitSlugs = new Set<string>()
-  for (const u of o.units ?? []) {
-    if (!UNIT_SLUG.test(u.slug)) errors.push(`unit slug "${u.slug}" must match uN-slug (e.g. u1-intro)`)
-    if (unitSlugs.has(u.slug)) errors.push(`duplicate unit slug "${u.slug}"`)
+  for (const [i, u] of units.entries()) {
+    const path = ['units', i]
+    if (!u || typeof u !== 'object' || Array.isArray(u)) {
+      add(path, 'unit', 'unit must be an object')
+      continue
+    }
+    if (typeof u.slug !== 'string' || !UNIT_SLUG.test(u.slug)) add([...path, 'slug'], 'unit-slug', `unit slug "${u.slug}" must match uN-slug (e.g. u1-intro)`)
+    if (unitSlugs.has(u.slug)) add([...path, 'slug'], 'duplicate-unit-slug', `duplicate unit slug "${u.slug}"`)
     unitSlugs.add(u.slug)
-    if (!biComplete(u.title)) errors.push(`unit "${u.slug}" title must be non-empty in ru and en`)
-    if (!biComplete(u.objective)) errors.push(`unit "${u.slug}" objective must be non-empty in ru and en`)
+    if (!biComplete(u.title)) add([...path, 'title'], 'unit-title', `unit "${u.slug}" title must be non-empty in ru and en`)
+    if (!biComplete(u.objective)) add([...path, 'objective'], 'unit-objective', `unit "${u.slug}" objective must be non-empty in ru and en`)
   }
 
-  // de-hustle по всем строкам outline (dedup)
+  // Report distinct banned terms at their first field in the outline.
   const hits = new Set<string>()
-  const scan = (s: string | undefined) => { if (s) for (const t of lintDehustle(s)) hits.add(t) }
-  scan(o.title?.ru); scan(o.title?.en); scan(o.description?.ru); scan(o.description?.en)
-  for (const u of o.units ?? []) {
-    scan(u.title?.ru); scan(u.title?.en); scan(u.objective?.ru); scan(u.objective?.en)
+  const scan = (s: Bi | undefined, path: (string | number)[]) => {
+    for (const locale of ['ru', 'en'] as const) {
+      const prose = s?.[locale]
+      if (typeof prose !== 'string') continue
+      for (const term of lintDehustle(prose)) {
+        if (hits.has(term)) continue
+        hits.add(term)
+        add([...path, locale], 'de-hustle', `de-hustle: banned term "${term}"`)
+      }
+    }
   }
-  for (const t of hits) errors.push(`de-hustle: banned term "${t}"`)
-
-  return errors
+  scan(o.title, ['title'])
+  scan(o.description, ['description'])
+  units.forEach((u, i) => {
+    scan(u?.title, ['units', i, 'title'])
+    scan(u?.objective, ['units', i, 'objective'])
+  })
+  return findings
 }

@@ -4,29 +4,25 @@
 // prose. No live LLM. Pure. Run alongside S3's validateDraftMdx.
 
 import type { Locale } from '@/lib/dictionaries'
-import { normalizeEol } from './draft'
+import { formatFinding, lineAt, normalizeEol, phaseBlock, phaseOrderFinding, PHASES, type Finding } from './finding'
+import { longSentenceException } from './review-exceptions'
 
 const MAX_SENTENCE_WORDS = 25
 const MIN_PRACTICE_CHARS = 20
-const PHASES = ['activation', 'reflection', 'concept', 'practice'] as const
 // «TODO.md» — имя файла, которому учит модуль 05, а не заглушка: TODO с расширением файла не считается
 // (то же исключение, что PLACEHOLDER в lib/content/alignment.ts).
 const LEFTOVER_TODO = /\bTODO\b(?!\.\w)/
 
-function phaseBody(mdx: string, type: string): string {
-  return new RegExp(`<Phase type="${type}">([\\s\\S]*?)</Phase>`).exec(mdx)?.[1] ?? ''
-}
-
 // Prose lines = phase body lines minus structural ones (Phase tags, MDX comments, headers),
 // with a leading bullet (`- `) or callout (`> `) marker stripped. Checked per line so that
 // bullets (which lack terminal punctuation) are never joined into one giant "sentence".
-function phaseProseLines(body: string): string[] {
+function phaseProseLines(body: string, firstLine: number) {
   return body
-    .split(/\r?\n/)
-    .map(l => l.trim())
-    .filter(l => l.length > 0 && !/^<\/?Phase/.test(l) && !/^\{\/\*/.test(l) && !/^#/.test(l))
-    .map(l => l.replace(/^-\s+/, '').replace(/^>\s*/, '').trim())
-    .filter(Boolean)
+    .split('\n')
+    .map((text, index) => ({ text: text.trim(), line: firstLine + index }))
+    .filter(({ text }) => !/^(?:<\/?Phase|\{\/\*|#)/.test(text))
+    .map(({ text, line }) => ({ text: text.replace(/^-\s+/, '').replace(/^>\s*/, '').trim(), line }))
+    .filter(({ text }) => text.length > 0)
 }
 
 // Pedagogy checks (S4 addendum, intake LMS#7/#9): mechanically decidable from the lesson
@@ -37,34 +33,54 @@ function phaseProseLines(body: string): string[] {
 // The 4-phase order is not just house style: components/phase.tsx hardcodes the same
 // PHASE_ORDER to drive the unit wizard, and validateDraftMdx enforces it for fresh drafts.
 // A shipped lesson that authored its phases out of order broke that contract silently.
-export function lintPhaseOrder(mdx: string): string[] {
+export function lintPhaseOrder(raw: string, file = '<draft>'): Finding[] {
+  const mdx = normalizeEol(raw)
   const found = [...mdx.matchAll(/<Phase type="(\w+)">/g)].map(m => m[1])
-  if (found.length === 0) return []
   const present = PHASES.filter(p => found.includes(p))
   if (found.length !== PHASES.length || present.length !== PHASES.length) return [] // missing/duplicate phase — flagged elsewhere
-  if (found.join(',') !== PHASES.join(',')) {
-    return [`phases: expected order ${PHASES.join(' -> ')} (got ${found.join(' -> ')})`]
-  }
-  return []
+  const finding = phaseOrderFinding(mdx, file)
+  return finding ? [finding] : []
 }
 
-export function lintReadability(raw: string): string[] {
+export function lintReadability(raw: string, file = '<draft>'): Finding[] {
   const mdx = normalizeEol(raw)
-  const findings: string[] = []
+  const findings: Finding[] = []
   for (const type of PHASES) {
-    const body = phaseBody(mdx, type)
-    if (body.trim().length === 0) { findings.push(`${type}: empty phase body`); continue }
-    if (LEFTOVER_TODO.test(body)) findings.push(`${type}: leftover TODO`)
+    const phase = phaseBlock(mdx, type)
+    const body = phase?.[1] ?? ''
+    const open = mdx.indexOf(`<Phase type="${type}">`)
+    const firstLine = lineAt(mdx, open < 0 ? mdx.length : open)
+    if (body.trim().length === 0) {
+      findings.push({ level: 'error', file, line: firstLine, rule: 'empty-phase', msg: `${type}: empty phase body` })
+      continue
+    }
+    const todo = LEFTOVER_TODO.exec(body)
+    if (todo) {
+      findings.push({
+        level: 'error', file, line: firstLine + lineAt(body, todo.index) - 1,
+        rule: 'leftover-todo', msg: `${type}: leftover TODO`,
+      })
+    }
 
-    const lines = phaseProseLines(body)
-    for (const line of lines) {
-      for (const sentence of line.split(/[.!?…]+/)) {
+    const lines = phaseProseLines(body, firstLine)
+    for (const { text, line } of lines) {
+      for (const sentence of text.split(/[.!?…]+/)) {
         const n = sentence.trim().split(/\s+/).filter(Boolean).length
-        if (n > MAX_SENTENCE_WORDS) findings.push(`${type}: long sentence (${n} words)`)
+        if (n > MAX_SENTENCE_WORDS) {
+          const reason = longSentenceException(file, text, sentence)
+          const msg = `${type}: long sentence (${n} words)`
+          findings.push({
+            level: reason ? 'info' : 'warning', file, line, rule: 'long-sentence',
+            msg: reason ? `${msg} — ${reason}` : msg,
+          })
+        }
       }
     }
-    if (type === 'practice' && lines.join(' ').length < MIN_PRACTICE_CHARS) {
-      findings.push('practice: too vague — needs a concrete applied step')
+    if (type === 'practice' && lines.map(l => l.text).join(' ').length < MIN_PRACTICE_CHARS) {
+      findings.push({
+        level: 'error', file, line: lines[0]?.line ?? firstLine, rule: 'vague-practice',
+        msg: 'practice: too vague — needs a concrete applied step',
+      })
     }
   }
   return findings
@@ -72,10 +88,11 @@ export function lintReadability(raw: string): string[] {
 
 /** A bilingual, de-hustled prompt handing the agent the draft + review findings for a
  *  tightened rewrite. The author re-runs the result through validateDraftMdx + lintReadability. */
-export function buildPolishPrompt(mdx: string, findings: string[], locale: Locale): string {
+export function buildPolishPrompt(mdx: string, findings: Finding[], locale: Locale): string {
+  const actionable = findings.filter(f => f.level !== 'info')
   if (locale === 'en') {
-    const f = findings.length
-      ? 'Address these review findings:\n' + findings.map(x => `- ${x}`).join('\n')
+    const f = actionable.length
+      ? 'Address these review findings:\n' + actionable.map(x => `- ${formatFinding(x)}`).join('\n')
       : 'No automated findings — just tighten the prose.'
     return [
       `Here is a draft lesson from my course — honest, calm, no selling.`,
@@ -89,8 +106,8 @@ export function buildPolishPrompt(mdx: string, findings: string[], locale: Local
       mdx,
     ].join('\n')
   }
-  const f = findings.length
-    ? 'Устрани эти замечания ревью:\n' + findings.map(x => `- ${x}`).join('\n')
+  const f = actionable.length
+    ? 'Устрани эти замечания ревью:\n' + actionable.map(x => `- ${formatFinding(x)}`).join('\n')
     : 'Автоматических замечаний нет — просто подтяни текст.'
   return [
     `Вот черновик урока моего курса — честно, спокойно, без продаж.`,

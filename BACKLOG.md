@@ -672,10 +672,10 @@ Sanity не ставится; взяты приёмы интерфейса и к
   `data-src="<pack>/content/<loc>/<mod>/<unit>.mdx:<line>"` на `<Phase>`, заголовки и абзацы; Alt+клик открывает `vscode://file/…:line`.
   В прод-сборке и зеркале атрибута нет (репо публичный). Файлы: `components/pages/unit-page.tsx:98`, `module-page.tsx:47`,
   `lesson-prose.tsx:47`. Тест плагина и постбилд-проверка `out/` без `data-src`. (M)
-- [ ] **Находки автора с уровнем и местом.** `Finding {level, file, line, rule, msg}` вместо `string[]` в `lib/authoring/review.ts`,
+- [x] **СДЕЛАНО 2026-12-30 — Finding с файлом, строкой, уровнем и правилом; review-lesson.ts даёт код 1 только при error; исключения с причиной в lib/authoring/review-exceptions.ts. Codex, ревью Claude.** **Находки автора с уровнем и местом.** `Finding {level, file, line, rule, msg}` вместо `string[]` в `lib/authoring/review.ts`,
   `draft.ts`, `outline.ts`, `orchestrate.ts`; `scripts/review-lesson.ts` печатает `файл:строка уровень правило`, rc≠0 только при error.
   «Длинная фраза» — warning; девять известных исключений — info с причиной в файле, а не прозой в этом BACKLOG. (S–M)
-- [ ] **Проверка `_meta.json` и frontmatter юнита при чтении.** `validateModuleMeta` / `validateUnitFrontmatter` отдают все ошибки разом;
+- [x] **СДЕЛАНО 2026-12-30 — lib/content/metadata.ts отдаёт все ошибки разом, getModuleMeta и getUnitContent его зовут. Codex, ревью Claude.** **Проверка `_meta.json` и frontmatter юнита при чтении.** `validateModuleMeta` / `validateUnitFrontmatter` отдают все ошибки разом;
   зовут их `getModuleMeta` и `getUnitContent` (`lib/content.ts:103-161`, сейчас приведение через `as`); убрать копию типа в
   `lib/content/registry-integrity.test.ts:12`. (S–M)
 - [ ] **Повторное решение по брифу (дефект).** `workers/src/handlers/demand.ts:38` — `UPDATE … WHERE id=?` без проверки статуса, всегда `ok`.

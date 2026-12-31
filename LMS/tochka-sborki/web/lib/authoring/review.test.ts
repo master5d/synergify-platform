@@ -17,15 +17,15 @@ describe('lintReadability', () => {
   })
   it('flags a long sentence in a phase', () => {
     const dirty = clean.replace('Run it in your head — where have you met this before?', LONG + '.')
-    expect(lintReadability(dirty).some(e => /long sentence/.test(e))).toBe(true)
+    expect(lintReadability(dirty).some(e => /long sentence/.test(e.msg))).toBe(true)
   })
   it('flags a leftover TODO in a phase body', () => {
     const dirty = clean.replace('Do this:', 'TODO: Do this:')
-    expect(lintReadability(dirty).some(e => /leftover TODO/.test(e))).toBe(true)
+    expect(lintReadability(dirty).some(e => /leftover TODO/.test(e.msg))).toBe(true)
   })
   it('flags a too-vague practice step', () => {
     const dirty = clean.replace('Do this: name one real task you want this module to help you finish', 'Do this: go')
-    expect(lintReadability(dirty).some(e => /too vague/.test(e))).toBe(true)
+    expect(lintReadability(dirty).some(e => /too vague/.test(e.msg))).toBe(true)
   })
 })
 
@@ -37,22 +37,22 @@ describe('ложные находки линтера (повторы багов 
   it('CRLF-фронтматтер не даёт «missing title» (validateDraftMdx)', () => {
     expect(crlf).toMatch(/^---\r\ntitle: "/)
     expect(validateDraftMdx(crlf)).toEqual(validateDraftMdx(clean))
-    expect(validateDraftMdx(crlf)).not.toContain('frontmatter: missing title')
+    expect(validateDraftMdx(crlf).map(f => f.msg)).not.toContain('frontmatter: missing title')
   })
   it('CRLF + BOM — тот же вердикт, что у LF', () => {
     expect(validateDraftMdx('﻿' + crlf)).toEqual(validateDraftMdx(clean))
     expect(lintReadability('﻿' + crlf)).toEqual(lintReadability(clean))
   })
   it('без фронтматтера «missing title» по-прежнему ловится (исправление не глушит проверку)', () => {
-    expect(validateDraftMdx(crlf.replace(/^---\r\ntitle: "[^"]*"\r\n/, '---\r\n'))).toContain('frontmatter: missing title')
+    expect(validateDraftMdx(crlf.replace(/^---\r\ntitle: "[^"]*"\r\n/, '---\r\n')).map(f => f.msg)).toContain('frontmatter: missing title')
   })
   it('имя файла TODO.md — не заглушка (модуль 05 учит этому файлу)', () => {
     const withFile = clean.replace('Do this:', 'Open TODO.md and do this:')
-    expect(lintReadability(withFile).some(e => /leftover TODO/.test(e))).toBe(false)
+    expect(lintReadability(withFile).some(e => /leftover TODO/.test(e.msg))).toBe(false)
   })
   it('голый TODO и «TODO.» в конце фразы — по-прежнему заглушка', () => {
-    expect(lintReadability(clean.replace('Do this:', 'TODO Do this:')).some(e => /leftover TODO/.test(e))).toBe(true)
-    expect(lintReadability(clean.replace('Do this:', 'Finish later TODO. Do this:')).some(e => /leftover TODO/.test(e))).toBe(true)
+    expect(lintReadability(clean.replace('Do this:', 'TODO Do this:')).some(e => /leftover TODO/.test(e.msg))).toBe(true)
+    expect(lintReadability(clean.replace('Do this:', 'Finish later TODO. Do this:')).some(e => /leftover TODO/.test(e.msg))).toBe(true)
   })
   it('реальный урок 05/u3-memory (CRLF с диска, упоминает TODO.md) — ни одной из двух ложных находок', () => {
     for (const locale of ['ru', 'en']) {
@@ -61,7 +61,7 @@ describe('ложные находки линтера (повторы багов 
       const raw = readFileSync(file, 'utf8')
       const mdx = raw.includes('\r\n') ? raw : raw.replace(/\n/g, '\r\n')
       const all = [...validateDraftMdx(mdx), ...lintReadability(mdx)]
-      expect(all.filter(f => /missing title|leftover TODO/.test(f))).toEqual([])
+      expect(all.filter(f => /missing title|leftover TODO/.test(f.msg))).toEqual([])
     }
   })
 })
@@ -77,8 +77,8 @@ describe('lintPhaseOrder', () => {
       .replace('<Phase type="TMP">', '<Phase type="concept">')
     const findings = lintPhaseOrder(swapped)
     expect(findings).toHaveLength(1)
-    expect(findings[0]).toMatch(/expected order activation -> reflection -> concept -> practice/)
-    expect(findings[0]).toMatch(/got activation -> concept -> reflection -> practice/)
+    expect(findings[0].msg).toMatch(/expected order activation -> reflection -> concept -> practice/)
+    expect(findings[0].msg).toMatch(/got activation -> concept -> reflection -> practice/)
   })
   it('ignores prose-layout content with no Phase tags', () => {
     expect(lintPhaseOrder('# Just a page\n\nNo phases here.')).toEqual([])
@@ -90,7 +90,7 @@ describe('lintPhaseOrder', () => {
 })
 
 describe('buildPolishPrompt', () => {
-  const findings = ['activation: long sentence (30 words)']
+  const findings = [{ level: 'warning' as const, file: 'lesson.mdx', line: 10, rule: 'long-sentence', msg: 'activation: long sentence (30 words)' }]
   it('embeds the draft, findings, and constraints (en)', () => {
     const p = buildPolishPrompt(clean, findings, 'en')
     expect(p).toContain('--- DRAFT ---')
@@ -112,4 +112,20 @@ describe('buildPolishPrompt', () => {
     expect(buildPolishPrompt('<Phase type="activation">x</Phase>', [], 'en')).toContain('clarity comes first')
     expect(buildPolishPrompt('<Phase type="activation">x</Phase>', [], 'ru')).toContain('ясность первична')
   })
+})
+
+it('locates a long sentence on its original line and gives it warning severity', () => {
+  const source = ['<Phase type="activation">', '', LONG, '</Phase>'].join('\r\n')
+  expect(lintReadability(source, 'lesson.mdx')).toContainEqual(
+    expect.objectContaining({ file: 'lesson.mdx', line: 3, level: 'warning', rule: 'long-sentence' }),
+  )
+})
+
+it('keeps a documented exception at info and a nearby long row at warning', () => {
+  const file = 'packs/tochka-sborki/content/en/04-prompt-engineering/u3-magic-words.mdx'
+  const actual = lintReadability(readFileSync(file, 'utf8'), file)
+  expect(actual).toEqual(expect.arrayContaining([
+    expect.objectContaining({ level: 'info', file, line: 32, rule: 'long-sentence', msg: expect.stringContaining('table row') }),
+    expect.objectContaining({ level: 'warning', file, line: 30, rule: 'long-sentence' }),
+  ]))
 })

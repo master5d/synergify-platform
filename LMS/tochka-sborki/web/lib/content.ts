@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { CONTENT_ROOT } from './pack'
+import { validateModuleMeta, validateUnitFrontmatter } from './content/metadata'
 
 function contentDir(locale: string) {
   // S3 pack-ификация: контент живёт в активном course-pack (lib/pack.ts)
@@ -141,10 +142,12 @@ export function getModuleMeta(slug: string, locale = 'ru'): ModuleMeta {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
-  } catch {
-    throw new Error(`Invalid JSON in _meta.json for module: ${slug}`)
+  } catch (cause) {
+    throw new Error(`${metaPath}: invalid JSON`, { cause })
   }
-  return { slug, ...(parsed as Record<string, unknown>) } as ModuleMeta
+  const errors = validateModuleMeta(parsed)
+  if (errors.length) throw new Error(`${metaPath}: invalid module metadata\n${errors.join('\n')}`)
+  return { slug, ...(parsed as Omit<ModuleMeta, 'slug'>) }
 }
 
 export function getUnitContent(
@@ -157,8 +160,21 @@ export function getUnitContent(
     throw new Error(`Unit not found: ${moduleSlug}/${unitSlug}`)
   }
   const raw = fs.readFileSync(filepath, 'utf8')
-  const { data, content } = matter(raw)
-  return { unitMeta: { slug: unitSlug, ...data } as UnitMeta, content }
+  let parsed: matter.GrayMatterFile<string>
+  try {
+    if (/^\uFEFF?---/.test(raw)) {
+      if (!/^\uFEFF?---[ \t]*\r?\n/.test(raw)) {
+        throw new Error('expected an opening YAML delimiter')
+      }
+      if (!/\n---[ \t]*(?:\r?\n|$)/.test(raw)) throw new Error('missing closing YAML delimiter')
+    }
+    parsed = matter(raw)
+  } catch (cause) {
+    throw new Error(`${filepath}: invalid unit frontmatter: ${(cause as Error).message}`, { cause })
+  }
+  const errors = validateUnitFrontmatter(parsed.data)
+  if (errors.length) throw new Error(`${filepath}: invalid unit frontmatter\n${errors.join('\n')}`)
+  return { unitMeta: { slug: unitSlug, ...(parsed.data as Omit<UnitMeta, 'slug'>) }, content: parsed.content }
 }
 
 export function getAllModules(locale = 'ru'): ModuleMeta[] {

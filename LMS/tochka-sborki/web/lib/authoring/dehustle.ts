@@ -16,10 +16,14 @@ const BANNED: RegExp[] = [
 
 /** Banned marketing terms found in one string (lowercased matches). */
 export function lintDehustle(text: string): string[] {
-  const found: string[] = []
+  return findDehustle(text).map(m => m[0].toLowerCase())
+}
+
+export function findDehustle(text: string): RegExpExecArray[] {
+  const found: RegExpExecArray[] = []
   for (const re of BANNED) {
     const m = re.exec(text)
-    if (m) found.push(m[0].toLowerCase())
+    if (m) found.push(m)
   }
   return found
 }

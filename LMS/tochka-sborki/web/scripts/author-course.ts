@@ -11,6 +11,7 @@ import type { ResearchNotes } from '../lib/authoring/research'
 import { extractOutlineOption, loadOutline } from '../lib/authoring/outline-io'
 import { SAMPLE_OUTLINE } from '../lib/authoring/sample-outline'
 import type { CourseOutline } from '../lib/authoring/outline'
+import { formatFinding } from '../lib/authoring/finding'
 
 let outlinePath: string | undefined
 let rest: string[] = []
@@ -50,10 +51,10 @@ if (notesDir) {
   }
 }
 
-const report = runAuthoringPass(outline, notesByUnit, locale)
+const report = runAuthoringPass(outline, notesByUnit, locale, outlinePath)
 
 if (report.outlineErrors.length) {
-  for (const e of report.outlineErrors) console.log(`# outline: ${e}`)
+  for (const e of report.outlineErrors) console.log(formatFinding(e))
 } else {
   console.log('outline: OK')
 }
@@ -63,7 +64,8 @@ for (const u of report.units) {
   tally[u.status]++
   let hint = ''
   if (u.status === 'needs-research') hint = `  → research-prompt ${u.moduleSlug} ${u.unitSlug}`
-  else if (u.status === 'needs-polish') hint = `  → review-lesson <draft>  [${(u.findings ?? []).join('; ')}]`
+  else if (u.status === 'needs-polish') hint = '  → review-lesson <draft>'
   console.log(`[${u.status}] ${u.moduleSlug}/${u.unitSlug}${hint}`)
+  for (const finding of u.findings ?? []) console.log(formatFinding(finding))
 }
 console.log(`summary: ${tally.ready} ready, ${tally['needs-research']} needs-research, ${tally['needs-polish']} needs-polish`)
