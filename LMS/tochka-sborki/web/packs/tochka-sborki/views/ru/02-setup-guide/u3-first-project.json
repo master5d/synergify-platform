@@ -5,7 +5,7 @@
   "unit": "u3-first-project",
   "locale": "ru",
   "title": "Первый проект",
-  "sourceHash": "sha256:d5f2aef46bce060afc746ac68defd987916b485de0edc6a721afc23e87d0a531",
+  "sourceHash": "sha256:94aa91d283abd2d1c90791cd0ae7021bb6382661d29543b4d48b464fe4b744e8",
   "outline": [
     {
       "heading": "AGENTS.md — память агента о проекте",

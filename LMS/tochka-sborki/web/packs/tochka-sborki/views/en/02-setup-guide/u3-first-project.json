@@ -5,7 +5,7 @@
   "unit": "u3-first-project",
   "locale": "en",
   "title": "Your first project",
-  "sourceHash": "sha256:e3f891a3983b5aa05553569f52ebccd2bd890c2a95841247588550ce8e438f5c",
+  "sourceHash": "sha256:1eea9fb27471d3c883d17871bb9b26fe964cdc304e15418d78cc097ee2687fdd",
   "outline": [
     {
       "heading": "AGENTS.md — the agent's project memory",

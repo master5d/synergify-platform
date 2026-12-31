@@ -3,8 +3,8 @@ title: "Your first project"
 unit: 3
 module: 2
 duration: "12 min"
-ru_hash: "sha256:29f5944657b6b2403228cf8a69c305bed9dad4e0b7a24ab74ca6f3a6d0907d45"
 review: draft
+ru_hash: "sha256:85ea6e4ad5b8ff1bf3939999399914be39e0dfc8a45adf4f6e194cf8b11d899c"
 ---
 
 <Phase type="activation">
@@ -152,5 +152,22 @@ claude
 Run `/memory`: its list must include the path to `AGENTS.md`. Then ask the agent: `"Read the project rules and tell me what you now know about the project"`
 
 Save the result to `my-experiments/u3-claude-reads-context.md`
+
+### Your first app in one HTML file
+
+Send this prompt to the agent in your project folder.
+
+```
+Create a single file called my-experiments/checklist.html with a checklist for a walk.
+Add “Bring water” and “Bring keys”. When I check a box, cross out that item.
+When I uncheck it, remove the strikethrough. Put everything in this file.
+Use no server, keys, build step or network access. Stop if the file already exists.
+```
+
+On Windows, press `Win + R`, enter `%USERPROFILE%\my-ai-project\my-experiments` and press Enter.
+On macOS, click the desktop, press `⌘ + Shift + G`, enter `~/my-ai-project/my-experiments` and press Enter.
+
+Double-click `checklist.html`. If you see code, right-click the file and choose a browser under “Open With”.
+Check the box next to “Bring water” and uncheck it. The line through the text should appear and disappear. “Bring keys” stays the same.
 
 </Phase>

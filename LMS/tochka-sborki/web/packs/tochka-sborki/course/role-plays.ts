@@ -73,6 +73,37 @@ export const ROLE_PLAYS: RolePlayScenario[] = [
     ],
   },
   {
+    module: '01-introduction',
+    unit: 'u3-clones',
+    id: 'teach-ai',
+    persona: { ru: 'Новичок', en: 'Beginner' },
+    character: {
+      ru: 'Ты впервые собираешь AI-клона. Сначала путаешь проверку с доработкой. Задавай простые вопросы по одному, а потом перескажи, как понял разницу.',
+      en: 'You are building your first AI clone. At first you mix up testing and refining. Ask simple questions one at a time, then explain the difference in your own words.',
+    },
+    context: {
+      ru: 'Я учу новичка проверять AI-клона на примере своей задачи. Новичок хочет сразу поправить первый ответ и считает, что это и есть проверка.',
+      en: 'I am teaching a beginner to test an AI clone using my own task. The beginner wants to edit the first answer right away and thinks that counts as testing.',
+    },
+    opener: {
+      ru: 'Я поправил ответ клона, и теперь мне нравится. Значит, я его проверил?',
+      en: 'I edited the reply from my clone and now I like it. Does that mean I tested it?',
+    },
+    goal: {
+      ru: 'Объяснить, как заметить ошибку, что изменить в работе клона и зачем повторить проверку.',
+      en: 'Explain how to spot an error, what to change in the way the clone works and why to test again.',
+    },
+    criteria: [
+      { ru: 'Привёл пример задачи и ожидаемого ответа.', en: 'Gave an example task and the expected answer.' },
+      { ru: 'Показал, как сравнить ответ клона с ожидаемым.', en: 'Showed how to compare the actual reply with the expected one.' },
+      { ru: 'Объяснил, что изменит в инструкциях клона и как проверит правку на той же задаче.', en: 'Explained which instructions to change and how to test the change on the same task.' },
+      { ru: 'Выслушал пересказ новичка и подтвердил или уточнил его.', en: 'Listened to the beginner’s explanation and confirmed or clarified it.' },
+    ],
+    rules: [
+      { ru: 'Новичок не даёт определений за меня и не делает вид, что понял незнакомое слово.', en: 'The beginner never supplies definitions for me or pretends to understand an unfamiliar word.' },
+    ],
+  },
+  {
     // Формула спецификации, обратная сторона: ТЗ чаще приходится вытягивать из человека.
     module: '04-prompt-engineering',
     unit: 'u2-spec-formula',
@@ -103,6 +134,37 @@ export const ROLE_PLAYS: RolePlayScenario[] = [
     ],
     rules: [
       { ru: 'Заказчик сам не выдаёт структуру ТЗ и не называет пункты CTID: подробность появляется только в ответ на точный вопрос.', en: 'The client never lays out the brief structure or names the CTID parts: a detail appears only in answer to a precise question.' },
+    ],
+  },
+  {
+    module: '04-prompt-engineering',
+    unit: 'u4-sins',
+    id: 'idea-premortem',
+    persona: { ru: 'Скептик', en: 'Skeptic' },
+    character: {
+      ru: 'Ты скептик в моей команде. Сначала спроси про идею. Потом по очереди назови две возможные причины провала. Для каждой спроси, как заметить беду заранее.',
+      en: 'You are the skeptic on my team. Ask about the idea first. Then suggest two possible reasons it failed, one at a time. For each, ask how we could spot trouble early.',
+    },
+    context: {
+      ru: 'Мы ещё не начали, но представляем, что проект уже провалился. Ищем, какое допущение в моём плане могло нас подвести.',
+      en: 'We have yet to start, but we imagine the project has already failed. We are looking for an assumption in my plan that might have let us down.',
+    },
+    opener: {
+      ru: 'Представим, что мы закрыли проект. Какую идею мы пробовали и чего хотели добиться?',
+      en: 'Imagine we shut the project down. What idea did we try and what did we hope to achieve?',
+    },
+    goal: {
+      ru: 'Выбрать риск и придумать, как проверить своё допущение до старта.',
+      en: 'Choose a risk and work out how to test my assumption before starting.',
+    },
+    criteria: [
+      { ru: 'Описал идею и цель.', en: 'Described the idea and its goal.' },
+      { ru: 'Назвал ранний признак для каждой причины провала.', en: 'Named an early warning sign for each possible cause of failure.' },
+      { ru: 'Выбрал риск и назвал допущение, которое стоит проверить.', en: 'Chose a risk and identified an assumption worth testing.' },
+      { ru: 'Предложил проверку и сказал, при каком результате изменит план.', en: 'Proposed a test and said what result would change the plan.' },
+    ],
+    rules: [
+      { ru: 'Скептик не выдаёт догадки за факты и не выбирает риск за меня.', en: 'The skeptic never presents guesses as facts or chooses the risk for me.' },
     ],
   },
   {
