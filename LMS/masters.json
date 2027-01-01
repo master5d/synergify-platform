@@ -1,18 +1,18 @@
 [
   {
     "name": { "en": "Alexander", "ru": "Александр" },
-    "craft": { "en": "attention practice, one-to-one work, tools.", "ru": "практика внимания, работа один на один, инструменты." }
+    "craft": { "en": "Attention practice, one-to-one work, tools", "ru": "Практика внимания, работа один на один, инструменты" }
   },
   {
     "name": null,
-    "craft": { "en": "Astrology.", "ru": "астрология." }
+    "craft": { "en": "Astrology", "ru": "Астрология" }
   },
   {
     "name": null,
-    "craft": { "en": "Shamanic traditions.", "ru": "шаманские традиции." }
+    "craft": { "en": "Shamanic traditions", "ru": "Шаманские традиции" }
   },
   {
     "name": null,
-    "craft": { "en": "Energy and healing.", "ru": "энергия и исцеление." }
+    "craft": { "en": "Energy and healing", "ru": "Энергия и исцеление" }
   }
 ]

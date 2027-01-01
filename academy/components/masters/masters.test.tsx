@@ -15,15 +15,15 @@ it('the masters page holds the approved texts in both languages', async () => {
   const { en, ru } = await renderMasters()
   for (const phrase of [
     'Bring your craft.', 'Write to the circle of masters', 'Before we talk about work',
-    'Equals, not followers.', 'Knowledge is not sold in steps.', 'No promises we cannot keep.',
-    'What can you bring?', 'A craft.', 'You build and lead your own course.', 'A retreat.', 'A place.', 'Code or translation.',
+    '<h3>Equals, not followers</h3>', '<h3>Knowledge is not sold in steps</h3>', '<h3>No promises we cannot keep</h3>',
+    'What can you bring?', '<h3>A craft</h3>', 'You build and lead your own course.', '<h3>A retreat</h3>', '<h3>A place</h3>', '<h3>Code or translation</h3>',
     'You bring', 'The academy brings', 'Money, in plain sight',
     'Come to a circle as a guest. See who lands here.', 'A living person reads this and answers.',
   ]) expect(en).toContain(phrase)
   for (const phrase of [
     'Приноси своё ремесло.', 'Написать кругу мастеров', 'Прежде чем о деле',
-    'Равные, а не последователи.', 'Знание не продаётся по ступеням.', 'Не обещаем лишнего.',
-    'Что можно принести', 'Ремесло.', 'Ты собираешь и ведёшь свой курс.', 'Ретрит.', 'Место.', 'Код или перевод.',
+    '<h3>Равные, а не последователи</h3>', '<h3>Знание не продаётся по ступеням</h3>', '<h3>Не обещаем лишнего</h3>',
+    'Что можно принести', '<h3>Ремесло</h3>', 'Ты собираешь и ведёшь свой курс.', '<h3>Ретрит</h3>', '<h3>Место</h3>', '<h3>Код или перевод</h3>',
     'Ты приносишь', 'Академия даёт', 'О деньгах прямо', 'Сотворим вместе?',
     'Приди на круг гостем. Посмотри, кто сюда прилетает.', 'Читает и отвечает живой человек.',
   ]) expect(ru).toContain(phrase)

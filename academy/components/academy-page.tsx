@@ -2,6 +2,7 @@ import { getDictionary, type Locale } from '../lib/dictionaries'
 import { getMasters } from '../lib/masters'
 import { shellPath } from '../lib/paths'
 import { getCourses } from '../lib/registry'
+import { AcademyHeader } from './academy-header'
 import { CircleForm } from './home/circle-form'
 import { CircleDate, Today } from './home/dates'
 
@@ -22,7 +23,7 @@ function OpenToday({ locale }: { locale: Locale }) {
         <ul>
           {links.map(({ name, url, tagline }) => (
             <li key={url}>
-              <a href={url}><span>{name}:</span> {tagline}</a>
+              <a href={url}><span>{name}</span> {tagline}</a>
             </li>
           ))}
         </ul>
@@ -34,22 +35,9 @@ function OpenToday({ locale }: { locale: Locale }) {
 
 export function AcademyPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).academy
-  const other = locale === 'en' ? 'ru' : 'en'
-  const language = <a href={shellPath(other, '')} lang={other} hrefLang={other}>{t.nav.language}</a>
-
   return (
     <div className="academy-home" lang={locale}>
-      <header className="a-invert">
-        <div className="home-width home-header">
-          <div className="home-name">{t.fullName}</div>
-          <nav>
-            <a href="#path">{t.nav.path}</a>
-            <a href="#masters">{t.nav.masters}</a>
-            <a href="#rules">{t.nav.rules}</a>
-            {language}
-          </nav>
-        </div>
-      </header>
+      <AcademyHeader locale={locale} />
       <main>
         <section className="a-invert">
           <div className="home-width home-hero">
@@ -62,8 +50,8 @@ export function AcademyPage({ locale }: { locale: Locale }) {
               <div className="home-orbits" aria-hidden="true" />
               <p>{t.here}</p>
               <ul>
-                {t.address.map((line, i) => (
-                  <li key={line}>{line}{i < t.address.length - 1 && ','}</li>
+                {t.address.map((line) => (
+                  <li key={line}>{line}</li>
                 ))}
               </ul>
               <p className="home-today"><Today locale={locale} /></p>
@@ -102,7 +90,7 @@ export function AcademyPage({ locale }: { locale: Locale }) {
             </div>
             <ul className="home-roster">
               {getMasters(locale).map(({ name, craft }) => (
-                <li key={craft}><strong>{name}:</strong> {craft}</li>
+                <li key={craft}><strong>{name}</strong> <span>{craft}</span></li>
               ))}
             </ul>
           </div>
@@ -112,7 +100,9 @@ export function AcademyPage({ locale }: { locale: Locale }) {
           <div className="home-width home-section">
             <h2>{t.nav.rules}</h2>
             <ul className="home-rules">
-              {t.rules.map((rule) => <li key={rule}>{rule}</li>)}
+              {t.rules.map(({ first, rest }) => (
+                <li key={first}><p className="home-rule-first">{first}</p><p>{rest}</p></li>
+              ))}
             </ul>
             <a className="a-link" href={shellPath(locale, 'rules')}>{t.allRules}</a>
           </div>
@@ -121,7 +111,6 @@ export function AcademyPage({ locale }: { locale: Locale }) {
       <footer className="a-invert">
         <div className="home-width home-footer">
           {t.footer.links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
-          {language}
         </div>
       </footer>
     </div>

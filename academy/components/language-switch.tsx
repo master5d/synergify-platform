@@ -1,19 +1,7 @@
-'use client'
+import { otherLocalePath } from '../lib/paths'
+import type { Locale } from '../lib/registry'
 
-import { usePathname } from 'next/navigation'
-import { RUSSIAN_PREFIX, otherLocalePath } from '../lib/paths'
-
-export function LanguageSwitch({ paths }: { paths: readonly string[] }) {
-  const pathname = usePathname()
-  const current = pathname.endsWith('/') ? pathname : `${pathname}/`
-  if (!paths.includes(current)) return null
-
-  const russian = pathname === RUSSIAN_PREFIX || pathname.startsWith(`${RUSSIAN_PREFIX}/`)
-  const language = russian ? 'en' : 'ru'
-
-  return (
-    <a className="a-link" href={otherLocalePath(current)} lang={language} hrefLang={language}>
-      {russian ? 'English' : 'Русский'}
-    </a>
-  )
+export function LanguageSwitch({ locale, path, label }: { locale: Locale; path: string; label: string }) {
+  const other = locale === 'en' ? 'ru' : 'en'
+  return <a href={otherLocalePath(path)} lang={other} hrefLang={other}>{label}</a>
 }

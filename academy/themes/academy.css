@@ -166,7 +166,6 @@
 }
 
 /* Academy home */
-.shell-language:not(:empty) { padding: 1rem 1.25rem; text-align: center; }
 .academy-home {
   background: var(--dawn-day);
   color: var(--dawn-night);
@@ -202,13 +201,14 @@
   justify-content: space-between;
   padding-block: 1.6rem;
   border-bottom: 1px solid var(--border-invert);
+  overflow-wrap: anywhere;
 }
 .home-name {
   font: 400 clamp(1.4rem, 2vw, 1.875rem)/1.12 var(--font-display), Georgia, serif;
   text-wrap: balance;
 }
 .home-header a, .home-footer a { padding-block: 0.5rem; }
-.home-header a[lang], .home-footer a[lang] { text-decoration: underline; text-underline-offset: 0.28em; }
+.home-header a[lang] { text-decoration: underline; text-underline-offset: 0.28em; }
 
 .home-hero {
   display: grid;
@@ -240,7 +240,8 @@
 }
 .home-address > p { font-size: 1rem; color: var(--text-on-invert-soft); }
 .home-address .home-today { min-height: 1.28em; color: var(--dawn-yellow); }
-.home-address li:nth-child(1) { font-size: 34px; font-weight: 500; }
+.home-address ul { font-family: var(--font-display), Georgia, serif; font-weight: 400; }
+.home-address li:nth-child(1) { font-size: 34px; }
 .home-address li:nth-child(2) { font-size: 28px; }
 .home-address li:nth-child(3) { font-size: 25px; }
 .home-address li:nth-child(4) { font-size: 22px; }
@@ -337,13 +338,19 @@
 .home-roster strong { font-weight: 500; }
 .home-rules { align-items: start; margin-block: 2.5rem 0.5rem; }
 .home-rules li { padding-top: 1.25rem; border-top: 1px solid var(--border-invert); }
+.home-rule-first { font: 400 27px/1.15 var(--font-display), Georgia, serif; margin-bottom: 0.5rem; }
 .home-footer { border-top: 1px solid var(--border-invert); padding-block: 2rem; }
-.home-footer a[lang] { margin-inline-start: auto; }
 
 .tool-shelf { max-width: 46rem; margin: 0 auto; padding: 4rem 1.25rem; }
 .tool-shelf h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); margin-bottom: 1.5rem; }
+.tool-shelf h2 { font-size: 2rem; }
 .tool-shelf ul { margin-bottom: 2rem; }
 
+@media (min-width: 1280px) {
+  .academy-home:lang(en) .home-path > li:last-child .home-pair {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
+  }
+}
 @media (min-width: 900px) {
   .academy-home:lang(ru) .home-hero { grid-template-columns: max(61%, min(54vw, 800px)) minmax(0, 1fr); }
   .academy-home:lang(ru) h1 { letter-spacing: -0.055em; }
@@ -352,19 +359,12 @@
   .home-orbits { width: min(119%, 510px); }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
-  .home-address li:nth-child(2) { font-size: 23px; }
-  .home-address li:nth-child(3) { font-size: 22px; }
-  .home-address li:nth-child(4) { font-size: 21px; }
   .home-address .home-today { font-size: 0.875rem; max-width: 16rem; }
   .home-address > p { padding-left: 1.75rem; text-wrap: balance; }
 }
 @media (min-width: 900px) and (max-width: 1023px) {
   .home-address { gap: 0.5rem; }
   .home-address .home-today { max-width: 14rem; }
-  .home-address li:nth-child(2) { font-size: 21px; }
-  .home-address li:nth-child(3) { font-size: 20px; }
-  .home-address li:nth-child(4) { font-size: 19px; }
-  .home-address li:nth-child(5) { font-size: 18px; }
 }
 @media (max-width: 899.98px) {
   .home-orbits { display: none; }
@@ -376,9 +376,11 @@
   .home-path .home-pair { gap: 0.875rem; }
   .home-section h2 { margin-bottom: 1rem; }
   .home-header nav, .home-footer { font-size: 0.9375rem; column-gap: 1rem; }
-  .home-footer a[lang] { margin-inline-start: 0; }
 }
 @media (max-width: 480px) {
   .home-roster li { grid-template-columns: 1fr; gap: 0.25rem; }
-  .home-address li:nth-child(2) { font-size: 26px; }
+}
+
+@media print {
+  .academy-header { display: none; }
 }

@@ -15,11 +15,11 @@ export const dictionaries = {
       address: ['Earth', 'third planet of the Sun', 'Orion Arm', 'Milky Way', 'Local Group of galaxies'],
       today: 'a time of transition',
       path: [
-        { title: 'Arrive.', text: 'Come to a circle. Say where you are and how it has been. Nobody here will ask you to prove anything.' },
-        { title: 'Get your bearings.', text: 'Read what earlier arrivals left behind: yoga, astrology, shamanic and energy traditions, sorted and with their sources.' },
-        { title: 'Find your pack.', text: 'Stay in a room with the people you recognised. That is where you meet between circles.' },
-        { title: 'Train your abilities.', text: 'Attention, sensing, voice and dreams. Small daily practice, with a master beside you.' },
-        { title: 'Take up your mission.', text: 'Name the work you came to do, and do it with your pack. AI helps here as a translator and a pair of hands.' },
+        { title: 'Arrive', text: 'Come to a circle. Say where you are and how it has been. Nobody here will ask you to prove anything.' },
+        { title: 'Get your bearings', text: 'Read what earlier arrivals left behind: yoga, astrology, shamanic and energy traditions, sorted and with their sources.' },
+        { title: 'Find your pack', text: 'Stay in a room with the people you recognised. That is where you meet between circles.' },
+        { title: 'Train your abilities', text: 'Attention, sensing, voice and dreams. Small daily practice, with a master beside you.' },
+        { title: 'Take up your mission', text: 'Name the work you came to do, and do it with your pack. AI helps here as a translator and a pair of hands.' },
       ],
       circle: {
         title: 'The next circle',
@@ -47,10 +47,10 @@ export const dictionaries = {
         link: 'Bring your craft',
       },
       rules: [
-        'We explore abilities. We do not promise them. What you find in practice is yours to judge.',
-        'We do not replace a doctor or a therapist. If you are not safe right now, call your local emergency number first.',
-        'You can leave at any time. No explanation needed, and nobody will chase you.',
-        'The courses are free. Nothing is held back for a higher price.',
+        { first: 'We explore abilities.', rest: 'We do not promise them. What you find in practice is yours to judge.' },
+        { first: 'We do not replace a doctor or a therapist.', rest: 'If you are not safe right now, call your local emergency number first.' },
+        { first: 'You can leave at any time.', rest: 'No explanation needed, and nobody will chase you.' },
+        { first: 'The courses are free.', rest: 'Nothing is held back for a higher price.' },
       ],
       allRules: 'All house rules',
       footer: {
@@ -72,11 +72,11 @@ export const dictionaries = {
       address: ['Земля', 'третья планета от Солнца', 'рукав Ориона', 'Млечный Путь', 'Местная группа галактик'],
       today: 'время перехода',
       path: [
-        { title: 'Прибыть.', text: 'Приходи на круг. Скажи, где ты сейчас и как тебе тут. Доказывать ничего не придётся.' },
-        { title: 'Осмотреться.', text: 'Прочти, что оставили прибывшие раньше: йога, астрология, шаманские и энергетические традиции, разобранные и с источниками.' },
-        { title: 'Найти стаю.', text: 'Останься в одной комнате с теми, кого узнал. Там вы видитесь между кругами.' },
-        { title: 'Тренировать способности.', text: 'Внимание, чувствование, голос, сны. Понемногу каждый день, и мастер рядом.' },
-        { title: 'Взяться за миссию.', text: 'Назови дело, ради которого ты здесь, и делай его со своей стаей. ИИ тут помогает как переводчик и лишняя пара рук.' },
+        { title: 'Прибыть', text: 'Приходи на круг. Скажи, где ты сейчас и как тебе тут. Доказывать ничего не придётся.' },
+        { title: 'Осмотреться', text: 'Прочти, что оставили прибывшие раньше: йога, астрология, шаманские и энергетические традиции, разобранные и с источниками.' },
+        { title: 'Найти стаю', text: 'Останься в одной комнате с теми, кого узнал. Там вы видитесь между кругами.' },
+        { title: 'Тренировать способности', text: 'Внимание, чувствование, голос, сны. Понемногу каждый день, и мастер рядом.' },
+        { title: 'Взяться за миссию', text: 'Назови дело, ради которого ты здесь, и делай его со своей стаей. ИИ тут помогает как переводчик и лишняя пара рук.' },
       ],
       circle: {
         title: 'Ближайший круг',
@@ -104,10 +104,10 @@ export const dictionaries = {
         link: 'Принести своё ремесло',
       },
       rules: [
-        'Способности мы исследуем, а не обещаем. Что ты найдёшь в практике, решать тебе.',
-        'Мы не заменяем врача и психотерапевта. Если ты сейчас в опасности, сначала звони в экстренную службу.',
-        'Уйти можно в любой момент. Объяснять не нужно, догонять не будем.',
-        'Курсы бесплатны. За доплату ничего не прячем.',
+        { first: 'Способности мы исследуем, а не обещаем.', rest: 'Что ты найдёшь в практике, решать тебе.' },
+        { first: 'Мы не заменяем врача и психотерапевта.', rest: 'Если ты сейчас в опасности, сначала звони в экстренную службу.' },
+        { first: 'Уйти можно в любой момент.', rest: 'Объяснять не нужно, догонять не будем.' },
+        { first: 'Курсы бесплатны.', rest: 'За доплату ничего не прячем.' },
       ],
       allRules: 'Все правила дома',
       footer: {
