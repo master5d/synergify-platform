@@ -262,7 +262,7 @@ export function withAutoplay(embedUrl: string): string {
 }
 
 export function deepDiveUrl(slug: string, locale: Locale): string {
-  const prefix = locale === 'en' ? '/en/blog/' : '/blog/'
+  const prefix = locale === 'en' ? '/blog/' : '/ru/blog/'
   return `https://mamaev.coach${prefix}${slug}/`
 }
 

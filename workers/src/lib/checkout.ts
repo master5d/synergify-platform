@@ -35,7 +35,7 @@ export function buildSupportSessionForm(opts: { cents: number; locale: 'ru' | 'e
 }
 
 export function buildProductSessionForm(opts: { product: Product; locale: 'ru' | 'en' }): URLSearchParams {
-  const prefix = opts.locale === 'en' ? '/en' : ''
+  const prefix = opts.locale === 'ru' ? '/ru' : '' // mamaev.coach: English at the root
   const f = new URLSearchParams()
   f.set('mode', 'payment')
   f.set('submit_type', 'pay')

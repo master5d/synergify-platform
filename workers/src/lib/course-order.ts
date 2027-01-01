@@ -122,5 +122,5 @@ export function careUrl(locale: 'ru' | 'en'): string {
 
 export function storeUrl(locale: 'ru' | 'en'): string {
   // Магазин живёт на личном сайте владельца, не на домене курса.
-  return locale === 'en' ? 'https://mamaev.coach/en/store/' : 'https://mamaev.coach/store/'
+  return locale === 'en' ? 'https://mamaev.coach/store/' : 'https://mamaev.coach/ru/store/'
 }

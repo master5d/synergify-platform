@@ -148,8 +148,8 @@ describeDefaultPack('showcase deep-dive wiring', () => {
   const CONTRACT_SLUGS = ['echo', 'diagram-canvas', 'the-site-itself', 'second-brain']
 
   it('deepDiveUrl builds canonical ru/en blog URLs', () => {
-    expect(deepDiveUrl('echo', 'ru')).toBe('https://mamaev.coach/blog/echo/')
-    expect(deepDiveUrl('echo', 'en')).toBe('https://mamaev.coach/en/blog/echo/')
+    expect(deepDiveUrl('echo', 'ru')).toBe('https://mamaev.coach/ru/blog/echo/')
+    expect(deepDiveUrl('echo', 'en')).toBe('https://mamaev.coach/blog/echo/')
   })
 
   it('every real case links to a contract deep-dive (ru)', () => {
@@ -157,15 +157,15 @@ describeDefaultPack('showcase deep-dive wiring', () => {
     expect(cases.length).toBeGreaterThanOrEqual(4)
     for (const c of cases) {
       expect(c.href, c.id).toBeTruthy()
-      const m = c.href!.match(/^https:\/\/mamaev\.coach\/blog\/([a-z-]+)\/$/)
+      const m = c.href!.match(/^https:\/\/mamaev\.coach\/ru\/blog\/([a-z-]+)\/$/)
       expect(m, c.href).toBeTruthy()
       expect(CONTRACT_SLUGS, c.id).toContain(m![1])
     }
   })
 
-  it('en real cases use the /en/blog/ prefix', () => {
+  it('en real cases use the root /blog/ prefix', () => {
     for (const c of getShowcase('en').real.cases) {
-      expect(c.href!).toMatch(/^https:\/\/mamaev\.coach\/en\/blog\/[a-z-]+\/$/)
+      expect(c.href!).toMatch(/^https:\/\/mamaev\.coach\/blog\/[a-z-]+\/$/)
     }
   })
 })
