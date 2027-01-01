@@ -7,8 +7,8 @@ export const dynamic = 'force-static'
 const BASE = COURSE.domain
 
 export default function robots(): MetadataRoute.Robots {
-  // Зеркало: robots.txt в подпути краулеры не читают — настоящая защита от дубля — meta noindex в layout.
-  if (IS_MIRROR) return { rules: { userAgent: '*', disallow: '/' } }
+  // Зеркало открыто для поиска [owner 2026-12-31 «открой оба»]; основной адрес называет canonical (lib/mirror.ts).
+  if (IS_MIRROR) return { rules: { userAgent: '*', allow: '/' } }
   return {
     rules: {
       userAgent: '*',

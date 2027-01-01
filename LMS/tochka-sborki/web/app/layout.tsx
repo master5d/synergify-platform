@@ -68,7 +68,6 @@ export const metadata: Metadata = {
   // (canonicalizing all routes to '/'). hreflang pairing is declared in the sitemap instead;
   // Google self-canonicalizes each URL by default.
   openGraph: { locale: 'ru_RU', alternateLocale: ['en_US'], siteName: COURSE.shortName },
-  ...(IS_MIRROR ? { robots: { index: false, follow: false } } : {}),
 }
 
 export const viewport: Viewport = {

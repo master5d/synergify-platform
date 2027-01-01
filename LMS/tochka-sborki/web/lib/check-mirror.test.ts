@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os'
 import { checkMirror, SERVER_ROUTES } from '../scripts/check-mirror.mjs'
 import { MIRROR_SERVER_ROUTES } from './mirror'
 
-const GOOD_HEAD = '<meta name="robots" content="noindex, nofollow"/>'
-const page = (body: string, head = GOOD_HEAD) => `<html><head>${head}</head><body><div data-mirror-banner></div>${body}</body></html>`
+const CLOSED_HEAD = '<meta name="robots" content="noindex, nofollow"/>'
+const page = (body: string, head = '') => `<html><head>${head}</head><body><div data-mirror-banner></div>${body}</body></html>`
 
 function fixture(files: Record<string, string>): string {
   const dir = mkdtempSync(join(tmpdir(), 'mirror-'))
@@ -28,22 +28,32 @@ describe('checkMirror', () => {
     })
     expect(checkMirror(dir, '/ts-gitbook')).toEqual([])
   })
-  it('iframe-встройка walkthroughs/ — без плашки, но noindex обязателен', () => {
-    const ok = fixture({ 'walkthroughs/a.html': `<html><head>${GOOD_HEAD}</head><body>w</body></html>` })
+  it('iframe-встройка walkthroughs/ — плашка не нужна', () => {
+    const ok = fixture({ 'walkthroughs/a.html': '<html><head></head><body>w</body></html>' })
     expect(checkMirror(ok, '/ts-gitbook')).toEqual([])
-    const bad = fixture({ 'walkthroughs/a.html': '<html><head></head><body>w</body></html>' })
-    expect(checkMirror(bad, '/ts-gitbook').join('\n')).toMatch(/walkthroughs\/a\.html: нет noindex/)
   })
-  it('ловит ссылку без префикса, нет noindex, нет плашки, telegram, sitemap, серверную страницу без заглушки', () => {
+  it('noindex — нарушение, кроме страниц, закрытых и на основном сайте', () => {
+    const ok = fixture({
+      '404.html': page('', CLOSED_HEAD),
+      '404/index.html': page('', CLOSED_HEAD),
+      'en/offline/index.html': page('', CLOSED_HEAD),
+      'alumni/index.html': page('<main data-mirror-stub></main>', CLOSED_HEAD),
+      'certificate/verify/index.html': page('<main data-mirror-stub></main>', CLOSED_HEAD),
+    })
+    expect(checkMirror(ok, '/ts-gitbook')).toEqual([])
+    const bad = fixture({ 'lessons/x/index.html': page('', CLOSED_HEAD) })
+    expect(checkMirror(bad, '/ts-gitbook')).toEqual(['lessons/x/index.html: закрыта от поиска (noindex)'])
+  })
+  it('ловит ссылку без префикса, noindex, нет плашки, telegram, sitemap, серверную страницу без заглушки', () => {
     const dir = fixture({
-      'index.html': page('<a href="/roadmap/">x</a><script src="https://telegram.org/js/telegram-web-app.js"></script>', ''),
-      'cheatsheet/index.html': '<html><head>' + GOOD_HEAD + '</head><body>no banner</body></html>',
+      'index.html': page('<a href="/roadmap/">x</a><script src="https://telegram.org/js/telegram-web-app.js"></script>', CLOSED_HEAD),
+      'cheatsheet/index.html': '<html><head></head><body>no banner</body></html>',
       'dashboard/index.html': page('<main>secret</main>'),
       'sitemap.xml': '<urlset/>',
     })
     const issues = checkMirror(dir, '/ts-gitbook').join('\n')
     expect(issues).toMatch(/index\.html: ссылка без префикса: \/roadmap\//)
-    expect(issues).toMatch(/index\.html: нет noindex/)
+    expect(issues).toMatch(/index\.html: закрыта от поиска/)
     expect(issues).toMatch(/cheatsheet\/index\.html: нет плашки зеркала/)
     expect(issues).toMatch(/index\.html: telegram\.org/)
     expect(issues).toMatch(/sitemap\.xml/)
