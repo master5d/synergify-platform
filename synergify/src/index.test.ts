@@ -28,6 +28,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 function subscribeReq(body: unknown, method = 'POST') {
@@ -236,6 +237,128 @@ describe('OPTIONS /api/subscribe', () => {
     expect(res.headers.get('Access-Control-Allow-Methods')).toContain('POST')
     expect(res.headers.get('Access-Control-Allow-Headers')).toContain('Content-Type')
   })
+})
+
+describe('POST /api/circle', () => {
+  const circleUrl = 'https://synergify.com/api/circle'
+  const circleEnv = {
+    CIRCLE_LIST_UUID_EN: '11111111-1111-4111-8111-111111111111',
+    CIRCLE_LIST_UUID_RU: '22222222-2222-4222-8222-222222222222',
+  }
+
+  function circleReq(body: unknown, origin = 'https://synergify.com') {
+    return new Request(circleUrl, {
+      method: 'POST',
+      body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', Origin: origin },
+    })
+  }
+
+  it('a circle sign-up goes to the circle list of its language and to no other list', async () => {
+    for (const lang of ['ru', 'en', 'RU', undefined]) {
+      fetchCalls = []
+      const res = await worker.fetch(circleReq({ email: ' User@Example.COM ', lang }), circleEnv, ctx)
+      expect(res.status).toBe(200)
+      expect(await res.json()).toEqual({ ok: true })
+      expect(fetchCalls).toHaveLength(1)
+      expect(fetchCalls[0].url).toBe(LISTMONK_URL)
+      expect(fetchCalls[0].init?.signal).toBeInstanceOf(AbortSignal)
+      expect(JSON.parse(String(fetchCalls[0].init?.body))).toEqual({
+        email: 'user@example.com',
+        name: '',
+        list_uuids: [lang === 'ru' ? circleEnv.CIRCLE_LIST_UUID_RU : circleEnv.CIRCLE_LIST_UUID_EN],
+      })
+    }
+  })
+
+  it('a missing circle list is 503, not a silent success', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const missingRu = { ...circleEnv, CIRCLE_LIST_UUID_RU: '' }
+    const res = await worker.fetch(circleReq({ email: 'reader@example.com', lang: 'ru' }), missingRu, ctx)
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ ok: false, error: 'not_configured' })
+    expect(fetchCalls).toHaveLength(0)
+    expect(log).toHaveBeenCalledOnce()
+  })
+
+  it('a circle form post returns to the page of its language', async () => {
+    const cases = [
+      { lang: 'en', email: 'reader@example.com', upstream: 200, location: '/?circle=ok#circle' },
+      { lang: 'ru', email: 'reader@example.com', upstream: 409, location: '/ru/?circle=ok#circle' },
+      { lang: 'ru', email: 'invalid', upstream: 200, location: '/ru/?circle=invalid#circle' },
+      { lang: 'en', email: 'reader@example.com', upstream: 500, location: '/?circle=error#circle' },
+    ]
+    for (const { lang, email, upstream, location } of cases) {
+      stubListmonk(upstream)
+      const req = new Request(circleUrl, {
+        method: 'POST',
+        body: new URLSearchParams({ email, website: '', lang }),
+        headers: { Origin: 'https://synergify.com' },
+      })
+      const res = await worker.fetch(req, circleEnv, ctx)
+      expect(res.status).toBe(303)
+      expect(res.headers.get('Location')).toBe(location)
+    }
+    expect(fetchCalls.map(({ init }) => JSON.parse(String(init?.body)).list_uuids)).toEqual([
+      [circleEnv.CIRCLE_LIST_UUID_EN],
+      [circleEnv.CIRCLE_LIST_UUID_RU],
+      [circleEnv.CIRCLE_LIST_UUID_EN],
+    ])
+  })
+
+  it('the circle endpoint sends no cross-origin permission', async () => {
+    const form = new Request(circleUrl, {
+      method: 'POST',
+      body: new URLSearchParams({ email: 'reader@example.com' }),
+      headers: { Origin: 'https://mamaev.coach' },
+    })
+    const preflight = new Request(circleUrl, {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://mamaev.coach', 'Access-Control-Request-Method': 'POST' },
+    })
+    const sameOrigin = circleReq({ email: 'reader@example.com' })
+    const responses = []
+    for (const req of [form, preflight, sameOrigin]) {
+      const res = await worker.fetch(req, circleEnv, ctx)
+      expect(Array.from(res.headers.keys()).filter(name => name.startsWith('access-control-allow-'))).toEqual([])
+      responses.push(res.status)
+    }
+    expect(responses).toEqual([403, 404, 200])
+    expect(fetchCalls).toHaveLength(1)
+  })
+
+  it('circle JSON treats the honeypot and duplicate as success and rejects invalid email', async () => {
+    const trap = await worker.fetch(circleReq({ email: 'invalid', website: 'bot' }), circleEnv, ctx)
+    expect(trap.status).toBe(200)
+    expect(await trap.json()).toEqual({ ok: true })
+    const invalid = await worker.fetch(circleReq({ email: 'invalid' }), circleEnv, ctx)
+    expect(invalid.status).toBe(400)
+    expect(await invalid.json()).toEqual({ ok: false, error: 'invalid_email' })
+    expect(fetchCalls).toHaveLength(0)
+
+    stubListmonk(409)
+    const duplicate = await worker.fetch(circleReq({ email: 'reader@example.com' }), circleEnv, ctx)
+    expect(duplicate.status).toBe(200)
+    expect(await duplicate.json()).toEqual({ ok: true, already: true })
+  })
+})
+
+it('the mail logo is a square tiny-ps drawing with a title and no script', async () => {
+  const res = await worker.fetch(new Request('https://synergify.com/bimi-logo.svg'), env, ctx)
+  expect(res.status).toBe(200)
+  expect(res.headers.get('Content-Type')).toBe('image/svg+xml')
+  expect(res.headers.get('Cache-Control')).toBe('public, max-age=86400')
+  expect(res.headers.get('X-Content-Type-Options')).toBe('nosniff')
+
+  const svg = await res.text()
+  expect(svg).toMatch(/^<svg\b[^>]*\bversion="1\.2"[^>]*\bbaseProfile="tiny-ps"/)
+  expect(svg).toMatch(/\bviewBox="0 0 (\d+) \1"/)
+  expect(svg).toMatch(/\bwidth="(\d+)"\s+height="\1"/)
+  expect(svg).toContain('<title>Starseed Academy</title>')
+  expect(svg).toMatch(/<rect\b[^>]*\bfill="#161A3F"/)
+  expect(svg).toMatch(/<circle\b[^>]*\bfill="none"[^>]*\bstroke="#[0-9a-f]{6}"/i)
+  expect(svg.match(/<circle\b[^>]*\bfill="#FFD66B"/g)).toHaveLength(1)
+  expect(svg).not.toMatch(/<script\b|\b(?:href|style|on\w+)\s*=|url\s*\(/i)
 })
 
 describe('fallback', () => {

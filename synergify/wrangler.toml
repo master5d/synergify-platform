@@ -5,6 +5,23 @@ compatibility_date = "2026-07-01"
 [observability]
 enabled = true
 
+[vars]
+CIRCLE_LIST_UUID_EN = ""
+CIRCLE_LIST_UUID_RU = ""
+
+[[routes]]
+pattern = "synergify.com/api/subscribe*"
+zone_name = "synergify.com"
+
+[[routes]]
+pattern = "synergify.com/api/circle*"
+zone_name = "synergify.com"
+
+[[routes]]
+pattern = "synergify.com/bimi-logo.svg"
+zone_name = "synergify.com"
+
+# The controller removes this route at the cutover.
 [[routes]]
 pattern = "synergify.com/*"
 zone_name = "synergify.com"
