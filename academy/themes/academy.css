@@ -96,6 +96,75 @@
 .a-invert a:not(.a-btn-light) { color: var(--text-on-invert-soft); }
 .a-invert a:not(.a-btn-light):hover { color: var(--dawn-yellow); }
 
+/* Masters' entrance */
+.masters-page {
+  background: var(--dawn-white);
+  color: var(--dawn-night);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.masters-page > section { padding-block: clamp(3.5rem, 7vw, 7rem); }
+.masters-width { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.masters-page h1, .masters-page h2, .masters-page h3 { line-height: 1.12; }
+.masters-page h1 { font-size: clamp(3rem, 8vw, 7rem); }
+.masters-page h2 { font-size: clamp(2.25rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+.masters-page h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.masters-page :where(p, ol) { max-width: 64ch; }
+
+.masters-hero { background: var(--dawn-glow); }
+.masters-hero p { margin-block: 1.5rem 2rem; }
+
+.masters-principles, .masters-columns, .masters-deals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.masters-principles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+.masters-principles p { margin-top: .75rem; }
+
+.masters-page #ways { background: var(--dawn-day-deep); }
+.masters-ways { list-style: none; }
+.masters-ways > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+.masters-ways > li:last-child { border-bottom: 1px solid var(--border-soft); }
+
+.masters-contributions { background: var(--dawn-apricot); }
+.masters-deals {
+  gap: .75rem 3rem;
+  margin-top: 1.5rem;
+  padding-inline-start: 1.25em;
+}
+
+.masters-page #start {
+  background: var(--bg-invert);
+  color: var(--text-on-invert);
+  color-scheme: dark;
+  --care-field-bg: var(--dawn-indigo);
+  --care-text: var(--text-on-invert);
+  --care-border: var(--text-on-invert-soft);
+  --care-error: var(--dawn-apricot);
+}
+.masters-nowrap { white-space: nowrap; }
+.masters-steps { padding-inline-start: 1.5em; }
+.masters-steps li + li { margin-top: 1rem; }
+.masters-form-note { margin-top: 1rem; color: var(--text-on-invert-soft); }
+
+@media (max-width: 720px) {
+  .masters-principles, .masters-columns, .masters-deals, .masters-ways > li { grid-template-columns: minmax(0, 1fr); }
+  .masters-ways > li { gap: .5rem; }
+}
+
 /* Academy home */
 .shell-language:not(:empty) { padding: 1rem 1.25rem; text-align: center; }
 .academy-home {

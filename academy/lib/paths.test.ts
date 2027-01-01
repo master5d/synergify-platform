@@ -45,7 +45,7 @@ it('no shell source holds a retired page name or an /en/ shell link', () => {
 it('the sitemap lists every public page once in both languages', () => {
   const site = 'https://synergify.com'
   const shell = [
-    '', 'rules', 'care', 'trainers', 'trainers/rsvp', 'trainers/schulte', 'trainers/test',
+    '', 'rules', 'care', 'masters', 'trainers', 'trainers/rsvp', 'trainers/schulte', 'trainers/test',
     'tools', 'tools/guest-form', 'tools/after-form', 'tools/booklet', 'tools/menu', 'tools/venue-year',
     'tools/retreat-calculator', 'tools/program', 'tools/landing', 'tools/format-ladder',
     'tools/regions', 'tools/timeline',

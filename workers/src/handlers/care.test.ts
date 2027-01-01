@@ -81,6 +81,42 @@ describe('validateCare', () => {
 })
 
 describe('POST /api/care', () => {
+  it('the lead topic reaches the owner and gets the automatic answer', async () => {
+    for (const [locale, path, label] of [
+      ['en', '/masters/', 'I want to lead here'],
+      ['ru', '/ru/masters/', 'Хочу вести здесь'],
+    ] as const) {
+      ses.mockClear()
+      const calls: DbCall[] = []
+      const { c, waits } = ctx()
+      const origin = 'https://synergify.com'
+      const pageUrl = origin + path
+      const message = 'I can hold a circle.'
+      const res = await worker.fetch(new Request(origin + '/api/care', {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ site: 'academy', topic: 'lead', locale, pageUrl, message, email: 'master@example.com', company: '' }),
+      }), env(makeDb({ calls })), c)
+      await Promise.all(waits)
+
+      expect(res.status).toBe(200)
+      const body = await res.json() as { ok: boolean; id: string }
+      expect(body.ok).toBe(true)
+      expect(insertOf(calls)?.binds.slice(0, 7)).toEqual([body.id, 'academy', 'lead', message, 'master@example.com', pageUrl, locale])
+      expect(ses).toHaveBeenCalledTimes(2)
+      const [owner, reply] = ses.mock.calls.map(([, mail]) => mail)
+      expect(owner.to).toBe('owner@example.com')
+      expect(owner.subject).toContain('Хочу вести здесь')
+      expect(owner.text).toContain(pageUrl)
+      expect(owner.text).toContain(message)
+      expect(reply.to).toBe('master@example.com')
+      expect(reply.text).toContain(label)
+      expect(reply.text).toContain(CARE.responseTime[locale])
+      expect(reply.text).not.toContain(message)
+    }
+    expect(validateCare({ ...good, topic: 'lead' }, null)).toEqual({ ok: false, error: 'Unknown topic' })
+  })
+
   it('400 on invalid JSON and on a bad topic — nothing written, nothing sent', async () => {
     const calls: DbCall[] = []
     const { c } = ctx()

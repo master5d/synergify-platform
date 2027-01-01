@@ -1,0 +1,71 @@
+export const mastersCopy = {
+  en: {
+    title: 'Bring your craft.',
+    lead: 'People who have just landed need others who already know the ground. If you carry a craft, hold a circle or keep a place, come and hold it with us, as an equal.',
+    write: 'Write to the circle of masters',
+    principlesTitle: 'Before we talk about work',
+    principles: [
+      ['Equals, not followers.', 'Nobody here stands above the circle. We raise people who stand on their own feet.'],
+      ['Knowledge is not sold in steps.', 'Academy courses are free. There is no secret level behind a payment.'],
+      ['No promises we cannot keep.', 'We do not promise income to masters or powers to students.'],
+    ],
+    waysTitle: 'What can you bring?',
+    ways: [
+      ['A craft.', 'Astrology, shamanic traditions, energy and healing, or a craft we have not named. You build and lead your own course. Most needed now.'],
+      ['A retreat.', 'You gather the group and hold the program. Our course shows how to agree with a venue fairly.'],
+      ['A place.', 'A guest house, glamping site or centre for 10 to 30 people where retreats can happen.'],
+      ['Code or translation.', 'The platform is open under the MIT license. Offer a fix, a translation or a trainer of your own.'],
+    ],
+    contributions: [
+      ['You bring', 'Your craft, your voice and your final word on every text. AI can help you put it into lessons. It does not write in your place.'],
+      ['The academy brings', 'The platform, pages in two languages, the live circle where people meet you, and house rules that protect both sides.'],
+    ],
+    moneyTitle: 'Money, in plain sight',
+    money: 'For retreats, the leader and the venue choose a deal together. The academy takes no fee for teaching and promises no income. These are the six deals our retreat course explains:',
+    deals: ['Full campus', 'Payment per guest', 'Buyout', 'Free place for the leader', 'Package with meals', 'Expedition'],
+    steps: [
+      'Come to a circle as a guest. See who lands here.',
+      'Write to us what you would like to bring.',
+      'Hold one circle with us. Then we both decide.',
+    ],
+    messageLabel: 'What would you like to bring?',
+    emailLabel: 'Your email',
+    requiredError: 'Tell us what you would like to bring and enter a valid email.',
+    formNote: 'A living person reads this and answers.',
+  },
+  ru: {
+    title: 'Приноси своё ремесло.',
+    lead: 'Тем, кто только прибыл, нужны те, кто здесь уже освоился. Если у тебя есть ремесло, круг или место, приходи держать его вместе с нами, на равных.',
+    write: 'Написать кругу мастеров',
+    principlesTitle: 'Прежде чем о деле',
+    principles: [
+      ['Равные, а не последователи.', 'Над кругом никто не стоит. Мы растим людей, которые стоят на своих ногах.'],
+      ['Знание не продаётся по ступеням.', 'Курсы академии бесплатны. Тайного уровня за деньги нет.'],
+      ['Не обещаем лишнего.', 'Ни дохода мастерам, ни сверхспособностей ученикам.'],
+    ],
+    waysTitle: 'Что можно принести',
+    ways: [
+      ['Ремесло.', 'Астрология, шаманские традиции, энергия и исцеление или то, чего мы не назвали. Ты собираешь и ведёшь свой курс. Сейчас это нужнее всего.'],
+      ['Ретрит.', 'Ты собираешь группу и ведёшь программу. Наш курс показывает, как честно договориться с площадкой.'],
+      ['Место.', 'Гостевой дом, глэмпинг или центр на 10–30 человек, где можно проводить ретриты.'],
+      ['Код или перевод.', 'Платформа открыта под лицензией MIT. Предложи правку, перевод или свой тренажёр.'],
+    ],
+    contributions: [
+      ['Ты приносишь', 'ремесло, свой голос и последнее слово в каждом тексте. ИИ поможет разложить его по урокам, но не пишет за тебя.'],
+      ['Академия даёт', 'платформу, страницы на двух языках, живой круг, где с тобой знакомятся, и правила дома, которые берегут обе стороны.'],
+    ],
+    moneyTitle: 'О деньгах прямо',
+    money: 'На ретрите ведущий и площадка сами выбирают формат сделки. Академия не берёт плату за преподавание и не обещает дохода. Наш курс о ретритах разбирает шесть форматов:',
+    // Договорные модели из packs/retreat/dictionaries.ts (ru, dreams.items).
+    deals: ['Полный кампус', 'Оплата за гостя', 'Выкуп', 'Бесплатное место', 'Пакет с питанием', 'Экспедиция'],
+    steps: [
+      'Приди на круг гостем. Посмотри, кто сюда прилетает.',
+      'Напиши, что хочешь принести.',
+      'Проведи один круг вместе с нами. Потом решим вдвоём.',
+    ],
+    messageLabel: 'Что хочешь принести?',
+    emailLabel: 'Твой email',
+    requiredError: 'Напиши, что хочешь принести, и укажи действующий email.',
+    formNote: 'Читает и отвечает живой человек.',
+  },
+}

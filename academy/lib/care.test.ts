@@ -36,9 +36,11 @@ describe('care desk (служба заботы школы)', () => {
 
   it('form posts to /api/care as the academy site, with a honeypot', () => {
     const form = readFileSync(join(process.cwd(), 'components', 'care-form.tsx'), 'utf8')
-    expect(form).toContain("fetch('/api/care'")
-    expect(form).toContain("site: 'academy'")
+    const submit = readFileSync(join(process.cwd(), 'lib', 'care-submit.ts'), 'utf8')
+    expect(form).toContain('sendCare(fetch, locale, fields)')
+    expect(submit).toContain("fetchImpl('/api/care'")
+    expect(submit).toContain("site: 'academy'")
     expect(form).toContain('name="company"')
-    expect(form).toContain("fetch('/api/auth/me', { credentials: 'include' })")
+    expect(form).toContain("fetch('/api/auth/me', { credentials: 'include', signal: AbortSignal.timeout(")
   })
 })

@@ -10,6 +10,7 @@ interface Bi { ru: string; en: string }
 interface CareFile {
   responseTime: Bi
   topics: ({ key: string } & Bi)[]
+  academyTopics: ({ key: string } & Bi)[]
   limits: { messageMin: number; messageMax: number; pageUrlMax: number }
 }
 
@@ -49,10 +50,13 @@ export interface CarePageCopy {
   form: CareFormCopy
 }
 
-export function getCare(locale: Locale): CarePageCopy {
+export function getCare(locale: Locale, forTopic?: string): CarePageCopy {
   const c = careConfig()
   const when = c.responseTime[locale]
-  const topics = c.topics.map((t) => ({ key: t.key, label: t[locale] }))
+  const availableTopics = forTopic
+    ? [...c.topics, ...c.academyTopics].filter((t) => t.key === forTopic)
+    : c.topics
+  const topics = availableTopics.map((t) => ({ key: t.key, label: t[locale] }))
   if (locale === 'en') {
     return {
       metaTitle: 'Care desk — Synergema Authentica Starseed Holon Academy',

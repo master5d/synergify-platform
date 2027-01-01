@@ -12,6 +12,9 @@
     { "key": "idea", "ru": "Предложение", "en": "Suggestion" },
     { "key": "other", "ru": "Другое", "en": "Other" }
   ],
+  "academyTopics": [
+    { "key": "lead", "ru": "Хочу вести здесь", "en": "I want to lead here" }
+  ],
   "sites": {
     "tochka-sborki": { "name": { "ru": "Точка Сборки", "en": "Tochka Sborki" }, "origin": "https://ai.synergify.com" },
     "academy": { "name": { "ru": "Synergema Authentica Starseed Holon Academy", "en": "Synergema Authentica Starseed Holon Academy" }, "origin": "https://synergify.com" },

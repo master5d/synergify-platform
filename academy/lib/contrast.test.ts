@@ -35,6 +35,10 @@ const pairs = [
   ...darkGround.flatMap((ground) => darkText.map((text) => [text, ground])),
   ...['--button-light-bg', '--button-light-hover'].map((ground) => ['--button-light-text', ground]),
   ...['--button-dark-bg', '--button-dark-hover'].map((ground) => ['--button-dark-text', ground]),
+  ...['--dawn-glow', '--dawn-apricot', '--dawn-white'].map((ground) => ['--dawn-night', ground]),
+  ['--care-text', '--bg-invert'],
+  ['--care-text', '--care-field-bg'],
+  ['--care-error', '--bg-invert'],
 ]
 
 describe('Dawn contrast', () => {

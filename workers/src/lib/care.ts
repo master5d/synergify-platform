@@ -5,7 +5,7 @@ import care from '../../../LMS/care.json'
 
 export type CareLocale = 'ru' | 'en'
 export type CareSite = keyof typeof care.sites
-export type CareTopic = (typeof care.topics)[number]['key']
+export type CareTopic = (typeof care.topics | typeof care.academyTopics)[number]['key']
 
 export const CARE = care
 export const CARE_TOPICS = care.topics.map(t => t.key) as CareTopic[]
@@ -39,7 +39,8 @@ export function validateCare(body: Record<string, unknown>, origin: string | nul
   const site = (CARE_SITES as string[]).includes(str(body.site)) ? (str(body.site) as CareSite) : siteFromOrigin(origin)
   if (!site) return { ok: false, error: 'Unknown site' }
   const topic = str(body.topic)
-  if (!(CARE_TOPICS as string[]).includes(topic)) return { ok: false, error: 'Unknown topic' }
+  const academyTopic = site === 'academy' && care.academyTopics.some(t => t.key === topic)
+  if (!CARE_TOPICS.includes(topic) && !academyTopic) return { ok: false, error: 'Unknown topic' }
   const message = str(body.message)
   if (message.length < care.limits.messageMin) return { ok: false, error: 'Message too short' }
   if (message.length > care.limits.messageMax) return { ok: false, error: 'Message too long' }
@@ -60,7 +61,8 @@ export function validateCare(body: Record<string, unknown>, origin: string | nul
 }
 
 export function topicLabel(topic: CareTopic, locale: CareLocale): string {
-  return care.topics.find(t => t.key === topic)?.[locale] ?? topic
+  const entry = care.topics.find(t => t.key === topic) ?? care.academyTopics.find(t => t.key === topic)
+  return entry?.[locale] ?? topic
 }
 
 export function siteName(site: CareSite, locale: CareLocale): string {

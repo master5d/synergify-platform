@@ -5,7 +5,7 @@ import { GUIDES } from './retreat-regions/regions'
 import { writtenSpeedreadingSlugs } from './speedreading/lessons'
 
 const corePages = [
-  '', 'rules', 'care',
+  '', 'rules', 'care', 'masters',
   'trainers', 'trainers/rsvp', 'trainers/schulte', 'trainers/test',
   ...writtenSpeedreadingSlugs().map((slug) => `trainers/${slug}`),
   'tools',

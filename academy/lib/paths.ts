@@ -23,6 +23,10 @@ export function shellPath(locale: Locale, name: string): string {
   return route ? `${prefix}/${route}/` : `${prefix}/`
 }
 
+export function shellUrl(locale: Locale, name: string): string {
+  return SITE + shellPath(locale, name)
+}
+
 export function otherLocalePath(path: string): string {
   const suffixAt = path.search(/[?#]/)
   const pathname = suffixAt < 0 ? path : path.slice(0, suffixAt)
