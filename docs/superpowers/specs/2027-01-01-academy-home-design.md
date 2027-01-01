@@ -3,6 +3,7 @@
 Status: draft, waits for the owner's approval. Date: 2027-01-01.
 Mockups (private to the owner): design canvas "Starseed Academy home, three directions", boards **1. Dawn** and
 **Masters entrance**. The boards "Circle" and "Dragon" are rejected.
+Full texts in both languages: `2027-01-01-academy-home-copy.md`.
 
 ## 1. Intent
 
@@ -104,12 +105,16 @@ it carries the same idea and needs no grammatical gender.
 - One config file holds the next date: start time with time zone, or "not set". The page shows the date in the visitor's
   time zone. With no date, or a date in the past, it says "The date comes by letter" and the form still works. A stale
   date can never stay on the page.
-- The form adds the address to a **new, separate** mailing list "Circle" (one for English, one for Russian). The people
-  on the old lists are not moved.
+- The form adds the address to a **new, separate** mailing list "Circle" (one for English, one for Russian), with a
+  confirmation letter. The people on the old lists are not moved.
+- The circle itself is in English for everyone. The Russian page says so; people who sign up there get the same circle
+  and letters in Russian.
 - The call link goes out by letter, sent by hand for the first three circles. Automation waits for the decision after
   the third circle.
 - Between circles the pack stays in a pitch room. The invitation is in the letter after the circle, not on the site:
   pitch is by invitation and for adults.
+- The existing Telegram chat stays as the chat for Russian speakers. It is linked from the Russian page only, and the bot
+  works as today.
 
 ### 5.3 Masters' entrance (`/masters/`, `/ru/masters/`)
 
@@ -146,7 +151,18 @@ The old addresses die anyway, so this is the one free moment to give pages Engli
 
 Retired names: S.A.S.H.A., «Школа синергемы», "Synergify" as the name of the school. Synergify stays only as the address.
 Course identifiers in the database and in the registry (`living-practice`, `retreat`, `one-to-one`) do not change, so
-saved progress survives.
+progress saved under a sign-in survives. Progress, trainer results and tool drafts kept only in the browser do **not**
+move to the new address. This is accepted: in the owner's words nobody uses any of it now.
+
+### 5.6 House rules
+
+The twelve rules stay. Two of them need one more sentence, because masters now open circles and lead paid retreats:
+- "The calendar sets the topic, not the facilitator": the topic of a circle is announced in advance, whichever master
+  opens it.
+- "Roles rotate, and no one is paid for them": masters take turns, and nobody is paid for a circle or a course. A retreat
+  is a separate agreement between its leader and the venue, outside the academy.
+
+The word "school" becomes "academy". The AI passage stays: it protects people from depending on a voice in the pocket.
 
 ## 6. Look
 
@@ -168,7 +184,8 @@ saved progress survives.
   mamaev.coach uses it. The circle form uses the same Worker with its own list. The bot trap stays.
 - **Mail logo:** the new mark replaces the old drawing at the same address `/bimi-logo.svg`, so DNS does not change.
 - **Sign-in:** the code stays. What changes is the list of allowed addresses, and the course addresses that come from
-  the registry. Sessions already cover the whole synergify.com.
+  the registry. Sessions already cover the whole synergify.com. Google sign-in also needs the new callback address in the
+  owner's Google Console. Until it is there, the academy shows sign-in by letter only.
 
 ## 8. Constraints
 
@@ -184,10 +201,12 @@ The order matters: a wrong step breaks the blog form on mamaev.coach.
 
 1. The home Worker gets explicit routes for `/api/subscribe`, `/api/circle` and `/bimi-logo.svg`, and still serves the
    old page.
-2. Pages gets the domain synergify.com. Nothing changes for visitors: the Worker still answers first.
-3. The new build goes out, and the platform API gets the route `synergify.com/api/*`. The new site is checked on its
-   Pages address.
-4. The home Worker drops `synergify.com/*`. The new home is live. Rollback: deploy the previous Worker routes.
+2. Accounts are prepared: two Circle lists in the mail service, the Google callback. Pages gets the domain synergify.com.
+   Nothing changes for visitors: the Worker still answers first.
+3. The new build goes to a **preview** address of the same Pages project and is checked there. Production is untouched.
+4. Cutover, in one go: merge to main, the platform API gets the route `synergify.com/api/*`, then the home Worker drops
+   `synergify.com/*`. The old page names stop working here. A gap of some minutes is accepted and not announced.
+   Rollback: previous Worker routes, previous Pages deployment, previous platform Worker.
 5. Check on production: every page in the sitemap, sign-in by letter, course progress, the circle form, the masters'
    form, the blog form on mamaev.coach, the mail logo.
 6. Links in other projects are changed (mamaev.coach and the lab's own materials).
