@@ -1,6 +1,6 @@
 # Starseed Academy moves to synergify.com: design
 
-Status: draft, waits for the owner's approval. Date: 2027-01-01.
+Status: approved by the owner on 2027-01-01 («да исполнение отдай кодексу свою квоту береги»). Date: 2027-01-01.
 Mockups (private to the owner): design canvas "Starseed Academy home, three directions", boards **1. Dawn** and
 **Masters entrance**. The boards "Circle" and "Dragon" are rejected.
 Full texts in both languages: `2027-01-01-academy-home-copy.md`.
