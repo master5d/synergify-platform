@@ -36,7 +36,7 @@
 EN — в `/en/`. Следующий круг: `LMS/circle.json`, `startsAt` с часовым поясом или `null`;
 прошедшая или незаданная дата заменяется сообщением о письме. Состав мастеров — `LMS/masters.json`,
 имя `null` означает свободное место. Cutover ещё предстоит: порядок и открытые шаги — в `BACKLOG.md`.
-Home Worker `synergify/` сохраняет `/api/subscribe`, `/api/circle`, `/bimi-logo.svg` и до cutover старую страницу;
+Home Worker `synergify/` сохраняет `/api/subscribe`, `/api/circle`, `/bimi-logo.svg`; остальное на домене отдаёт Pages;
 контракт подписки нужен также форме на mamaev.coach.
 Точка Сборки — открытый курс по agentic AI в потоке. **Agent-agnostic**: концепции работают с Claude Code, Codex, Hermes и др. (агенты автора; Aider/Cline убраны 2026-10-11 — у автора их нет). 10 модулей (ядро 00-08 + опциональный 09-ai-notebook) + упражнения + шпаргалка. **Bilingual**: RU (основной) + EN (`/en/` маршруты). Refactor 2026-05-18: добавлен модуль 03-stack-selection (Behind-GFW + Sovereign), модули 03→04 ... 07→08.
 

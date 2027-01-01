@@ -39,27 +39,6 @@ function subscribeReq(body: unknown, method = 'POST') {
   })
 }
 
-describe('GET /', () => {
-  it('200 text/html with Synergify heading and a form', async () => {
-    const res = await worker.fetch(new Request('https://synergify.com/'), env, ctx)
-    expect(res.status).toBe(200)
-    expect(res.headers.get('Content-Type')).toContain('text/html')
-    const html = await res.text()
-    expect(html).toContain('Synergify')
-    expect(html).toContain('<form')
-    // honeypot input present and named website
-    expect(html).toContain('name="website"')
-    // RU-центричная страница шлёт lang=ru (hidden input, читается и fetch-путём)
-    expect(html).toContain('name="lang"')
-    expect(html).toContain('value="ru"')
-    // RU umbrella entries + subscription form
-    expect(html).toContain('Точка Сборки')
-    expect(html).toContain('ai.synergify.com')
-    expect(html).toContain('academy.synergify.com')
-    expect(html).toContain('Новости экосистемы')
-  })
-})
-
 describe('POST /api/subscribe', () => {
   it('honeypot non-empty → 200 {ok:true} WITHOUT calling listmonk', async () => {
     const res = await worker.fetch(subscribeReq({ email: 'bot@spam.io', website: 'http://spam' }), env, ctx)
@@ -221,12 +200,6 @@ describe('POST /api/subscribe — native form-encoded fallback (no-JS)', () => {
     expect(res.status).toBe(303)
     expect(res.headers.get('Location')).toBe('/?subscribed=error')
   })
-
-  it('page script handles the subscribed query param statuses', async () => {
-    const res = await worker.fetch(new Request('https://synergify.com/'), env, ctx)
-    const html = await res.text()
-    expect(html).toContain('subscribed')
-  })
 })
 
 describe('OPTIONS /api/subscribe', () => {
@@ -362,6 +335,10 @@ it('the mail logo is a square tiny-ps drawing with a title and no script', async
 })
 
 describe('fallback', () => {
+  it('the home page is not served here → 404', async () => {
+    expect((await worker.fetch(new Request('https://synergify.com/'), {}, {} as ExecutionContext)).status).toBe(404)
+  })
+
   it('unknown path → 404', async () => {
     const res = await worker.fetch(new Request('https://synergify.com/nope'), env, ctx)
     expect(res.status).toBe(404)

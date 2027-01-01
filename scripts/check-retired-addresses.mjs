@@ -4,8 +4,6 @@ import { spawnSync } from 'node:child_process'
 const exemptFiles = new Set([
   'scripts/check-retired-addresses.mjs',
   'academy/lib/retired-addresses.test.ts',
-  'synergify/src/page.ts', // The old home remains live until cutover.
-  'synergify/src/index.test.ts', // Covers the old home until cutover.
 ])
 
 const retiredDomain = /academy\.synergify\.com/i

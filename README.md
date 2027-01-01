@@ -32,8 +32,8 @@ cd LMS/tochka-sborki/web && npm install && npm run dev
 - **Academy** (`academy/`) — Synergema Authentica Starseed Holon Academy at synergify.com:
   English at `/`, Russian at `/ru/`. Courses and trainers are open; sign-in is optional for saved progress.
   Course pages keep Russian at the course root and English under `/en/`.
-- **Home Worker** (`synergify/`) — serves `/api/subscribe`, `/api/circle` and `/bimi-logo.svg`;
-  it also serves the old home until cutover. The subscribe contract remains in use by mamaev.coach.
+- **Home Worker** (`synergify/`) — serves only `/api/subscribe`, `/api/circle` and `/bimi-logo.svg`.
+  The subscribe contract remains in use by mamaev.coach.
 - **LLM service** (`llm-service/`) — a narrow Hono service that fronts the platform's LLM calls,
   keeping direct model access out of the edge worker. It calls the SOVRN gateway by pool alias only
   (`prose-pool`, `reasoning`, `draft-pool`; a test forbids raw provider model names) and runs on the

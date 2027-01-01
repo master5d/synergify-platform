@@ -118,7 +118,7 @@ PRD-intake раундов `docs/superpowers/research/2026-09-14-lms-prd-intake.m
 | F22 | Зеркало курса на GitHub Pages и сторож «страница не догрузилась → зеркало» | [спек: ts-gitbook-mirror; код: `lib/mirror.ts`, `lib/mirror-watchdog.ts`] |
 | F23 | База знаний в Notion: книга модуль → юнит и словарь понятий, sync односторонний в CI | [код: `lib/notion-kb/`; спек: notion-kb] |
 | F24 | Академия на synergify.com: открытые курсы и тренажёры без admission и обязательного входа; вход сохраняет прогресс | [спек: `docs/superpowers/specs/2027-01-01-academy-home-design.md` §5.4; код: `academy/app/`] |
-| F25 | Home Worker сохраняет подписку, круг и почтовый логотип; прежнюю главную отдаёт до cutover | [спек: `docs/superpowers/specs/2027-01-01-academy-home-design.md` §7, §9; код: `synergify/src/`, `synergify/wrangler.toml`] |
+| F25 | Home Worker сохраняет подписку, круг и почтовый логотип; страницы домена отдаёт Pages | [спек: `docs/superpowers/specs/2027-01-01-academy-home-design.md` §7, §9; код: `synergify/src/`, `synergify/wrangler.toml`] |
 | F26 | Курс в Telegram-боте с чатом по материалам | [спек: `docs/superpowers/specs/2026-10-13-telegram-course-bot-design.md`] — статус реализации не сверен |
 | F27 | Слой сообщества — связь с Telegram-группой; инвайты через бота под флагом | [спек: `docs/superpowers/specs/2026-09-28-community-layer.md`; код: `lib/community.ts`] |
 | F28 | Онбординг: развилка «криэйтор / предприниматель» + сквозная задача (русла) | [спек: `docs/superpowers/specs/2026-09-28-onboarding-fork-task-routes.md`; код: `llm-service/src/task-route.ts`] — полнота не сверена |

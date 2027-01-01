@@ -20,8 +20,3 @@ zone_name = "synergify.com"
 [[routes]]
 pattern = "synergify.com/bimi-logo.svg"
 zone_name = "synergify.com"
-
-# The controller removes this route at the cutover.
-[[routes]]
-pattern = "synergify.com/*"
-zone_name = "synergify.com"

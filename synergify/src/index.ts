@@ -1,5 +1,3 @@
-import { PAGE_HTML } from './page'
-
 // Public constants — listmonk public subscription API (no secrets; Гейт №0: CORS
 // отсутствует у listmonk, поэтому воркер обязан проксировать подписку).
 const LISTMONK_URL = 'https://mail.mamaev.coach/api/public/subscription'
@@ -178,20 +176,6 @@ export default {
 
     if (request.method === 'OPTIONS' && path === '/api/subscribe') {
       return new Response(null, { status: 204, headers: CORS_HEADERS })
-    }
-
-    if (request.method === 'GET' && (path === '/' || path === '/index.html')) {
-      return new Response(PAGE_HTML, {
-        status: 200,
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
-          'Content-Security-Policy':
-            "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'",
-          'X-Content-Type-Options': 'nosniff',
-          'Referrer-Policy': 'strict-origin-when-cross-origin',
-        },
-      })
     }
 
     if (request.method === 'POST' && path === '/api/subscribe') {
