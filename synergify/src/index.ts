@@ -13,7 +13,7 @@ const LISTMONK_TIMEOUT_MS = 15_000
 const BIMI_LOGO_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" ' +
   'viewBox="0 0 512 512" width="512" height="512">' +
-  '<title>Starseed Academy</title>' +
+  '<title>Synergema Authentica Starseed Holon Academy</title>' +
   '<rect width="512" height="512" rx="96" fill="#161A3F"/>' +
   '<circle cx="256" cy="256" r="152" fill="none" stroke="#CFD3FF" stroke-width="16"/>' +
   '<circle cx="376" cy="160" r="40" fill="#FFD66B"/>' +

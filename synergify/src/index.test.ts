@@ -354,7 +354,7 @@ it('the mail logo is a square tiny-ps drawing with a title and no script', async
   expect(svg).toMatch(/^<svg\b[^>]*\bversion="1\.2"[^>]*\bbaseProfile="tiny-ps"/)
   expect(svg).toMatch(/\bviewBox="0 0 (\d+) \1"/)
   expect(svg).toMatch(/\bwidth="(\d+)"\s+height="\1"/)
-  expect(svg).toContain('<title>Starseed Academy</title>')
+  expect(svg).toContain('<title>Synergema Authentica Starseed Holon Academy</title>')
   expect(svg).toMatch(/<rect\b[^>]*\bfill="#161A3F"/)
   expect(svg).toMatch(/<circle\b[^>]*\bfill="none"[^>]*\bstroke="#[0-9a-f]{6}"/i)
   expect(svg.match(/<circle\b[^>]*\bfill="#FFD66B"/g)).toHaveLength(1)
