@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { getAcademy } from '../lib/registry'
-import { RUSSIAN_PREFIX, SITE } from '../lib/paths'
+import { RUSSIAN_PREFIX, SITE, shellPath } from '../lib/paths'
 import { shellPaths } from '../lib/shell-pages'
 import { LanguageSwitch } from '../components/language-switch'
 import './globals.css'
@@ -31,6 +31,9 @@ export const metadata: Metadata = {
 // поэтому язык проставляется до отрисовки по префиксу пути.
 const LANG_SCRIPT = `(function(){try{var prefix=${JSON.stringify(RUSSIAN_PREFIX)};if(location.pathname===prefix||location.pathname.startsWith(prefix+'/')){document.documentElement.lang='ru'}}catch(e){}})()`
 
+// Both home pages have their own language links in the header and footer.
+const interiorPaths = shellPaths.filter((path) => path !== shellPath('en', '') && path !== shellPath('ru', ''))
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${forum.variable} ${geologica.variable}`}>
@@ -39,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <div style={{ padding: '1rem 1.25rem', textAlign: 'center' }}><LanguageSwitch paths={shellPaths} /></div>
+        <div className="shell-language"><LanguageSwitch paths={interiorPaths} /></div>
       </body>
     </html>
   )

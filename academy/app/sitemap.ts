@@ -10,8 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     en: SITE + shellPath('en', name),
     ru: SITE + shellPath('ru', name),
   }))
-  // The existing admission gate on the silence course is handled with the course move.
-  const courses = [courseUrlPair('retreat'), courseUrlPair('one-to-one')]
+  const courses = ['retreat', 'one-to-one'].map(courseUrlPair)
   return [...shell, ...courses].flatMap(({ en, ru }) =>
     [en, ru].map((url) => ({ url, alternates: { languages: { en, ru, 'x-default': en } } })),
   )

@@ -4,8 +4,9 @@ import { getDictionary } from '../../lib/dictionaries'
 const t = getDictionary('ru').academy
 
 export const metadata = {
-  title: t.metaTitle,
-  description: t.metaDescription,
+  title: t.fullName,
+  description: t.lead,
+  alternates: { languages: { en: '/', ru: '/ru/', 'x-default': '/' } },
 }
 
 export default function Page() {
