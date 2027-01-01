@@ -1,6 +1,6 @@
 // packs/living-practice/course.config.ts
 // Central course config — the single source of brand/domain/locale for the LMS engine.
-// Second course-pack: «Тишина, в которой слышно» (курс академии S.A.S.H.A).
+// Second course-pack: «Тишина, в которой слышно» (курс академии).
 // Живёт в подпути академии synergify.com/silence (status: live в LMS/registry.json).
 
 import { registeredCourseUrl } from '@/lib/academy/registry'
@@ -12,8 +12,8 @@ export const COURSE = {
   name: 'Тишина, в которой слышно',
   shortName: 'Тишина, в которой слышно',
   fullName: {
-    ru: 'Тишина, в которой слышно — курс школы синергемы',
-    en: 'The Silence Where You Can Hear — a Synergema School course',
+    ru: 'Тишина, в которой слышно — курс академии',
+    en: 'The Silence Where You Can Hear — an academy course',
   } as Bi,
   /** Описание для превью ссылок (meta description, Open Graph) и PWA-манифеста. */
   description: {
@@ -49,8 +49,8 @@ export const COURSE = {
     /** Сквозная картина: машина, которую собирает ученик (components/assembly, спека 2026-10-12-assembly-map). */
     assemblyMap: false,
   },
-  /** Курс школы: нужна сессия и допуск академии; RPG-опросник профиля не нужен. */
-  gates: { auth: true, intake: false, admission: true },
+  /** Открытый курс: уроки доступны без входа, допуска и RPG-опросника профиля. */
+  gates: { auth: false, intake: false, admission: false },
   /** Зеркала для чтения у курса нет — «сторож» основного сайта не ставится (lib/mirror-watchdog.ts). */
   mirrorUrl: null as string | null,
   notionKbUrl: null as string | null,

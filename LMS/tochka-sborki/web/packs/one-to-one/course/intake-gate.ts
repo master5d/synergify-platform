@@ -19,7 +19,7 @@ export interface IntakeGateData {
 }
 
 export const INTAKE_GATE: IntakeGateData = {
-  eyebrow: { ru: 'Курс академии S.A.S.H.A', en: 'A S.A.S.H.A academy course' },
+  eyebrow: { ru: 'Курс академии', en: 'An academy course' },
   title: {
     ru: 'Прежде чем начать — что здесь есть и чего нет',
     en: 'Before you start — what is here and what is not',

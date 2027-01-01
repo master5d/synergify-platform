@@ -33,7 +33,7 @@ const RAW: RawEco = {
       key: 'connect',
       title: { ru: 'Связывайся', en: 'Connect' },
       nodes: [
-        { label: { ru: 'Сообщество S.A.S.H.A', en: 'S.A.S.H.A community' }, status: 'planned' },
+        { label: { ru: 'Сообщество академии', en: 'Academy community' }, status: 'planned' },
         { label: { ru: 'AMA office-hours', en: 'AMA office-hours' }, status: 'planned' },
       ],
     },

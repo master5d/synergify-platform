@@ -179,7 +179,7 @@ describe('landing', () => {
     expect(html).toContain('Открытый')
   })
   it('L22 подвал выключается флагом footer', () => {
-    expect(render()).toContain('<footer>Страница собрана в академии S.A.S.H.A.</footer>')
+    expect(render()).toContain('<footer>Страница собрана в академии.</footer>')
     const f = filled(); f.landing.footer = false
     expect(render(f)).not.toContain('<footer>')
   })

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { getAcademy } from '../lib/registry'
 import { RUSSIAN_PREFIX, SITE } from '../lib/paths'
 import { shellPaths } from '../lib/shell-pages'
 import { LanguageSwitch } from '../components/language-switch'
 import './globals.css'
 
-// Шрифты школы (дизайн «weave»): Comfortaa — имя школы, Unbounded — дисплей,
+// Шрифты академии (дизайн «weave»): Comfortaa — имя академии, Unbounded — дисплей,
 // Onest — текст. Файлы в репо (app/fonts, OFL; как собраны — app/fonts/README.md):
 // сборка не ходит в сеть за шрифтами, на проде ноль внешних запросов.
 const comfortaa = localFont({
@@ -31,7 +32,7 @@ const onest = localFont({
 // и канонизирует их в корень. hreflang-пары отдаём через sitemap.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: 'Starseed Academy',
+  title: getAcademy().name,
 }
 
 // Единый root-layout не даёт статический per-route lang под `output: export`,

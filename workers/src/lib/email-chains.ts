@@ -138,7 +138,7 @@ export function explainStep(i: ChainInput): ChainVerdict {
     const f1 = i.sent.get('finish-1')
     if (f1 != null && !i.sent.has('finish-2') && within(i.nowSec - f1, WINDOWS['finish-2'])) {
       return pick('finish-2', 'finish-2', {
-        academy_url: academyUrl(l),   // решение владельца 2026-09-28: приглашение в академию
+        academy_url: academyUrl(l),   // главная открытой академии на языке письма
         care_url: careUrl(l),
       }, allMilestoneKeys)
     }

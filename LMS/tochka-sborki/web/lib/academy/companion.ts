@@ -1,5 +1,5 @@
 // web/lib/academy/companion.ts
-// Academy layer of the standing companion role (S.A.S.H.A S5): the companion belongs
+// Academy layer of the standing companion role (S5): the companion belongs
 // to the academy, not to one course — the role and its memory survive course switches.
 // Registry-driven (academy name from LMS/registry.json); peer-learning principles as data.
 import type { Locale } from '@/lib/dictionaries'

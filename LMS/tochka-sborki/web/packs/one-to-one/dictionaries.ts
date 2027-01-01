@@ -3,7 +3,7 @@
 // Значения — под курс «Один на один и дальше»: спокойный тон, де-hustle, ноль обещаний дохода
 // и клиентов; курс не терапия и не консультация, и словарь говорит это вслух.
 // Pack может импортировать ПУБЛИЧНЫЕ модули движка (registry, типы); обратное — только стабы.
-import { REGISTRY } from '../../lib/academy/registry'
+import { REGISTRY, registeredCourseUrl } from '../../lib/academy/registry'
 
 const ORG = REGISTRY.academy.org.name
 
@@ -384,7 +384,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     author: {
       label: 'Об авторе',
       name: 'Александр\nМамаев',
-      bio: 'Собираю школу синергемы. Этот курс — нижняя ступень лесенки форматов: так, чтобы работа один на один была началом пути, а не его пределом.',
+      bio: 'Собираю академию. Этот курс — нижняя ступень лесенки форматов: так, чтобы работа один на один была началом пути, а не его пределом.',
       cta: 'Оставить фидбек →',
     },
     sidebar: {
@@ -468,16 +468,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToHome: '← На главную',
     },
     admission: {
-      eyebrow: 'вход',
-      checking: 'дверь узнаёт тебя…',
-      heading: 'Курс открывается после «Точки Сборки»',
-      body: [
-        'В академию нельзя записаться — в неё можно только войти. Не потому, что мы любим закрытые двери: сначала собери свою точку — потом учись её двигать.',
-        'Этот курс открыт без входа и без допуска: ворота допуска у него выключены. Текст остаётся на случай, если их включат.',
-      ],
-      cta: 'Пройти Точку Сборки →',
-      ctaHref: 'https://ai.synergify.com',
-      returnHint: 'Курс уже пройден? Войди на ai.synergify.com под своим входом и вернись — дверь узнает тебя.',
+      eyebrow: 'допуск',
+      checking: 'проверяем допуск…',
+      heading: 'Требуется допуск',
+      body: ['Проверь, есть ли у тебя допуск к этому курсу.'],
+      cta: 'На главную курса →',
+      ctaHref: registeredCourseUrl('one-to-one') + '/',
+      returnHint: 'Если допуск уже есть, войди и вернись на эту страницу.',
     },
     wizard: {
       unit: (i: number, total: number) => `Урок ${i} из ${total}`,
@@ -685,7 +682,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     author: {
       label: 'About the author',
       name: 'Alexander\nMamaev',
-      bio: 'I am assembling the Synergema School. This course is the bottom step of the format ladder: so that one-to-one work is the beginning of the path, not its limit.',
+      bio: 'I am building the academy. This course is the bottom step of the format ladder: so that one-to-one work is the beginning of the path, not its limit.',
       cta: 'Leave feedback →',
     },
     sidebar: {
@@ -769,16 +766,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToHome: '← Back to home',
     },
     admission: {
-      eyebrow: 'entrance',
-      checking: 'the door is recognizing you…',
-      heading: 'This course opens after Tochka Sborki',
-      body: [
-        'You cannot sign up for the academy — you can only enter it. Not because we like closed doors: first assemble your point of assembly, then learn to move it.',
-        'This course is open with no sign-in and no admission: its admission gate is switched off. The text stays in case it is switched on.',
-      ],
-      cta: 'Take Tochka Sborki →',
-      ctaHref: 'https://ai.synergify.com/en/',
-      returnHint: 'Already completed it? Sign in at ai.synergify.com and come back — the door will recognize you.',
+      eyebrow: 'admission',
+      checking: 'Checking admission…',
+      heading: 'Admission required',
+      body: ['Check whether you have admission to this course.'],
+      cta: 'Course home →',
+      ctaHref: registeredCourseUrl('one-to-one') + '/en/',
+      returnHint: 'If you already have admission, sign in and return to this page.',
     },
     wizard: {
       unit: (i: number, total: number) => `Lesson ${i} of ${total}`,

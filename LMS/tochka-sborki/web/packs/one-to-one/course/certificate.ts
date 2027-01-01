@@ -60,7 +60,7 @@ export const CERTIFICATE: CertificateData = {
   },
   footerMeta: { ru: '14 уроков · 4 модуля', en: '14 lessons · 4 modules' },
   founderName: { ru: 'Саша Мамаев', en: 'Sasha Mamaev' },
-  founderTitle: { ru: 'основатель · академия S.A.S.H.A', en: 'Founder · S.A.S.H.A academy' },
+  founderTitle: { ru: 'основатель · академия', en: 'Founder · the academy' },
   publisher: {
     ru: `представлено · ${ORG}`,
     en: `presented by · ${ORG}`,

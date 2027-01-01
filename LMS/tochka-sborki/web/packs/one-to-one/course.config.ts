@@ -8,8 +8,8 @@ export const COURSE = {
   name: 'Один на один и дальше',
   shortName: 'Один на один и дальше',
   fullName: {
-    ru: 'Один на один и дальше — курс школы синергемы',
-    en: 'One to One and Beyond — a Synergema School course',
+    ru: 'Один на один и дальше — курс академии',
+    en: 'One to One and Beyond — an academy course',
   } as Bi,
   description: {
     ru: 'Как работа один на один перестаёт быть потолком: карта практики, метод на одной странице, предел часов и цены, первый шаг к мини-группе.',

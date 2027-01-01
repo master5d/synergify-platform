@@ -1,4 +1,4 @@
-// Правила дома — устав школы. Engine + data: движок читает данные, копи здесь.
+// Правила дома — устав академии. Engine + data: движок читает данные, копи здесь.
 // Источник каждого правила — разбор реальных случаев (research-09, приватный инбокс).
 // Публичная формулировка НЕ называет имён традиций: разборы живут внутри академии.
 import type { Locale } from './registry'
@@ -27,21 +27,21 @@ const RU: CharterCopy = {
   eyebrow: 'правила дома',
   heading: 'Чем мы отвечаем',
   intro: [
-    'Манифест говорит, зачем эта школа. Правила отвечают, чем мы отвечаем за то, что она не станет тем, чего сами избегали.',
+    'Манифест говорит, зачем эта академия. Правила отвечают, чем мы отвечаем за то, что она не станет тем, чего сами избегали.',
     'Отсутствие иерархии не защищает само по себе: там, где нет учителя с властью, риск переезжает в среду. Поэтому нормы названы вслух, а не оставлены на усмотрение атмосферы.',
   ],
   rules: [
     {
       title: 'Тему задаёт календарь, а не ведущий',
-      body: 'Круг встречается по заранее известному плану. Никто не может подстроить сегодняшний разговор под своё настроение или своё положение.',
+      body: 'Круг встречается по заранее известному плану. Никто не может подстроить сегодняшний разговор под своё настроение или своё положение. Тему круга объявляют заранее, кто бы из мастеров его ни открывал.',
     },
     {
       title: 'Роли вращаются, за них не платят',
-      body: 'Вести круг — не должность и не профессия. Каждый ведёт, и каждого ведут.',
+      body: 'Вести круг — не должность и не профессия. Каждый ведёт, и каждого ведут. Мастера ведут по очереди, и никто не получает плату за круг или курс. Ретрит — отдельная договорённость ведущего с площадкой за пределами академии.',
     },
     {
       title: 'Продвижение никогда не требует приводить людей',
-      body: 'Если рост внутри школы зависит от числа приведённых — это уже не школа.',
+      body: 'Если рост внутри академии зависит от числа приведённых — это уже не академия.',
     },
     {
       title: 'У наставника нет власти над учеником',
@@ -61,7 +61,7 @@ const RU: CharterCopy = {
     },
     {
       title: 'Никакой изоляции',
-      body: 'Ни один формат школы не требует отдалиться от семьи, друзей или работы. Внешние связи — не помеха занятиям.',
+      body: 'Ни один формат академии не требует отдалиться от семьи, друзей или работы. Внешние связи — не помеха занятиям.',
     },
     {
       title: 'Уйти можно молча и без последствий',
@@ -73,7 +73,7 @@ const RU: CharterCopy = {
     },
     {
       title: 'Здоровье — к врачам',
-      body: 'Ни одна практика школы не заменяет лечение и не отменяет назначений.',
+      body: 'Ни одна практика академии не заменяет лечение и не отменяет назначений.',
     },
     {
       title: 'Среду фильтруем вслух',
@@ -83,10 +83,10 @@ const RU: CharterCopy = {
   autonomyHeading: 'Отдельно — о голосе в кармане',
   autonomyBody: [
     'Тридцать лет назад одно движение раздало последователям аудиокассеты с голосом учителя. Разлучить человека с общиной стало невозможно: община помещалась в кармане и звучала круглосуточно. Внешние границы перестали работать — не потому, что их сняли, а потому, что их стало нечему держать.',
-    'Мы учим работать с ИИ, то есть с голосом, который всегда рядом и всегда отвечает. Поэтому цифровая автономия для нас — не тема лекции, а правило дома: инструмент, от которого нельзя отойти на день, мы считаем неисправным. Практика, требующая постоянного присутствия помощника, в школе не преподаётся.',
+    'Мы учим работать с ИИ, то есть с голосом, который всегда рядом и всегда отвечает. Поэтому цифровая автономия для нас — не тема лекции, а правило дома: инструмент, от которого нельзя отойти на день, мы считаем неисправным. Практика, требующая постоянного присутствия помощника, в академии не преподаётся.',
   ],
-  metaTitle: 'Правила дома — школа синергемы',
-  metaDescription: 'Двенадцать правил школы: чем мы отвечаем за то, что она останется школой, а не станет чем-то другим.',
+  metaTitle: 'Правила дома — академия',
+  metaDescription: 'Двенадцать правил академии: чем мы отвечаем за то, что она останется академией, а не станет чем-то другим.',
   backLabel: '← к академии',
 }
 
@@ -94,21 +94,21 @@ const EN: CharterCopy = {
   eyebrow: 'house rules',
   heading: 'What we answer for',
   intro: [
-    'The manifesto says why this school exists. The rules say what we answer for — that it will not become the thing we avoided.',
+    'The manifesto says why this academy exists. The rules say what we answer for — that it will not become the thing we avoided.',
     'The absence of hierarchy protects nothing by itself: where no teacher holds power, the risk moves into the environment. So the norms are said out loud instead of being left to the atmosphere.',
   ],
   rules: [
     {
       title: 'The calendar sets the topic, not the facilitator',
-      body: 'The circle meets on a plan known in advance. No one can bend today’s conversation to their mood or their standing.',
+      body: 'The circle meets on a plan known in advance. No one can bend today’s conversation to their mood or their standing. The topic of a circle is announced in advance, whichever master opens it.',
     },
     {
       title: 'Roles rotate, and no one is paid for them',
-      body: 'Leading a circle is not a post and not a profession. Everyone leads and everyone is led.',
+      body: 'Leading a circle is not a post and not a profession. Everyone leads and everyone is led. Masters take turns, and nobody is paid for a circle or a course. A retreat is a separate agreement between its leader and the venue, outside the academy.',
     },
     {
       title: 'Advancement never requires bringing people in',
-      body: 'If growth inside the school depends on how many you recruit, it is no longer a school.',
+      body: 'If growth inside the academy depends on how many you recruit, it is no longer an academy.',
     },
     {
       title: 'A mentor holds no power over a student',
@@ -128,7 +128,7 @@ const EN: CharterCopy = {
     },
     {
       title: 'No isolation',
-      body: 'No format of this school asks you to step away from family, friends, or work. Outside ties are not an obstacle.',
+      body: 'No format of this academy asks you to step away from family, friends, or work. Outside ties are not an obstacle.',
     },
     {
       title: 'You may leave quietly and without consequence',
@@ -150,10 +150,10 @@ const EN: CharterCopy = {
   autonomyHeading: 'Separately — on the voice in your pocket',
   autonomyBody: [
     'Thirty years ago a movement handed its followers audio cassettes with the teacher’s voice. Separating a person from the community became impossible: the community fit in a pocket and played around the clock. External boundaries stopped working — not because they were removed, but because there was nothing left for them to hold.',
-    'We teach people to work with AI — a voice that is always near and always answers. So digital autonomy here is not a lecture topic but a house rule: a tool you cannot step away from for a day, we consider broken. A practice that requires the constant presence of an assistant is not taught in this school.',
+    'We teach people to work with AI — a voice that is always near and always answers. So digital autonomy here is not a lecture topic but a house rule: a tool you cannot step away from for a day, we consider broken. A practice that requires the constant presence of an assistant is not taught in this academy.',
   ],
-  metaTitle: 'House rules — the Synergema School',
-  metaDescription: 'Twelve rules of the school: what we answer for, so that it stays a school and does not become something else.',
+  metaTitle: 'House rules — the academy',
+  metaDescription: 'Twelve rules of the academy: what we answer for, so that it stays an academy and does not become something else.',
   backLabel: '← back to the academy',
 }
 

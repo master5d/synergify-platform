@@ -1,6 +1,6 @@
 // packs/retreat/course.config.ts
 // Central course config — the single source of brand/domain/locale for the LMS engine.
-// Третий course-pack: «Ретрит с двух сторон» (курс академии S.A.S.H.A) — ядро и треки ведущего и площадки.
+// Третий course-pack: «Ретрит с двух сторон» (курс академии) — ядро и треки ведущего и площадки.
 // Живёт в подпути академии synergify.com/retreat (LMS/registry.json).
 
 import { registeredCourseUrl } from '@/lib/academy/registry'
@@ -12,8 +12,8 @@ export const COURSE = {
   name: 'Ретрит с двух сторон',
   shortName: 'Ретрит с двух сторон',
   fullName: {
-    ru: 'Ретрит с двух сторон — курс школы синергемы',
-    en: 'A Retreat From Both Sides — a Synergema School course',
+    ru: 'Ретрит с двух сторон — курс академии',
+    en: 'A Retreat From Both Sides — an academy course',
   } as Bi,
   /** Описание для превью ссылок (meta description, Open Graph) и PWA-манифеста. */
   description: {

@@ -46,7 +46,7 @@ export const COURSE = {
     assemblyMap: true,
   },
   /** Двери на юнитах. auth — нужна сессия; intake — пройденный опросник профиля;
-   *  admission — допуск академии (пройден курс-дверь). */
+   *  admission — проверка записи о допуске. */
   gates: { auth: true, intake: true, admission: false },
   /** Зеркало для чтения (GitHub Pages, сборка COURSE_MIRROR=1). Задано — основной сайт ставит «сторожа»
    *  (lib/mirror-watchdog.ts): страница не догрузилась за 10 с → ссылка на тот же путь в зеркале. */

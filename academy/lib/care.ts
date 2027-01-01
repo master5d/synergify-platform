@@ -56,10 +56,10 @@ export function getCare(locale: Locale): CarePageCopy {
   if (locale === 'en') {
     return {
       metaTitle: 'Care desk — Synergema Authentica Starseed Holon Academy',
-      metaDescription: `One window for help with the school: sign-in, practice, content, technical problems. A person answers ${when}.`,
+      metaDescription: `One window for help with the academy: sign-in, practice, content, technical problems. A person answers ${when}.`,
       eyebrow: 'care desk',
       heading: 'Care desk',
-      lead: 'Can’t get in, stuck in a practice, or something is broken? Write here — one window for help with the school.',
+      lead: 'Can’t get in, stuck in a practice, or something is broken? Write here — one window for help with the academy.',
       promises: [
         'Sign-in and access, a step you’re stuck on, a question about the content, a technical problem.',
         `A person answers by email ${when}.`,
@@ -67,10 +67,10 @@ export function getCare(locale: Locale): CarePageCopy {
       ],
       relatedLabel: 'also here',
       related: [
-        { label: 'House rules', href: shellPath('en', 'rules'), note: 'how the school works' },
+        { label: 'House rules', href: shellPath('en', 'rules'), note: 'how the academy works' },
         { label: 'Practice feedback', href: courseUrl('living-practice', 'en') + 'feedback/', note: 'a review of a step, not a request for help' },
       ],
-      backLabel: '← back to the school',
+      backLabel: '← back to the academy',
       form: {
         topics,
         limits: c.limits,
@@ -92,11 +92,11 @@ export function getCare(locale: Locale): CarePageCopy {
     }
   }
   return {
-    metaTitle: 'Служба заботы — школа синергемы',
-    metaDescription: `Одно окно помощи по школе: вход, практика, содержание, технические проблемы. Отвечает живой человек ${when}.`,
+    metaTitle: 'Служба заботы — академия',
+    metaDescription: `Одно окно помощи по академии: вход, практика, содержание, технические проблемы. Отвечает живой человек ${when}.`,
     eyebrow: 'служба заботы',
     heading: 'Служба заботы',
-    lead: 'Не получается войти, застрял в практике или что-то сломалось? Напиши сюда — это одно окно помощи по школе.',
+    lead: 'Не получается войти, застрял в практике или что-то сломалось? Напиши сюда — это одно окно помощи по академии.',
     promises: [
       'Вход и доступ, застрявший шаг, вопрос по содержанию, техническая проблема.',
       `Отвечает живой человек, на почту, ${when}.`,
@@ -104,10 +104,10 @@ export function getCare(locale: Locale): CarePageCopy {
     ],
     relatedLabel: 'ещё здесь',
     related: [
-      { label: 'Правила дома', href: shellPath('ru', 'rules'), note: 'как устроена школа' },
+      { label: 'Правила дома', href: shellPath('ru', 'rules'), note: 'как устроена академия' },
       { label: 'Отзыв о практике', href: courseUrl('living-practice', 'ru') + 'feedback/', note: 'оценка шага, а не просьба о помощи' },
     ],
-    backLabel: '← в школу',
+    backLabel: '← в академию',
     form: {
       topics,
       limits: c.limits,

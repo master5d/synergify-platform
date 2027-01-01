@@ -40,9 +40,9 @@ export const LANDING_ORDER: SectionId[] = [
 
 const COPY = {
   ru: { fitFor: 'Для кого', notFor: 'Кому не подойдёт', included: 'Включено', notIncluded: 'Не включено', day: 'День', participation: 'Участие',
-    surcharge: 'доплата', video: 'Видео ретрита', footer: 'Страница собрана в академии S.A.S.H.A.', start: 'Начало', end: 'Конец', time: 'Время' },
+    surcharge: 'доплата', video: 'Видео ретрита', footer: 'Страница собрана в академии.', start: 'Начало', end: 'Конец', time: 'Время' },
   en: { fitFor: 'Who it is for', notFor: 'Who it will not suit', included: 'Included', notIncluded: 'Not included', day: 'Day', participation: 'Participation',
-    surcharge: 'surcharge', video: 'Retreat video', footer: 'Page assembled at S.A.S.H.A. academy', start: 'Start', end: 'End', time: 'Time' },
+    surcharge: 'surcharge', video: 'Retreat video', footer: 'Page assembled at the academy', start: 'Start', end: 'End', time: 'Time' },
 }
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }

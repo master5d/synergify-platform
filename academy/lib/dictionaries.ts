@@ -1,5 +1,5 @@
 import { shellPath } from './paths'
-import { courseUrl, getCourses } from './registry'
+import { courseUrl, getAcademy, getCourses } from './registry'
 import type { Locale } from './registry'
 
 export type { Locale }
@@ -7,9 +7,9 @@ export type { Locale }
 export interface AcademyDictionary {
   academy: {
     eyebrow: string
-    /** Полное имя школы — дисплей; акроним не выделяем нигде (решение владельца 2026-08-07) */
+    /** Полное имя академии — дисплей; акроним не выделяем нигде (решение владельца 2026-08-07) */
     fullName: string
-    /** Подпись под именем: «школа синергемы» */
+    /** Короткое имя академии */
     subline: string
     positioning: string[]
     /** Верхняя навигация домашней страницы (дизайн «weave») */
@@ -61,22 +61,22 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
   ru: {
     academy: {
       eyebrow: 'академия',
-      fullName: 'Synergema Authentica Starseed Holon Academy',
-      subline: 'школа синергемы',
+      fullName: getAcademy().fullName.ru,
+      subline: 'академия',
       positioning: [
-        'Мы строим школу, которую сами искали много лет — и, не находя, называли по-разному: гильдия, тёплое пространство, синергема. Семь лет одна и та же мысль искала имя: людям не хватает не знаний, а живых связей, в которых знание становится силой.',
+        'Мы строим академию, которую сами искали много лет — и, не находя, называли по-разному: гильдия, тёплое пространство, синергема. Семь лет одна и та же мысль искала имя: людям не хватает не знаний, а живых связей, в которых знание становится силой.',
         'Синергема — наше слово для такой связи: syn + ergon + ema, плод совместной работы. Мы устроены как кристалл: чем больше отражений с другими, тем больше правды о себе. Поэтому здесь не учатся в одиночку — здесь собираются.',
         'Синергема ткётся, а не строится: каждый вплетает свою нить, но узор больше любой из них. Мы делаем свой шаг — и даём узору дозреть; здесь не тянут силой то, что сходится само.',
-        'В академию нельзя записаться — в неё можно только войти, пройдя «Точку Сборки». Не потому, что мы любим закрытые двери: система не тратит силу на то, что внутри здания, пока кто-то не пожелает туда войти. Сначала собери свою точку — потом учись её двигать.',
+        'Любой может начать с любого курса академии, без входа в аккаунт.',
         'Внутри — работа: практики внимания и состояний, групповые ритуалы инсайта, ремесло совместного мышления — с ИИ и без него. Способности здесь куются, а не изучаются. Мы не обещаем сверхспособностей и не продаём тайну. Каждый третий хотя бы раз переживал опыт, который некуда было отнести, — сюда можно.',
-        'Школа удалась, когда перестала быть нужной: мы растим самостоятельных, не адептов. Курс бесплатный, вход заслуженный, дверь открыта столько, сколько тебе нужно.',
+        'Академия удалась, когда перестала быть нужной: мы растим самостоятельных, не адептов.',
       ],
       nav: { manifest: 'манифест', inside: 'что внутри', courses: 'курсы', faq: 'вопросы', cta: 'Точка Сборки →' },
       manifestLabel: 'манифест',
       manifestPull: 'Синергема ткётся, а не строится',
-      courseEyebrows: { entry: 'дверь входа', practice: 'восемь шагов', trainers: 'открыто всем' },
-      gate: 'Вход в академию открывается после прохождения «Точки Сборки».',
-      gateCta: 'Пройти Точку Сборки →',
+      courseEyebrows: { entry: 'открытый курс', practice: 'восемь шагов', trainers: 'открыто всем' },
+      gate: 'Курсы академии открыты всем.',
+      gateCta: 'Отдельный курс «Точка Сборки» →',
       inside: {
         label: 'что внутри',
         heading: 'Способности куются, а не изучаются',
@@ -96,8 +96,8 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         ],
       },
       footer: {
-        tagline: 'Закрытая школа живых связей. Вход — через открытый курс «Точка Сборки».',
-        linksLabel: '// двери',
+        tagline: 'Академия открыта всем.',
+        linksLabel: 'Разделы',
         links: [
           ...getCourses('ru').map((course) => ({ label: course.name, href: course.url })),
           { label: 'Тренажёры', href: shellPath('ru', 'trainers') },
@@ -111,8 +111,8 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
       forWhoLabel: 'для кого',
       forWho: [
         {
-          title: 'Прошёл «Точку Сборки» и хочет глубже',
-          body: 'Курс закончился, а работа только началась. Дальше — не новые знания, а ежедневная практика в кругу тех, кто идёт тем же путём.',
+          title: 'Хочет практиковать регулярно',
+          body: 'Здесь можно практиковать вместе с другими.',
         },
         {
           title: 'Ищет живой круг, а не запись',
@@ -139,34 +139,34 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         tagline: 'Скорочтение: ритм, периферийное зрение, честный замер скорости. Открыто всем, без входа.',
       },
       charterSectionLabel: 'правила дома',
-      charterBridge: 'У дома есть правила — не устав, а то, чем мы отвечаем за это пространство: никакой изоляции, никакой зависимости от школы, уйти можно молча.',
+      charterBridge: 'У дома есть правила — не устав, а то, чем мы отвечаем за это пространство: никакой изоляции, никакой зависимости от академии, уйти можно молча.',
       charterLabel: 'Правила дома — чем мы отвечаем →',
       community: {
         label: 'сообщество',
-        body: 'Ученики и мастера академии встречаются в Telegram-чате «Мастерская Перехода»: вопросы, круги практики, записи живых встреч. Вход — по ссылке и когда захочется; школа туда твоих данных не передаёт.',
+        body: 'Ученики и мастера академии встречаются в Telegram-чате «Мастерская Перехода»: вопросы, круги практики, записи живых встреч. Вход — по ссылке и когда захочется; академия туда твоих данных не передаёт.',
         linkLabel: 'Чат «Мастерская Перехода» →',
         url: 'https://t.me/kundaliniRUs',
       },
       founderLabel: 'основатель',
       founderName: 'Александр Мамаев',
       founderBody: [
-        'Строит школу, которую сам искал много лет — и, не найдя, начал собирать.',
+        'Строит академию, которую сам искал много лет — и, не найдя, начал собирать.',
         'Всё, чему здесь учат, сначала прожито самим.',
       ],
       founderLink: 'mamaev.coach →',
       faqLabel: 'вопросы',
       faq: [
         {
-          q: 'Можно ли записаться в академию?',
-          a: 'Нет. В академию не записываются — в неё входят, пройдя «Точку Сборки». Это не фильтр на лояльность, а общий язык: сначала собери свою точку, потом учись её двигать.',
+          q: 'Нужен ли аккаунт, чтобы читать курсы?',
+          a: 'Курсы открыты без аккаунта. Можно войти, чтобы сохранять прогресс в аккаунте.',
         },
         {
           q: 'Сколько это стоит?',
-          a: 'Курс бесплатный. Вход не покупается — он заслуживается пройденной работой. Денег на этой двери нет.',
+          a: 'Курсы бесплатны. За доплату ничего не прячем.',
         },
         {
           q: 'Это религия или секта?',
-          a: 'Нет. Смотри правила дома: никакой изоляции, никакой зависимости от школы или наставника, уйти можно в любой момент — молча и без объяснений.',
+          a: 'Нет. Смотри правила дома: никакой изоляции, никакой зависимости от академии или наставника, уйти можно в любой момент — молча и без объяснений.',
         },
         {
           q: 'Нужен ли опыт медитации?',
@@ -177,29 +177,29 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
           a: 'Наше слово для живой связи: syn + ergon + ema — плод совместной работы. То, что рождается между людьми, когда они думают и практикуют вместе, и что больше любого из них.',
         },
       ],
-      metaTitle: 'Школа синергемы — Synergema Authentica Starseed Holon Academy',
-      metaDescription: 'Закрытая школа живых связей. Вход — через открытый курс «Точка Сборки». Способности куются, а не изучаются.',
+      metaTitle: getAcademy().fullName.ru,
+      metaDescription: 'Открытые курсы, тренажёры и инструменты академии.',
     },
   },
   en: {
     academy: {
       eyebrow: 'academy',
-      fullName: 'Synergema Authentica Starseed Holon Academy',
-      subline: 'the synergema school',
+      fullName: getAcademy().fullName.en,
+      subline: 'the academy',
       positioning: [
-        'We are building the school we spent years looking for — and, never finding it, kept naming differently: a guild, a warm space, a synergema. For seven years one thought kept searching for its name: what people lack is not knowledge, but living connections in which knowledge becomes strength.',
+        'We are building the academy we spent years looking for — and, never finding it, kept naming differently: a guild, a warm space, a synergema. For seven years one thought kept searching for its name: what people lack is not knowledge, but living connections in which knowledge becomes strength.',
         'Synergema is our word for such a connection: syn + ergon + ema — the fruit of working together. We are built like a crystal: the more reflections we share with others, the more truth we see about ourselves. So no one studies here alone — here, we assemble.',
         'A synergema is woven, not built: each of us weaves in a thread, yet the pattern is larger than any single one. We take our step — and let the pattern ripen; no one here forces what comes together on its own.',
-        'You cannot sign up for the academy — you can only enter it, by completing Tochka Sborki. Not because we like closed doors: a system spends no strength on what is inside a building until someone wishes to walk in. First assemble your point of assembly — then learn to move it.',
+        'Anyone can start with any academy course, without signing in.',
         'Inside is work: practices of attention and state, group insight rituals, the craft of thinking together — with AI and without it. Powers here are forged rather than studied. We promise no superpowers and sell no secrets. One person in three has lived through an experience they had nowhere to bring — here, you can bring it.',
-        'The school has succeeded when it is no longer needed: we raise the independent, not adepts. The course is free, admission is earned, and the door stays open for as long as you need it.',
+        'The academy has succeeded when it is no longer needed: we raise the independent, not adepts.',
       ],
       nav: { manifest: 'manifesto', inside: 'what is inside', courses: 'courses', faq: 'questions', cta: 'Tochka Sborki →' },
       manifestLabel: 'manifesto',
       manifestPull: 'A synergema is woven, not built',
-      courseEyebrows: { entry: 'the door in', practice: 'eight steps', trainers: 'open to all' },
-      gate: 'Admission opens after completing Tochka Sborki.',
-      gateCta: 'Take Tochka Sborki →',
+      courseEyebrows: { entry: 'open course', practice: 'eight steps', trainers: 'open to all' },
+      gate: 'Academy courses are open to everyone.',
+      gateCta: 'Tochka Sborki, a separate course →',
       inside: {
         label: 'what is inside',
         heading: 'Powers are forged, not studied',
@@ -219,8 +219,8 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         ],
       },
       footer: {
-        tagline: 'A gated school of living connections. The way in is the open course Tochka Sborki.',
-        linksLabel: '// doors',
+        tagline: 'The academy is open to everyone.',
+        linksLabel: 'Explore',
         links: [
           ...getCourses('en').map((course) => ({ label: course.name, href: course.url })),
           { label: 'Trainers', href: shellPath('en', 'trainers') },
@@ -234,8 +234,8 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
       forWhoLabel: 'for whom',
       forWho: [
         {
-          title: 'Finished Tochka Sborki and wants to go deeper',
-          body: 'The course ended, but the work has only begun. What follows is not new knowledge — it is daily practice among people walking the same road.',
+          title: 'Wants to practise regularly',
+          body: 'Here you can practise with others.',
         },
         {
           title: 'Looking for a living circle, not a recording',
@@ -262,34 +262,34 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         tagline: 'Speed reading: rhythm, side vision, an honest speed measure. Open to everyone, no admission needed.',
       },
       charterSectionLabel: 'house rules',
-      charterBridge: 'This house has rules — not a statute, but what we answer for in this space: no isolation, no dependence on the school, and you may leave in silence.',
+      charterBridge: 'This house has rules — not a statute, but what we answer for in this space: no isolation, no dependence on the academy, and you may leave in silence.',
       charterLabel: 'House rules — what we answer for →',
       community: {
         label: 'community',
-        body: 'Learners and masters of the academy meet in the Telegram chat "Мастерская Перехода": questions, practice circles, recordings of live sessions. Join by the link, whenever you like; the school passes none of your data there.',
+        body: 'Learners and masters of the academy meet in the Telegram chat "Мастерская Перехода": questions, practice circles, recordings of live sessions. Join by the link, whenever you like; the academy passes none of your data there.',
         linkLabel: 'The "Мастерская Перехода" chat →',
         url: 'https://t.me/kundaliniRUs',
       },
       founderLabel: 'founder',
       founderName: 'Alexander Mamaev',
       founderBody: [
-        'Building the school he spent years looking for — and, never finding it, began to assemble.',
+        'Building the academy he spent years looking for — and, never finding it, began to assemble.',
         'Everything taught here was lived through first.',
       ],
       founderLink: 'mamaev.coach →',
       faqLabel: 'questions',
       faq: [
         {
-          q: 'Can I sign up for the academy?',
-          a: 'No. You do not sign up — you enter, by completing Tochka Sborki. Not a loyalty filter, but a shared language: first assemble your point of assembly, then learn to move it.',
+          q: 'Do I need an account to read the courses?',
+          a: 'The courses are open without an account. You can sign in to save progress to your account.',
         },
         {
           q: 'How much does it cost?',
-          a: 'The course is free. Admission is not bought — it is earned by the work you have done. There is no money on this door.',
+          a: 'The courses are free. Nothing is held back for a higher price.',
         },
         {
           q: 'Is this a religion or a cult?',
-          a: 'No. See the house rules: no isolation, no dependence on the school or a teacher, and you may leave at any moment — in silence, with no explanations owed.',
+          a: 'No. See the house rules: no isolation, no dependence on the academy or a teacher, and you may leave at any moment — in silence, with no explanations owed.',
         },
         {
           q: 'Do I need meditation experience?',
@@ -300,8 +300,8 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
           a: 'Our word for a living connection: syn + ergon + ema — the fruit of working together. What arises between people who think and practise together, and what is larger than any one of them.',
         },
       ],
-      metaTitle: 'The Synergema School — Synergema Authentica Starseed Holon Academy',
-      metaDescription: 'A gated school of living connections. The way in is the open course Tochka Sborki. Powers are forged rather than studied.',
+      metaTitle: getAcademy().fullName.en,
+      metaDescription: 'Open courses, trainers and tools from the academy.',
     },
   },
 }

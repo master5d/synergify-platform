@@ -31,9 +31,9 @@ const COPY = {
     copied: '✓ Скопировано',
     shareText: 'Получил золотой билет «Точки Сборки» — vibe coding, Claude Code, агенты, автоматизация.',
     academyLabel: '/ академия',
-    academyHeading: 'Дверь открыта',
-    academyBody: 'Золотой билет — это и вход. Точка сборки пройдена, и академия S.A.S.H.A — закрытая школа живых связей — теперь узнаёт тебя.',
-    academyCta: 'Войти в академию →',
+    academyHeading: 'Курсы открыты всем',
+    academyBody: 'Курсы академии бесплатны и доступны без входа.',
+    academyCta: 'На сайт академии →',
     academyUrl: academyPageUrl('ru'),
     evidenceLabel: '/ улики',
     evidenceHeading: 'Что освоено',
@@ -58,9 +58,9 @@ const COPY = {
     copied: '✓ Copied',
     shareText: 'Earned my Tochka Sborki golden ticket — vibe coding, Claude Code, agents, automation.',
     academyLabel: '/ academy',
-    academyHeading: 'The door is open',
-    academyBody: 'The golden ticket is also an entrance. Your assembly point is set, and S.A.S.H.A — the gated school of living connections — now recognizes you.',
-    academyCta: 'Enter the academy →',
+    academyHeading: 'Courses open to everyone',
+    academyBody: 'Academy courses are free and available without signing in.',
+    academyCta: 'Visit the academy →',
     academyUrl: academyPageUrl('en'),
     evidenceLabel: '/ evidence',
     evidenceHeading: 'What was mastered',
@@ -120,7 +120,7 @@ export function CertificatePage({ locale, outline = NO_OUTLINE }: Props) {
 
   // S4 (fb_97517f307a46): request the academy admission — the server verifies
   // completion; the ticket renders the same either way. On grant, the page
-  // additionally shows the academy door (invitation block below the ticket).
+  // also shows a link to the academy below the ticket.
   const [academyGranted, setAcademyGranted] = useState(false)
   useEffect(() => {
     fetch('/api/academy/admission', { method: 'POST', credentials: 'include' })

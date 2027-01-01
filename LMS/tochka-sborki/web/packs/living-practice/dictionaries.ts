@@ -3,7 +3,7 @@
 // Значения — под курс «Тишина, в которой слышно»: соборный тон, де-hustle, ноль обещаний
 // результата; практика не заменяет терапию, и словарь говорит это вслух.
 // Pack может импортировать ПУБЛИЧНЫЕ модули движка (registry, типы); обратное — только стабы.
-import { REGISTRY } from '../../lib/academy/registry'
+import { REGISTRY, registeredCourseUrl } from '../../lib/academy/registry'
 
 const ORG = REGISTRY.academy.org.name
 
@@ -386,7 +386,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     author: {
       label: 'Об авторе',
       name: 'Александр\nМамаев',
-      bio: 'Собираю школу синергемы. Этот курс — ответ на разбор одного онлайн-курса осознанности: восемь шагов практики, где польза и риск названы до первой сессии.',
+      bio: 'Собираю академию. Этот курс — ответ на разбор одного онлайн-курса осознанности: восемь шагов практики, где польза и риск названы до первой сессии.',
       cta: 'Оставить фидбек →',
     },
     sidebar: {
@@ -470,16 +470,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToHome: '← На главную',
     },
     admission: {
-      eyebrow: 'вход',
-      checking: 'дверь узнаёт тебя…',
-      heading: 'Курс открывается после «Точки Сборки»',
-      body: [
-        'В академию нельзя записаться — в неё можно только войти. Не потому, что мы любим закрытые двери: сначала собери свою точку — потом учись её двигать.',
-        'Программа курса открыта: восемь шагов и то, чего в них нет, видно до входа. Сами занятия ждут тех, кто прошёл «Точку Сборки» — открытый и бесплатный курс.',
-      ],
-      cta: 'Пройти Точку Сборки →',
-      ctaHref: 'https://ai.synergify.com',
-      returnHint: 'Уже прошёл? Войди на ai.synergify.com под своим входом и вернись — дверь узнает тебя.',
+      eyebrow: 'допуск',
+      checking: 'проверяем допуск…',
+      heading: 'Требуется допуск',
+      body: ['Проверь, есть ли у тебя допуск к этому курсу.'],
+      cta: 'На главную курса →',
+      ctaHref: registeredCourseUrl('living-practice') + '/',
+      returnHint: 'Если допуск уже есть, войди и вернись на эту страницу.',
     },
     wizard: {
       unit: (i: number, total: number) => `Урок ${i} из ${total}`,
@@ -689,7 +686,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     author: {
       label: 'About the author',
       name: 'Alexander\nMamaev',
-      bio: 'I am assembling the Synergema School. This course is an answer to a close reading of one online mindfulness course: eight steps of practice where benefit and risk are named before the first session.',
+      bio: 'I am building the academy. This course is an answer to a close reading of one online mindfulness course: eight steps of practice where benefit and risk are named before the first session.',
       cta: 'Send feedback →',
     },
     sidebar: {
@@ -773,16 +770,13 @@ export const dictionaries: Record<Locale, Dictionary> = {
       backToHome: '← Back to home',
     },
     admission: {
-      eyebrow: 'entrance',
-      checking: 'the door is recognizing you…',
-      heading: 'This course opens after Tochka Sborki',
-      body: [
-        'You cannot sign up for the academy — you can only enter it. Not because we like closed doors: first assemble your point of assembly, then learn to move it.',
-        'The programme is open: the eight steps, and what is not in them, are visible before you enter. The sessions themselves wait for those who completed Tochka Sborki — an open and free course.',
-      ],
-      cta: 'Take Tochka Sborki →',
-      ctaHref: 'https://ai.synergify.com/en/',
-      returnHint: 'Already completed it? Sign in at ai.synergify.com and come back — the door will recognize you.',
+      eyebrow: 'admission',
+      checking: 'Checking admission…',
+      heading: 'Admission required',
+      body: ['Check whether you have admission to this course.'],
+      cta: 'Course home →',
+      ctaHref: registeredCourseUrl('living-practice') + '/en/',
+      returnHint: 'If you already have admission, sign in and return to this page.',
     },
     wizard: {
       unit: (i: number, total: number) => `Lesson ${i} of ${total}`,

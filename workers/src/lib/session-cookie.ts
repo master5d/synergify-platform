@@ -1,6 +1,6 @@
-// Cookie сессии школы (вариант A, решение владельца 2026-09-14, intake LMS#16).
+// Cookie сессии академии (вариант A, решение владельца 2026-09-14, intake LMS#16).
 // На *.synergify.com сессия ставится на `.synergify.com`: вход на Точке Сборки (ai.) действует и в
-// академии (academy.), куда вход открывается после неё. SameSite=Strict остаётся — поддомены одного
+// академии (synergify.com). SameSite=Strict остаётся — поддомены одного
 // сайта, cookie между ними ходит. Legacy-домены (mamaev.coach) — host-only, как было.
 // При входе старая host-only cookie стирается тем же ответом: иначе браузер шлёт две `session=`.
 
@@ -8,7 +8,7 @@ export const SESSION_MAX_AGE = 2592000 // 30 дней
 
 const ATTRS = 'HttpOnly; Secure; SameSite=Strict; Path=/'
 
-/** Домен cookie для хоста запроса: `.synergify.com` для школы, иначе null (host-only). */
+/** Домен cookie для хоста запроса: `.synergify.com` для платформы, иначе null (host-only). */
 export function cookieDomain(host: string): string | null {
   const h = host.toLowerCase()
   return h === 'synergify.com' || h.endsWith('.synergify.com') ? '.synergify.com' : null

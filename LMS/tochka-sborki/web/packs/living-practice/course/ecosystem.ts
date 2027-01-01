@@ -39,7 +39,7 @@ const RAW: RawEco = {
           desc: { ru: 'Найти людей для круга — t.me/kundaliniRUs/7823', en: 'Find people for a circle — t.me/kundaliniRUs/7823' },
           status: 'live',
         },
-        { label: { ru: 'Сообщество S.A.S.H.A', en: 'S.A.S.H.A community' }, status: 'planned' },
+        { label: { ru: 'Сообщество академии', en: 'Academy community' }, status: 'planned' },
         { label: { ru: 'AMA office-hours', en: 'AMA office-hours' }, status: 'planned' },
       ],
     },
