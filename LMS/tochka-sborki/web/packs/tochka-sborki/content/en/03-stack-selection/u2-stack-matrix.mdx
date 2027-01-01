@@ -3,8 +3,8 @@ title: "Matrix of 4 stacks"
 unit: 2
 module: 3
 duration: "12 min"
-ru_hash: "sha256:18e20439cc97097ae00920f03b95ec24d8703c60ef1425fc290e542a3b46dc78"
 review: draft
+ru_hash: "sha256:629e21a646613c4950bf4f593c375f261dd878663454cbf36931a76472a9a674"
 ---
 
 <Phase type="activation">
@@ -76,6 +76,36 @@ Are you in China or Russia without VPN?
 </Phase>
 
 <Phase type="practice">
+
+## One task, three models
+
+This is a fictional example. Do not send anything to the models. Each has a calculator. Keep the task unchanged for all three.
+
+> A warehouse log lists boxes and the number of books in each: A=8, B=5, A=8. Count the books, counting each box once. Show your calculation.
+
+Here are fictional responses, prices in credits and the time a reviewer spent checking each answer.
+
+- US cloud model removed the duplicate and used the calculator. Total 13. Price 3 credits, review 1 min.
+  Calculation shown by the model: 8 + 5 = 13.
+- Chinese model sent every entry to the calculator. Total 21. Price 1 credit, review 4 min.
+  Calculation shown by the model: 8 + 5 + 8 = 21.
+- Local model gave the correct total of 13 with no tools and no calculation shown. Price 2 credits, review 3 min.
+
+Copy the table into `my-experiments/u2-my-stack.md` and replace the ellipses. Suggest a task for each model and justify your choice with evidence from the example.
+
+| Model | Answer quality | Tool use | Price | Verification time | Suitable tasks and why |
+|---|---|---|---|---|---|
+| US cloud | … | … | … | … | … |
+| Chinese | … | … | … | … | … |
+| Local | … | … | … | … | … |
+
+**Self-check**
+
+- Did you assess answer quality and tool use separately? The correct calculation is 8 + 5 = 13. The calculator included the duplicate when given every entry. A correct total alone also falls short of the request to show the calculation.
+- Did you record price and verification time in every row? The cheapest answer took the longest to check. We have no data on response speed.
+- Did you identify suitable tasks and why each model fits? One possible reading of this example: US cloud for urgent reports when the calculation needs a quick review, Chinese for low-cost drafts with a separate duplicate check, Local for rough estimates when there is time to reconstruct the calculation. One task cannot establish how an entire category performs.
+
+## Choose a stack
 
 1. If you haven't chosen yet — go back to the "Activation" step and click one of the 4 cards (your choice is saved)
 2. If you chose **Behind-Firewall** — continue to u3

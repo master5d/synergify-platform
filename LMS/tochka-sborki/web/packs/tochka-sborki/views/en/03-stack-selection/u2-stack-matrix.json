@@ -5,7 +5,7 @@
   "unit": "u2-stack-matrix",
   "locale": "en",
   "title": "Matrix of 4 stacks",
-  "sourceHash": "sha256:8e6df92f72bead81428d92f25a10e2e951b60d41d8d3cd6154b23e99a08853cc",
+  "sourceHash": "sha256:2e030994894b156a4ff7a07bb11ca2ac838ff7196b687d72cb5faff590e71345",
   "outline": [
     {
       "heading": "The model gateway as conductor",

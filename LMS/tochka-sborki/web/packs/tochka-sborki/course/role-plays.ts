@@ -147,7 +147,7 @@ export const ROLE_PLAYS: RolePlayScenario[] = [
     },
     context: {
       ru: 'Мы ещё не начали, но представляем, что проект уже провалился. Ищем, какое допущение в моём плане могло нас подвести.',
-      en: 'We have yet to start, but we imagine the project has already failed. We are looking for an assumption in my plan that might have let us down.',
+      en: 'Before we start, imagine the project has failed. Which assumption in my plan might have let us down?',
     },
     opener: {
       ru: 'Представим, что мы закрыли проект. Какую идею мы пробовали и чего хотели добиться?',
@@ -157,6 +157,10 @@ export const ROLE_PLAYS: RolePlayScenario[] = [
       ru: 'Выбрать риск и придумать, как проверить своё допущение до старта.',
       en: 'Choose a risk and work out how to test my assumption before starting.',
     },
+    outcome: {
+      ru: 'План проверки: идея и цель, риск, два признака провала, допущение, способ проверки и условие смены плана.',
+      en: 'A test plan: the idea, goal, risk, two warning signs, an assumption, a test and when to change course.',
+    },
     criteria: [
       { ru: 'Описал идею и цель.', en: 'Described the idea and its goal.' },
       { ru: 'Назвал ранний признак для каждой причины провала.', en: 'Named an early warning sign for each possible cause of failure.' },
@@ -165,6 +169,7 @@ export const ROLE_PLAYS: RolePlayScenario[] = [
     ],
     rules: [
       { ru: 'Скептик не выдаёт догадки за факты и не выбирает риск за меня.', en: 'The skeptic never presents guesses as facts or chooses the risk for me.' },
+      { ru: 'Не принимай «посмотрим» или тест без условия смены плана. Спроси, что изменит моё решение.', en: 'Reject "we’ll see" or a test without a decision rule. Ask what would change my mind.' },
     ],
   },
   {

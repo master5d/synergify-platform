@@ -117,6 +117,43 @@ describe(`role plays registry (${PACK_SLUG})`, () => {
   }
 })
 
+describe.runIf(PACK_SLUG === 'tochka-sborki')('goal-play', () => {
+  const scene = ROLE_PLAYS.find(s => s.id === 'idea-premortem')!
+  const ordinary = ROLE_PLAYS.find(s => s.id === 'teach-ai')!
+  for (const locale of LOCALES) {
+    const ru = locale === 'ru'
+    it(`${locale}: у скептика есть проверяемый результат сверх цели`, () => {
+      const result = scene.outcome?.[locale]
+      expect(result).toMatch(ru ? /план проверки.*два признака.*допущение.*условие смены плана/i
+        : /test plan.*two warning signs.*assumption.*when to change course/i)
+      expect(result).toMatch(ru ? /идея.*цель.*риск/ : /idea.*goal.*risk/)
+      expect(result).not.toBe(scene.goal[locale])
+      expect(scenarioTexts(scene, locale)).toContain(result)
+      expect(ordinary.outcome).toBeUndefined()
+    })
+
+    for (const build of [buildRolePlayPrompt, buildRolePlayBootstrap]) {
+      it(`${locale} ${build.name}: скептик отклоняет отговорки и проверяет итог ученика`, () => {
+        const prompt = build(scene, locale)
+        expect(prompt).toContain(scene.goal[locale])
+        expect(prompt).toContain(ru ? 'Мой результат: План проверки' : 'My outcome: A test plan')
+        expect(prompt).toContain(scene.outcome![locale])
+        expect(prompt).toMatch(ru ? /Не принимай «посмотрим».*без условия/ : /Reject "we.ll see".*without a decision rule/)
+        expect(prompt).toMatch(ru ? /не решай за меня.*откажи в образе|Не решай за меня[\s\S]*в образе отказывает/
+          : /do not solve it for me.*decline in character|Do not solve it for me[\s\S]*character declines/)
+        const check = ru ? 'В конце сверь мой фактический результат с каждым критерием'
+          : 'At the end check my actual outcome against each criterion'
+        expect(prompt).toContain(check)
+        expect(prompt).toContain(ru ? 'пробелы не заполняй' : 'do not fill gaps')
+        const plain = build(ordinary, locale)
+        expect(plain).not.toContain(check)
+        expect(plain).not.toContain(ru ? 'Мой результат:' : 'My outcome:')
+        expect(plain).toContain(ordinary.goal[locale])
+      })
+    }
+  }
+})
+
 describe('role play engine', () => {
   it('правила сцены — в обеих локалях: не выходить из роли, не решать за ученика, разбор', () => {
     expect(SCENE_RULES.rules[0].ru).toMatch(/в роли/)

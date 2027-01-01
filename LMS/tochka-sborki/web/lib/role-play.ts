@@ -34,6 +34,7 @@ export interface RolePlayScenario extends RolePlayVariant {
   id: string
   /** Чего ученик добивается в сцене. */
   goal: L
+  outcome?: L
   /** Критерии успеха автора — по ним агент делает разбор в конце. 3–5 штук. */
   criteria: L[]
   /** Стоп-правила автора сверх правил движка: чего персонажу нельзя в этой сцене. */
@@ -99,6 +100,8 @@ const T = {
     character: 'Персонаж',
     context: 'Ситуация',
     goal: 'Моя цель в сцене',
+    outcome: 'Мой результат',
+    check: 'В конце сверь мой фактический результат с каждым критерием и пробелы не заполняй.',
     authorRules: 'В этой сцене персонажу также нельзя:',
     start: 'Начни сцену первой репликой персонажа:',
     startShort: 'Начни сцену первой репликой персонажа.',
@@ -109,6 +112,8 @@ const T = {
     character: 'Character',
     context: 'Situation',
     goal: 'My goal in the scene',
+    outcome: 'My outcome',
+    check: 'At the end check my actual outcome against each criterion and do not fill gaps.',
     authorRules: 'In this scene the character also must not:',
     start: 'Open the scene with the character\'s first line:',
     startShort: 'Open the scene with the character\'s first line.',
@@ -138,14 +143,17 @@ export function buildRolePlayPrompt(s: RolePlayScenario, locale: RolePlayLocale,
     `${t.context}: ${v.context[locale]}`,
     '',
     `${t.goal}: ${s.goal[locale]}`,
+    ...(s.outcome ? [`${t.outcome}: ${s.outcome[locale]}`] : []),
     '',
     SCENE_RULES.heading[locale],
     ...SCENE_RULES.rules.map(r => `- ${r[locale]}`),
-    ...(s.rules.length ? ['', t.authorRules, ...s.rules.map(r => `- ${r[locale]}`)] : []),
+    ...(s.rules.length && !s.outcome ? ['', t.authorRules] : []),
+    ...s.rules.map(r => `- ${r[locale]}`),
     '',
     SCENE_RULES.end[locale],
     ...s.criteria.map((c, i) => `${i + 1}. ${c[locale]}`),
     SCENE_RULES.debrief[locale],
+    ...(s.outcome ? [t.check] : []),
     '',
     `${t.start} ${quote(v.opener[locale], locale)}`,
   ]
@@ -164,8 +172,10 @@ export function buildRolePlayBootstrap(s: RolePlayScenario, locale: RolePlayLoca
     `${t.character}: ${v.character[locale]}`,
     `${t.context}: ${v.context[locale]}`,
     `${t.goal}: ${s.goal[locale]}`,
+    ...(s.outcome ? [`${t.outcome}: ${s.outcome[locale]}`] : []),
     SCENE_RULES.compact[locale],
     ...s.rules.map(r => r[locale]),
+    ...(s.outcome ? [t.check] : []),
     `${t.criteria}: ${s.criteria.map((c, i) => `${i + 1}) ${c[locale]}`).join(' ')}`,
     // Первую реплику prefill не несёт (лимит URL): агент открывает сцену сам, в образе персонажа.
     t.startShort,
@@ -200,6 +210,7 @@ export function scenarioTexts(s: RolePlayScenario, locale: RolePlayLocale): stri
   const variants = [variantFor(s), ...Object.values(s.byRole ?? {}).filter((v): v is RolePlayVariant => !!v)]
   return [
     s.goal[locale],
+    ...(s.outcome ? [s.outcome[locale]] : []),
     ...s.criteria.map(c => c[locale]),
     ...s.rules.map(r => r[locale]),
     ...variants.flatMap(v => [v.persona[locale], v.character[locale], v.context[locale], v.opener[locale]]),

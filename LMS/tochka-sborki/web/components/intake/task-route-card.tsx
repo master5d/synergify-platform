@@ -10,6 +10,7 @@ import {
   TASK_ROUTES, TASK_ROUTE_CLARIFY, buildTaskRouteContent, requestTaskRoute,
 } from '@/lib/intake/task-route-content'
 import { TaskRouteView } from './task-route-view'
+import { TaskGallery } from './task-gallery'
 
 // Шаг «Русло задачи» (module V, после V_OUTCOME, только при V_TASK_MODE = task).
 // Текст задачи → воркер → llm-service сопоставляет с ЗАКРЫТЫМ каталогом русел роли:
@@ -95,6 +96,7 @@ export function TaskRouteCard({ locale, answers, onChange, moduleTitles }: {
           onClick={() => { setEditing(true); setShowAll(false); setPhase({ kind: 'manual', lead: 'manual', leaders: [] }) }}>
           {c.changeButton}
         </button>
+        <TaskGallery locale={locale} />
       </div>
     )
   }
@@ -158,6 +160,7 @@ export function TaskRouteCard({ locale, answers, onChange, moduleTitles }: {
           )}
         </div>
       )}
+      <TaskGallery locale={locale} />
     </div>
   )
 }
