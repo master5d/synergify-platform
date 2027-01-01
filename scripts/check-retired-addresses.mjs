@@ -25,13 +25,6 @@ function exemptFile(file) {
     || file.startsWith('workers/migrations/')
 }
 
-function exemptLine(file, line) {
-  return (file === 'workers/src/index.ts'
-    && line.trim() === "'https://academy.synergify.com', // retired: remove at the switch-off")
-    || (file === 'workers/wrangler.toml'
-    && line.trim() === 'pattern = "academy.synergify.com/api/*" # retired: remove at the switch-off')
-}
-
 const gitOptions = { encoding: 'utf8', timeout: 15_000, maxBuffer: 16 * 1024 * 1024 }
 
 function git(args, allowNoMatches = false) {
@@ -50,14 +43,14 @@ try {
   if (missing.length) throw new Error(`missing tracked file: ${missing[0]}`)
 
   // Git finds candidate lines in tracked text. The address rules below resolve
-  // path boundaries and the two temporary exceptions.
+  // path boundaries.
   const candidates = git([
     'grep', '-I', '-n', '-z', '-i', '-E', '--full-name',
     '-e', `${retiredDomain.source}|${retiredNames}`, '--', ':/',
   ], true)
   let findings = 0
   for (const [, file, lineNumber, line] of candidates.matchAll(/([^\0]+)\0(\d+)\0([^\n]*)\n/g)) {
-    if (exemptFile(file) || exemptLine(file, line)) continue
+    if (exemptFile(file)) continue
     if (retiredDomain.test(line) || retiredPath.test(line)) {
       console.error(`${file}:${lineNumber}: retired address`)
       findings += 1

@@ -32,7 +32,6 @@ const ALLOWED_ORIGINS = [
   'https://mentor.mamaev.coach',
   'https://ai.synergify.com',
   'https://synergify.com',
-  'https://academy.synergify.com', // retired: remove at the switch-off
 ]
 
 function getCorsHeaders(request: Request) {

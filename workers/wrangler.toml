@@ -48,9 +48,5 @@ zone_name = "synergify.com"
 pattern = "synergify.com/api/*"
 zone_name = "synergify.com"
 
-[[routes]]
-pattern = "academy.synergify.com/api/*" # retired: remove at the switch-off
-zone_name = "synergify.com"
-
 [triggers]
 crons = ["0 16 * * *"]
