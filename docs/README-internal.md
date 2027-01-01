@@ -25,7 +25,7 @@ cutover 2026-08-06; mc_hub остался личным контуром mamaev.c
   активного pack'а: env `COURSE_PACK` → alias `@pack` → `packs/<slug>/` (`lib/pack.ts`).
 - **`…/web/packs/`** — course-pack'и (чистые данные, ноль кода движка):
   - `tochka-sborki/` — «Точка Сборки» → ai.synergify.com;
-  - `living-practice/` — «Тишина, в которой слышно» → academy.synergify.com/praktika.
+  - `living-practice/` — «Тишина, в которой слышно» → synergify.com/silence.
   Контракт pack'а: `course.config` (identity + `features` + `gates`) · `dictionaries` ·
   `materials` · `manifest` (исполняемые правила тона) · `skins*` · `course/*` ·
   `content/{ru,en}` (в `_meta.json` — `layout: phases | prose`).
@@ -44,9 +44,14 @@ cutover 2026-08-06; mc_hub остался личным контуром mamaev.c
   академией и витриной.
 - **`workers/`** — platform-API, один на все курсы (auth/progress/admission/feedback/
   CRM/telegram/checkout) → `/api/*` на всех доменах.
-- **`academy/`** — academy.synergify.com: витрина школы S.A.S.H.A (манифест, правила,
-  admission-гейт) + курс «Практика».
-- **`synergify/`** — зонтик synergify.com.
+- **`academy/`** — Synergema Authentica Starseed Holon Academy на synergify.com: EN в `/`, RU в `/ru/`;
+  курсы и тренажёры открыты, вход необязателен и сохраняет прогресс. В курсах RU в корне, EN в `/en/`.
+- **`synergify/`** — home Worker: `/api/subscribe`, `/api/circle`, `/bimi-logo.svg` и прежняя главная до cutover.
+  Контракт подписки и CORS для mamaev.coach сохраняются. Cutover ещё не выполнен: порядок в `BACKLOG.md`.
+
+Следующий круг задаётся в `LMS/circle.json`: `startsAt` — дата и время с часовым поясом или `null`;
+незаданная или прошедшая дата заменяется сообщением о письме. Состав мастеров — `LMS/masters.json`:
+поля `name` и `craft` содержат `en` и `ru`, `name: null` — свободное место.
 
 ## Контракт pack'а: что ещё курс объявляет сам (с 2026-09-14, intake LMS#16)
 
@@ -75,11 +80,11 @@ cutover 2026-08-06; mc_hub остался личным контуром mamaev.c
 
 ## Вход школы: одна сессия на `.synergify.com` (вариант A, с 2026-09-14)
 
-Воркер привязан к `ai.synergify.com/api/*` И `academy.synergify.com/api/*`. Cookie сессии — `workers/src/lib/session-cookie.ts`
+Воркер обслуживает `ai.synergify.com/api/*`; маршрут `synergify.com/api/*` добавляется при cutover. Cookie сессии — `workers/src/lib/session-cookie.ts`
 (`Domain=.synergify.com` на школьных хостах, при входе стирается host-only, выход стирает обе). Ссылка из письма ведёт на
 сайт курса, с которого просили вход: страница входа шлёт `return_to`, воркер принимает только адрес курса из
 `LMS/registry.json` (`lib/return-base.ts`); имя курса в письме — оттуда же. Google-вход помнит базу курса (`oauth_base`).
-⚠ Redirect URI каждого домена с Google-входом должен быть в Google Cloud Console (клиент `tochka-sborki-web`, проект `synergify-504117`; `ai.` и `academy.` добавлены, 2026-09-14).
+⚠ Redirect URI каждого домена с Google-входом должен быть в Google Cloud Console; новый callback академии — открытый шаг в `BACKLOG.md`. До него доступен вход по письму.
 
 Лицензия — MIT (`LICENSE` в корне). Задачи и решения владельца — `BACKLOG.md`; разбор PRD-intake раунда 2026-09-14 —
 `docs/superpowers/research/2026-09-14-lms-prd-intake.md`.
@@ -109,7 +114,8 @@ cutover 2026-08-06; mc_hub остался личным контуром mamaev.c
   outline.json своим агентом → `scripts/scaffold-course.ts --outline …` (no-clobber) →
   pack по `LMS/_template/CHECKLIST.md` → registry.json → matrix в deploy.yml.
   SOP: `LMS/_template/AUTHORING.md`.
-- **Гостевой мастер = МОДУЛЬ внутри существующего курса**, в рамках его манифеста:
+- **Гостевой мастер** может создать и вести целый курс; владелец мерджит после зелёных проверок.
+  Модуль внутри существующего курса также делается в рамках его манифеста:
   `module-plan-prompt` → outline.json → `author-module` (скаффолд + штамп `_module.json`)
   → research/draft/review CLI → PR; мерджит владелец после зелёного CI.
   SOP: `LMS/_template/AUTHORING-MODULE.md`.
@@ -142,7 +148,7 @@ JS-чанки на следы предпросмотра. В зеркале `COU
 
 ## Путевой роутинг и склейка домена
 
-Курс может жить не в корне домена, а в подпути школы: `COURSE_BASE_PATH=/praktika`
+Курс может жить не в корне домена, а в подпути школы: `COURSE_BASE_PATH=/silence`
 проставляет префикс ссылкам, ассетам и PWA-манифесту, а сервис-воркеру — postbuild-шаг
 `scripts/stamp-sw.mjs` (он статический файл, `basePath` его не трогает). Вызовы `/api/*`
 остаются в корне домена: platform-API один на все курсы.
@@ -150,7 +156,7 @@ JS-чанки на следы предпросмотра. В зеркале `COU
 `scripts/merge-course.mjs <pack> <sub-path>` вкладывает экспорт курса в экспорт оболочки
 (паттерн блог→хаб). ⚠ При `basePath` Next кладёт страницы в КОРЕНЬ `out/`, а префикс
 ставит только в ссылках — поэтому каталог целиком садится в подпуть. EN-локаль курса
-живёт ВНУТРИ его подпути (`/praktika/en/`), у курса своя маршрутизация.
+живёт ВНУТРИ его подпути (`/silence/en/`), у курса своя маршрутизация.
 
 ## CI (`.github/workflows/deploy.yml`)
 
@@ -235,6 +241,6 @@ COURSE_PACK=living-practice npm run build
 #   которого нет в свежем клоне и в git-worktree; там сперва собрать web или создать ссылку.
 # Голый `npx vitest run` возьмёт тот pack, что лежит в _active с прошлого раза —
 # гвард pack-resolution об этом скажет, но лучше не наступать.
-# ⚠ Windows/git-bash: COURSE_BASE_PATH=/praktika превращается в C:/Program Files/...
+# ⚠ Windows/git-bash: COURSE_BASE_PATH=/silence превращается в путь под Program Files
 # (MSYS переписывает путь) — префиксные сборки гонять из PowerShell.
 ```

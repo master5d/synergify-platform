@@ -20,7 +20,7 @@ cd LMS/tochka-sborki/web && npm install && npm run dev
   whichever course pack is selected via `COURSE_PACK`.
 - **Course packs** (`LMS/tochka-sborki/web/packs/`) — the actual courses, as data with zero
   engine code: [**Tochka Sborki**](https://ai.synergify.com) ("a course on vibe coding") and
-  [**The Silence Where You Can Hear**](https://academy.synergify.com/praktika) ("eight steps of
+  [**The Silence Where You Can Hear**](https://synergify.com/silence/en/) ("eight steps of
   attention practice"), per `LMS/registry.json`.
 - **Platform API** (`workers/`) — one Cloudflare Worker serving auth, progress, admission,
   feedback, CRM, Telegram, and checkout across every course domain; since 2026-09 also the course
@@ -29,8 +29,11 @@ cd LMS/tochka-sborki/web && npm install && npm run dev
   community invites via the Telegram bot, spaced review of self-checks (`/api/checks/answer`), and an
   owner-only summary of which self-checks a module's learners get wrong, for live sessions
   (`/api/admin/checks/summary?course=&module=`, aggregate only).
-- **Academy storefront** (`academy/`) — the school shell at academy.synergify.com.
-- **Home** (`synergify/`) — the synergify.com umbrella site.
+- **Academy** (`academy/`) — Synergema Authentica Starseed Holon Academy at synergify.com:
+  English at `/`, Russian at `/ru/`. Courses and trainers are open; sign-in is optional for saved progress.
+  Course pages keep Russian at the course root and English under `/en/`.
+- **Home Worker** (`synergify/`) — serves `/api/subscribe`, `/api/circle` and `/bimi-logo.svg`;
+  it also serves the old home until cutover. The subscribe contract remains in use by mamaev.coach.
 - **LLM service** (`llm-service/`) — a narrow Hono service that fronts the platform's LLM calls,
   keeping direct model access out of the edge worker. It calls the SOVRN gateway by pool alias only
   (`prose-pool`, `reasoning`, `draft-pool`; a test forbids raw provider model names) and runs on the
@@ -39,6 +42,10 @@ cd LMS/tochka-sborki/web && npm install && npm run dev
 Each course pack declares its own lesson layout, engine features, and auth gates; the engine
 gates surfaces by flag, never by course name — enforced by a set of guard tests
 (`lib/boundary.test.ts`, `lib/pack-resolution.test.ts`, `lib/course-features.test.ts`, and more).
+
+Set the next circle in `LMS/circle.json`: `startsAt` is a date-time with a time zone or `null`;
+when unset or past, the date comes by letter. Edit `LMS/masters.json` for the bilingual roster;
+use `null` for an open seat. Cutover and the first date remain open in `BACKLOG.md`.
 
 ## CI
 

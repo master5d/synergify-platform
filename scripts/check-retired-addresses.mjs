@@ -6,11 +6,6 @@ const exemptFiles = new Set([
   'academy/lib/retired-addresses.test.ts',
   'synergify/src/page.ts', // The old home remains live until cutover.
   'synergify/src/index.test.ts', // Covers the old home until cutover.
-  'README.md', // Task 8 updates this documentation.
-  'AGENTS.md', // Task 8 updates this documentation.
-  'docs/README-internal.md', // Task 8 updates this documentation.
-  'docs/features.md', // Task 8 updates this documentation.
-  'docs/agents/backend.md', // Task 8 updates this documentation.
 ])
 
 const retiredDomain = /academy\.synergify\.com/i

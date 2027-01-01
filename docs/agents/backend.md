@@ -1,7 +1,10 @@
 ### Backend (`workers/`)
-- CF Worker на `ai.synergify.com/api/*` (+ `academy.synergify.com/api/*`, `mamaev.coach/api/*`,
+- CF Worker на `ai.synergify.com/api/*` (+ маршрут академии при cutover, `mamaev.coach/api/*`,
   `ai.mamaev.coach/api/*` — `workers/wrangler.toml`). Маршруты — `workers/src/index.ts`. Эндпоинты: auth
   (magic-link, Telegram, Google OAuth), progress (D1 SQLite), feedback, leads CRM и поверхности ниже.
+- При cutover platform API получает `synergify.com/api/*`; home Worker сохраняет более конкретные маршруты
+  `/api/subscribe`, `/api/circle` и `/bimi-logo.svg`. Контракт и CORS подписки для mamaev.coach сохраняются.
+  До переключения home Worker также обслуживает прежнюю страницу; порядок — `BACKLOG.md`.
 - **Почта = AWS SES** (`lib/ses.ts` `sendEmailSES`, SES v2 через `aws4fetch`; secrets `SES_ACCESS_KEY_ID`,
   `SES_SECRET_ACCESS_KEY`, опц. `SES_REGION`): magic-link, welcome, покупки, owner-notify, care-ответы. Resend
   из кода ушёл (в `Env` нет `RESEND_*`). Исход отправки magic-link пишется в `magic_links.send_status`
