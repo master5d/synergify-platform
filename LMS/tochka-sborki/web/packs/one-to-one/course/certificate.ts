@@ -2,7 +2,7 @@
 // Форма эталона; тексты — под курс «Один на один и дальше», без обещаний. Сертификат у курса выключен
 // (COURSE.features.certificate: false) — данные держат контракт и честны на случай включения.
 import type { Locale } from '@/lib/dictionaries'
-import { REGISTRY } from '@/lib/academy/registry'
+import { REGISTRY, registeredCourseUrl } from '@/lib/academy/registry'
 
 const ORG = REGISTRY.academy.org.name
 
@@ -65,7 +65,7 @@ export const CERTIFICATE: CertificateData = {
     ru: `представлено · ${ORG}`,
     en: `presented by · ${ORG}`,
   },
-  url: 'academy.synergify.com/odin-na-odin/certificate',
+  url: registeredCourseUrl('one-to-one').replace(/^https:\/\//, '') + '/certificate',
 }
 
 export function resolveCertificate(

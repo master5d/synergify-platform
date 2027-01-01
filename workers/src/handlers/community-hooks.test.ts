@@ -52,7 +52,7 @@ describe('community invite hooks', () => {
     const { d1 } = sqliteD1()
     const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"ok":true}', { status: 200 }))
     for (const slug of ['01-living-practice/u1', '01-living-practice/u2', '01-living-practice/u2']) {
-      const res = await handleComplete(await authed('https://academy.synergify.com/api/progress/complete', { lesson_slug: slug, course: 'living-practice' }), env(d1, '1'))
+      const res = await handleComplete(await authed('https://synergify.com/api/progress/complete', { lesson_slug: slug, course: 'living-practice' }), env(d1, '1'))
       expect(res.status).toBe(200)
     }
     const calls = tgCalls(spy)
@@ -63,7 +63,7 @@ describe('community invite hooks', () => {
   it('handleComplete with the flag off → no Telegram, no invite row', async () => {
     const { db, d1 } = sqliteD1()
     const spy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"ok":true}', { status: 200 }))
-    await handleComplete(await authed('https://academy.synergify.com/api/progress/complete', { lesson_slug: '01-living-practice/u1', course: 'living-practice' }), env(d1, '0'))
+    await handleComplete(await authed('https://synergify.com/api/progress/complete', { lesson_slug: '01-living-practice/u1', course: 'living-practice' }), env(d1, '0'))
     expect(tgCalls(spy)).toHaveLength(0)
     expect(db.prepare('SELECT COUNT(*) AS n FROM community_invites').get()).toEqual({ n: 0 })
   })

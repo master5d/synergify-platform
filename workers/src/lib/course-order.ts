@@ -1,5 +1,7 @@
 // Canonical module order — mirrors content/{ru,en}/ directory order. Engine config:
 // the Worker can't import web content, so the ordered slug list lives here.
+import registry from '../../../LMS/registry.json'
+
 export const MODULE_ORDER = [
   '00-kickstart', '01-introduction', '02-setup-guide', '03-stack-selection',
   '04-prompt-engineering', '05-context-memory', '06-audio-pipeline', '07-tools',
@@ -97,9 +99,9 @@ export function lessonUrl(slug: string, locale: 'ru' | 'en'): string {
   return `${base}/lessons/${slug}/`
 }
 
-/** Академия (LMS/registry.json → academy.url): вход открывается после прохождения Точки Сборки. */
+/** Главная академии на языке письма. */
 export function academyUrl(locale: 'ru' | 'en'): string {
-  return locale === 'en' ? 'https://academy.synergify.com/en/' : 'https://academy.synergify.com/'
+  return `${registry.academy.url}${locale === 'ru' ? '/ru/' : '/'}`
 }
 
 export function certificateUrl(locale: 'ru' | 'en'): string {

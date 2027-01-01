@@ -5,7 +5,7 @@
   "unit": "u4-kassa",
   "locale": "ru",
   "title": "Касса: деньги во времени",
-  "sourceHash": "sha256:33b9a8c8873389360e38664872020bc509c31d9d2aec83b811d53be64a036abc",
+  "sourceHash": "sha256:eebb07b84fc71d4e027adea71f1ac111bcfe2473b9b260ca90abe14e63d8af19",
   "outline": [
     {
       "heading": "Прибыль и деньги на счету — разные вещи",

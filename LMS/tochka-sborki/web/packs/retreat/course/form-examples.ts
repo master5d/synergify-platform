@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/form-examples.ts
 // Учебная анкета курса для страницы анкеты гостя академии: юниты ведут на живую страницу с паспортом учебной недели
 // через `#data=<base64url JSON>` вида `{ v: 1, retreat, tool }` (academy/lib/retreat-core/tool-link.ts).
@@ -24,8 +26,7 @@ export interface FormExample {
 
 export const FORM_EXAMPLES = EXAMPLES as FormExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/anketa-gostya/'
+const PATH = 'tools/guest-form'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -53,7 +54,7 @@ export function formExampleById(id: FormExampleId): FormExample {
 export function formHref(id: FormExampleId, locale: 'ru' | 'en'): string {
   const ex = formExampleById(id)
   const payload = sorted({ ...ex.data, retreat: { ...ex.data.retreat, title: ex.title[locale] } })
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }
 
 /** Путь к учебным ответам на сайте курса. */

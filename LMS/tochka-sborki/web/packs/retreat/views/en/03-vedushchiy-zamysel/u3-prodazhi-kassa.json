@@ -5,7 +5,7 @@
   "unit": "u3-prodazhi-kassa",
   "locale": "en",
   "title": "Sales against the cash plan",
-  "sourceHash": "sha256:bc0eefa3afc32875afd1799083f85aa2369ab6614c9ac932b21f2c0cea0e866e",
+  "sourceHash": "sha256:938802d8237dc4a50a32d35ac167c512ea83e00d7e4c2813782413033d0b5ae0",
   "outline": [
     {
       "heading": "The pace of sales against the payment schedule",

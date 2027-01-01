@@ -18,7 +18,7 @@ export function resolveReturnBase(raw: unknown): { base: string; course: Registr
   return { base: trim(DEFAULT_COURSE.url), course: DEFAULT_COURSE }
 }
 
-/** Префикс курса в пути (`/praktika`) для Google-входа: только `/slug` из латиницы/цифр/дефиса. */
+/** Префикс курса в пути (`/silence`) для Google-входа: только `/slug` из латиницы/цифр/дефиса. */
 export function safeBasePath(raw: string | null): string {
   return raw && /^\/[a-z0-9-]{1,40}$/.test(raw) ? raw : ''
 }

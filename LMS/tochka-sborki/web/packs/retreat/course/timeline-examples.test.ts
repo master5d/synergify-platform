@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { TIMELINE_EXAMPLES, timelineHref, type TimelineExampleId } from './timeline-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/tajmlajn\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/timeline\/#data=[A-Za-z0-9_-]+/g
 // allowlist ссылки — как в academy/lib/retreat-core/passport.ts и academy/lib/retreat-timeline/form.ts
 const RETREAT_KEYS = new Set(['title', 'currency', 'start', 'nights', 'guests', 'arrivalMeal', 'departureMeal'])
 const TOOL_KEYS = new Set(['signDate', 'guestDepositPct', 'guestBalanceDueDays', 'guestRefundDays', 'venueNoReturnDays', 'venue'])
@@ -50,10 +50,10 @@ describe('учебные ссылки на таймлайн', () => {
       for (const k of Object.keys(d.tool.venue)) expect(VENUE_KEYS.has(k), `${id}: venue.${k}`).toBe(true)
     }
   })
-  it('EN-ссылка ведёт на /en/, RU — без /en/', () => {
+  it('EN-ссылка без префикса, RU — под /ru/', () => {
     for (const id of ids) {
-      expect(timelineHref(id, 'en')).toContain('academy.synergify.com/en/instrumenty/tajmlajn/')
-      expect(timelineHref(id, 'ru')).not.toContain('/en/')
+      expect(timelineHref(id, 'en')).toMatch(/^https:\/\/synergify\.com\/tools\/timeline\/#data=/)
+      expect(timelineHref(id, 'ru')).toMatch(/^https:\/\/synergify\.com\/ru\/tools\/timeline\/#data=/)
     }
   })
 })

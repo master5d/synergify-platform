@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { VENUE_EXAMPLES, venueHref, type VenueExampleId } from './venue-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/god-ploshchadki\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/venue-year\/#data=[A-Za-z0-9_-]+/g
 
 function decode(href: string): Record<string, unknown> {
   const b64 = href.split('#data=')[1].replace(/-/g, '+').replace(/_/g, '/')

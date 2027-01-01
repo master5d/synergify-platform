@@ -1,3 +1,5 @@
+import { academyPageUrl } from '@/lib/academy/registry'
+
 // packs/one-to-one/materials.ts
 // Манифест материалов курса: шаблоны для практики (public/one-to-one-materials/, владелец — этот pack)
 // и инструмент академии. У Material один href без локали — поэтому шаблоны двумя группами по языку.
@@ -10,6 +12,7 @@ export interface Material {
   title: Bi
   description?: Bi
   href: string
+  hrefRu?: string
   /** True for off-site links (open in a new tab). Keep in sync with the href. */
   external?: boolean
 }
@@ -110,7 +113,8 @@ export const COURSE_MATERIALS: MaterialGroup[] = [
         kind: 'tool',
         title: { ru: 'Лесенка форматов', en: 'Format ladder' },
         description: { ru: 'Ступени от один на один до сотен людей и «Моя карта» для следующего шага', en: 'Steps from one to one up to hundreds of people, and “My map” for the next step' },
-        href: 'https://academy.synergify.com/instrumenty/lesenka/',
+        href: academyPageUrl('en', 'tools/format-ladder'),
+        hrefRu: academyPageUrl('ru', 'tools/format-ladder'),
         external: true,
       },
     ],

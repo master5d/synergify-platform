@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { MENU_EXAMPLES, menuHref, type MenuExampleId } from './menu-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/generator-menyu\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/menu\/#data=[A-Za-z0-9_-]+/g
 // allowlist ссылки — как в academy/lib/retreat-core/passport.ts и academy/lib/retreat-menu/form.ts
 const RETREAT_KEYS = new Set(['title', 'currency', 'start', 'nights', 'guests', 'arrivalMeal', 'departureMeal'])
 const CELL_KEYS = new Set(['dish', 'side', 'drink', 'meat', 'variants', 'allergens', 'priceCents', 'option'])

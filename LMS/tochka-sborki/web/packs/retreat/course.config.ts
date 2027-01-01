@@ -1,7 +1,9 @@
 // packs/retreat/course.config.ts
 // Central course config — the single source of brand/domain/locale for the LMS engine.
 // Третий course-pack: «Ретрит с двух сторон» (курс академии S.A.S.H.A) — ядро и треки ведущего и площадки.
-// Живёт в подпути академии academy.synergify.com/retrit (LMS/registry.json).
+// Живёт в подпути академии synergify.com/retreat (LMS/registry.json).
+
+import { registeredCourseUrl } from '@/lib/academy/registry'
 
 /** Bilingual string used across the LMS (course materials, syllabus, dictionaries). */
 export interface Bi { ru: string; en: string }
@@ -19,7 +21,7 @@ export const COURSE = {
     en: 'A retreat as a deal between the leader and the venue: cash flow, contract, cancellations, programme, guests.',
   } as Bi,
   // Single source of truth for SEO (sitemap/robots) and the PWA manifest. No trailing slash.
-  domain: 'https://academy.synergify.com/retrit',
+  domain: registeredCourseUrl('retreat'),
   /** Ключ курса в платформенном прогрессе (progress.course воркера, события → Listmonk). */
   progressKey: 'retreat',
   locales: ['ru', 'en'] as const,
@@ -33,6 +35,7 @@ export const COURSE = {
   /** Какие слои движка включены у этого курса. Ядро гейтит поверхности по флагам,
    *  а не по имени pack'а: курс без RPG не должен носить чужой квест-обвес. */
   features: {
+    googleSignIn: false,
     /** Квест-лог, профиль героя, синергемы, осколки. */
     rpg: false,
     /** Страница сертификата и ссылка на неё. */

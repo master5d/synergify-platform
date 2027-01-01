@@ -5,7 +5,7 @@
 
 ## Где живёт
 
-Подпуть школы: `https://academy.synergify.com/praktika` (`COURSE_BASE_PATH=/praktika`, склейка
+Подпуть школы: `https://synergify.com/silence` (`COURSE_BASE_PATH=/silence`, склейка
 `scripts/merge-course.mjs` в job `deploy-academy`). В `LMS/registry.json` — `status: live`.
 
 ## Контракт pack'а (тот же, что у эталона tochka-sborki)

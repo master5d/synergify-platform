@@ -19,7 +19,7 @@ export async function handleOAuthStart(request: Request, env: Env): Promise<Resp
   const verifier = generateToken()
   const challenge = await pkceChallenge(verifier)
   const redirect = safeRedirectPath(url.searchParams.get('redirect'))
-  // Курс в подпути (/praktika): ошибка и возврат по умолчанию — на его вход и главную, а не на корень
+  // Курс в подпути (/silence): ошибка и возврат по умолчанию — на его вход и главную, а не на корень
   // домена школы (там их нет — 404). intake LMS#16, вариант A.
   const base = safeBasePath(url.searchParams.get('base'))
   const redirectUri = `${url.origin}/api/auth/oauth/google/callback`

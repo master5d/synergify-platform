@@ -5,8 +5,8 @@
 
 ## Где живёт
 
-Подпуть школы: `https://academy.synergify.com/retrit` (`COURSE_BASE_PATH=/retrit`, склейка
-`scripts/merge-course.mjs` в job `deploy-academy`, после `/praktika`).
+Подпуть школы: `https://synergify.com/retreat` (`COURSE_BASE_PATH=/retreat`, склейка
+`scripts/merge-course.mjs` в job `deploy-academy`, после `/silence`).
 
 ## Контракт pack'а (тот же, что у эталона tochka-sborki)
 

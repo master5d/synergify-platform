@@ -36,4 +36,4 @@ ______
 
 ## Record in "My map"
 
-On the format ladder (https://academy.synergify.com/en/instrumenty/lesenka/): "Where I am now" — one to one; "My next step" — your own format with the name of the meeting; the date; in the "Sign" field, the sign that the step worked.
+On the format ladder (https://synergify.com/tools/format-ladder/): "Where I am now" — one to one; "My next step" — your own format with the name of the meeting; the date; in the "Sign" field, the sign that the step worked.

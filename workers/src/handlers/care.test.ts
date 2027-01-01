@@ -175,7 +175,7 @@ describe('POST /api/care', () => {
 })
 
 describe('/api/care routing + CORS', () => {
-  it.each(['https://ai.synergify.com', 'https://academy.synergify.com', 'https://mamaev.coach'])('allows origin %s', async (origin) => {
+  it.each(['https://ai.synergify.com', 'https://synergify.com', 'https://mamaev.coach'])('allows origin %s', async (origin) => {
     const { c } = ctx()
     const pre = await worker.fetch(new Request('https://ai.synergify.com/api/care', { method: 'OPTIONS', headers: { Origin: origin } }), env(makeDb()), c)
     expect(pre.status).toBe(204)

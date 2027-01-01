@@ -4,14 +4,14 @@ import { cookieDomain, sessionSetCookies, sessionClearCookies } from './session-
 describe('session cookie (вариант A: одна сессия школы на .synergify.com)', () => {
   it('school hosts share the .synergify.com domain; legacy hosts stay host-only', () => {
     expect(cookieDomain('ai.synergify.com')).toBe('.synergify.com')
-    expect(cookieDomain('academy.synergify.com')).toBe('.synergify.com')
     expect(cookieDomain('synergify.com')).toBe('.synergify.com')
+    expect(cookieDomain('www.synergify.com')).toBe('.synergify.com')
     expect(cookieDomain('ai.mamaev.coach')).toBeNull()
     expect(cookieDomain('evil-synergify.com')).toBeNull()
   })
 
   it('login on a school host clears the old host-only cookie, then sets the domain cookie', () => {
-    const [clear, set] = sessionSetCookies('JWT', 'academy.synergify.com')
+    const [clear, set] = sessionSetCookies('JWT', new URL('https://synergify.com/silence').hostname)
     expect(clear).toMatch(/^session=; .*Max-Age=0/)
     expect(clear).not.toContain('Domain=')
     expect(set).toMatch(/^session=JWT; /)

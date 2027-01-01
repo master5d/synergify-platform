@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { PROGRAM_EXAMPLES, programHref, type ProgramExampleId } from './program-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/konstruktor-programmy\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/program\/#data=[A-Za-z0-9_-]+/g
 // allowlist ссылки — как в academy/lib/retreat-core/passport.ts и academy/lib/retreat-program/grid.ts
 const RETREAT_KEYS = new Set(['title', 'currency', 'start', 'nights', 'guests', 'arrivalMeal', 'departureMeal'])
 const BLOCK_KEYS = new Set(['day', 'start', 'minutes', 'kind', 'practiceId', 'title'])

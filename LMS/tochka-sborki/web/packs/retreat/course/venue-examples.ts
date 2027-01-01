@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/venue-examples.ts
 // Учебные площадки курса для года площадки академии: юниты 05/u3 и 05/u4 ведут на живую страницу с заполненной моделью
 // через `#data=<base64url JSON>` вида `{ v: 1, retreat: { currency, title }, tool: <площадка> }`
@@ -18,8 +20,7 @@ export interface VenueExample {
 
 export const VENUE_EXAMPLES = EXAMPLES as VenueExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/god-ploshchadki/'
+const PATH = 'tools/venue-year'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -47,5 +48,5 @@ export function venueExampleById(id: VenueExampleId): VenueExample {
 export function venueHref(id: VenueExampleId, locale: 'ru' | 'en'): string {
   const ex = venueExampleById(id)
   const payload = sorted({ v: 1, retreat: { currency: ex.currency, title: ex.title[locale] }, tool: ex.venue })
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }

@@ -1,5 +1,4 @@
 import registry from '../../LMS/registry.json'
-import { SITE } from './paths'
 
 export type Locale = 'ru' | 'en'
 
@@ -16,14 +15,7 @@ export interface AcademyCourse {
 }
 
 export function getAcademy(): AcademyInfo {
-  return { ...registry.academy, url: SITE }
-}
-
-// The shell moves first. Task 2 moves the course builds and their registry URLs.
-const NEW_FOLDERS: Readonly<Partial<Record<string, string>>> = {
-  'living-practice': 'silence',
-  retreat: 'retreat',
-  'one-to-one': 'one-to-one',
+  return registry.academy
 }
 
 export function localizedCourseUrl(url: string, locale: Locale, academyUrl: string | null): string {
@@ -33,8 +25,7 @@ export function localizedCourseUrl(url: string, locale: Locale, academyUrl: stri
 }
 
 function courseAddress(course: (typeof registry.courses)[number], locale: Locale): string {
-  const folder = NEW_FOLDERS[course.slug]
-  return folder ? localizedCourseUrl(`${SITE}/${folder}/`, locale, SITE) : course.url
+  return localizedCourseUrl(course.url, locale, registry.academy.url)
 }
 
 export function courseUrl(slug: string, locale: Locale): string {

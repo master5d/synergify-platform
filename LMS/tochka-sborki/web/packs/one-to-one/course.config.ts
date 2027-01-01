@@ -1,5 +1,7 @@
 // packs/one-to-one/course.config.ts
 // Центральная конфигурация открытого курса «Один на один и дальше».
+import { registeredCourseUrl } from '@/lib/academy/registry'
+
 export interface Bi { ru: string; en: string }
 
 export const COURSE = {
@@ -13,12 +15,18 @@ export const COURSE = {
     ru: 'Как работа один на один перестаёт быть потолком: карта практики, метод на одной странице, предел часов и цены, первый шаг к мини-группе.',
     en: 'How one-to-one work stops being a ceiling: a map of your practice, a one-page method, the limit of hours and price, the first step to a mini-group.',
   } as Bi,
-  domain: 'https://academy.synergify.com/odin-na-odin',
+  domain: registeredCourseUrl('one-to-one'),
   progressKey: 'one-to-one',
   locales: ['ru', 'en'] as const,
   lessonViews: { summaryDefault: 'paraphrase' as 'paraphrase' | 'verbatim' },
   pedagogy: { pretest: false, thinkFirst: false, fadeByChecks: false },
-  features: { rpg: false, certificate: false, graduateRetro: false, assemblyMap: false },
+  features: {
+    googleSignIn: false,
+    rpg: false,
+    certificate: false,
+    graduateRetro: false,
+    assemblyMap: false,
+  },
   gates: { auth: false, intake: false, admission: false },
   mirrorUrl: null as string | null,
   notionKbUrl: null as string | null,

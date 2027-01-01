@@ -5,7 +5,7 @@
 // После логина сервер о пройденном раньше не знал. Здесь — один раз за сессию вкладки, если сессия есть
 // (/api/progress/list → 200): шлём на сервер завершения, которые есть локально и которых нет на сервере.
 //
-// Только юниты из outline ЭТОГО курса: курсы школы живут на одном origin (/praktika, /retrit) и делят
+// Только юниты из outline ЭТОГО курса: курсы школы живут на одном origin (/silence, /retreat) и делят
 // ключ unit_progress — без фильтра чужие юниты ушли бы на сервер с course этого курса.
 import { parseProgress, type UnitProgressMap } from './unit-progress'
 import { reportUnitCompleted, type CourseOutline } from './progress-sync'

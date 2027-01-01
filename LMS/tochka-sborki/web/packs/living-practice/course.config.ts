@@ -1,7 +1,9 @@
 // packs/living-practice/course.config.ts
 // Central course config — the single source of brand/domain/locale for the LMS engine.
 // Second course-pack: «Тишина, в которой слышно» (курс академии S.A.S.H.A).
-// Живёт в подпути академии academy.synergify.com/praktika (status: live в LMS/registry.json).
+// Живёт в подпути академии synergify.com/silence (status: live в LMS/registry.json).
+
+import { registeredCourseUrl } from '@/lib/academy/registry'
 
 /** Bilingual string used across the LMS (course materials, syllabus, dictionaries). */
 export interface Bi { ru: string; en: string }
@@ -19,7 +21,7 @@ export const COURSE = {
     en: 'Eight steps of attention practice: benefit and risk named before the first session, an interlocutor between sessions, a living circle at the end.',
   } as Bi,
   // Single source of truth for SEO (sitemap/robots) and the PWA manifest. No trailing slash.
-  domain: 'https://academy.synergify.com/praktika',
+  domain: registeredCourseUrl('living-practice'),
   /** Ключ курса в платформенном прогрессе (progress.course воркера, события → Listmonk). */
   progressKey: 'living-practice',
   locales: ['ru', 'en'] as const,
@@ -37,6 +39,7 @@ export const COURSE = {
   /** Какие слои движка включены у этого курса. Ядро гейтит поверхности по флагам,
    *  а не по имени pack'а: курс без RPG не должен носить чужой квест-обвес. */
   features: {
+    googleSignIn: false,
     /** Квест-лог, профиль героя, синергемы, осколки. */
     rpg: false,
     /** Страница сертификата и ссылка на неё. */

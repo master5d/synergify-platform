@@ -24,6 +24,17 @@ export interface AcademyRegistry {
 
 export const REGISTRY = registryJson as AcademyRegistry
 
+export function registeredCourseUrl(slug: string): string {
+  const course = REGISTRY.courses.find(entry => entry.slug === slug)
+  if (!course) throw new Error(`Unknown course: ${slug}`)
+  return course.url
+}
+
+export function academyPageUrl(locale: Locale, page = ''): string {
+  const prefix = locale === 'ru' ? '/ru' : ''
+  return `${registryJson.academy.url}${prefix}/${page ? `${page}/` : ''}`
+}
+
 const SLUG_RE = /^[a-z0-9-]+$/
 const STATUSES: readonly CourseStatus[] = ['live', 'coming-soon']
 const KNOWN_LOCALES: readonly Locale[] = ['ru', 'en']

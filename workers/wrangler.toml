@@ -43,10 +43,13 @@ zone_name = "mamaev.coach"
 pattern = "ai.synergify.com/api/*"
 zone_name = "synergify.com"
 
-# Академия: курсы в подпути (/praktika) ходят в /api/* своего домена — вход, прогресс, допуск
-# (вариант A, intake LMS#16). Без маршрута весь /api академии отдавал 404.
+# Академия: вход и прогресс курсов идут через /api/* того же домена.
 [[routes]]
-pattern = "academy.synergify.com/api/*"
+pattern = "synergify.com/api/*"
+zone_name = "synergify.com"
+
+[[routes]]
+pattern = "academy.synergify.com/api/*" # retired: remove at the switch-off
 zone_name = "synergify.com"
 
 [triggers]

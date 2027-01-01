@@ -22,7 +22,7 @@ describe('care config (LMS/care.json — общий с воркером и ак�
   })
 
   it('course on the academy sub-path reports as «academy», the course domain as «tochka-sborki»', () => {
-    expect(careSiteFor('https://academy.synergify.com/praktika')).toBe('academy')
+    expect(careSiteFor('https://synergify.com/silence')).toBe('academy')
     expect(careSiteFor('https://ai.synergify.com')).toBe('tochka-sborki')
   })
 })

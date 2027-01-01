@@ -3,6 +3,7 @@
 import { useState, useEffect, useId } from 'react'
 import { Nav } from '@/components/nav'
 import { getDictionary, type Locale } from '@/lib/dictionaries'
+import { COURSE } from '@/lib/course'
 import { BASE_PATH } from '@/lib/base-path'
 import { sanitizeInternalPath } from '@/lib/safe-redirect'
 import { sendLoginLink } from '@/lib/login-flow'
@@ -67,11 +68,12 @@ export function LoginForm({ locale }: Props) {
   const [redirect, setRedirect] = useState<string | null>(null)
 
   useEffect(() => {
-    // base — префикс курса в подпути (/praktika): воркер вернёт ошибку/дефолт на вход и главную курса,
+    // base — префикс курса в подпути (/silence): воркер вернёт ошибку/дефолт на вход и главную курса,
     // а не на корень домена школы (intake LMS#16, вариант A).
     const rawRedirect = new URLSearchParams(window.location.search).get('redirect')
     const safeRedirect = sanitizeInternalPath(rawRedirect)
     setRedirect(safeRedirect)
+    if (!COURSE.features.googleSignIn) return
     const params = new URLSearchParams()
     if (safeRedirect) params.set('redirect', safeRedirect)
     if (BASE_PATH) params.set('base', BASE_PATH)
@@ -179,30 +181,34 @@ export function LoginForm({ locale }: Props) {
           </>
         ) : (
           <>
-            <a
-              href={oauthHref}
-              style={{
-                display: 'block',
-                textAlign: 'center',
-                padding: '0.875rem 2rem',
-                background: 'var(--bg-surface)',
-                color: 'var(--text-primary)',
-                fontWeight: 700,
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.875rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                borderRadius: 'var(--radius)',
-                border: '1px solid var(--border-color)',
-                textDecoration: 'none',
-                marginBottom: '1rem',
-              }}
-            >
-              {t.google}
-            </a>
-            <div style={{ textAlign: 'center', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', marginBottom: '1rem' }}>
-              {t.or}
-            </div>
+            {COURSE.features.googleSignIn && (
+              <>
+                <a
+                  href={oauthHref}
+                  style={{
+                    display: 'block',
+                    textAlign: 'center',
+                    padding: '0.875rem 2rem',
+                    background: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.875rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    borderRadius: 'var(--radius)',
+                    border: '1px solid var(--border-color)',
+                    textDecoration: 'none',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  {t.google}
+                </a>
+                <div style={{ textAlign: 'center', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', marginBottom: '1rem' }}>
+                  {t.or}
+                </div>
+              </>
+            )}
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div>
               <label htmlFor={emailId} style={fieldLabelStyle}>{t.emailLabel}</label>

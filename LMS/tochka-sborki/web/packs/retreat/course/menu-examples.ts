@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/menu-examples.ts
 // Учебные недели курса для генератора меню академии: юниты ведут на живую страницу с заполненной формой
 // через `#data=<base64url JSON>` вида `{ v: 1, retreat, tool }` (academy/lib/retreat-core/tool-link.ts).
@@ -23,8 +25,7 @@ export interface MenuExample {
 
 export const MENU_EXAMPLES = EXAMPLES as MenuExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/generator-menyu/'
+const PATH = 'tools/menu'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -52,5 +53,5 @@ export function menuExampleById(id: MenuExampleId): MenuExample {
 export function menuHref(id: MenuExampleId, locale: 'ru' | 'en'): string {
   const ex = menuExampleById(id)
   const payload = sorted({ ...ex.data, retreat: { ...ex.data.retreat, title: ex.title[locale] }, tool: { ...ex.data.tool, grid: ex.grid[locale] } })
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }

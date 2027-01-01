@@ -8,7 +8,7 @@ import { CALC_EXAMPLES, calcHref, type ExampleId } from './calc-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
 const FIXTURE = join(process.cwd(), '..', '..', '..', 'academy', 'lib', 'retreat-calc', 'fixtures', 'link-v1.json')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/kalkulyator-retrita\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/retreat-calculator\/#data=[A-Za-z0-9_-]+/g
 
 function decode(href: string): Record<string, unknown> {
   const b64 = href.split('#data=')[1].replace(/-/g, '+').replace(/_/g, '/')
@@ -61,10 +61,10 @@ describe('учебные ссылки на калькулятор', () => {
     }
   })
 
-  it('EN-ссылка ведёт на /en/, RU — без /en/', () => {
+  it('EN-ссылка без префикса, RU — под /ru/', () => {
     for (const id of ids) {
-      expect(calcHref(id, 'en')).toContain('academy.synergify.com/en/instrumenty/')
-      expect(calcHref(id, 'ru')).not.toContain('/en/')
+      expect(calcHref(id, 'en')).toMatch(/^https:\/\/synergify\.com\/tools\/retreat-calculator\/#data=/)
+      expect(calcHref(id, 'ru')).toMatch(/^https:\/\/synergify\.com\/ru\/tools\/retreat-calculator\/#data=/)
     }
   })
 })

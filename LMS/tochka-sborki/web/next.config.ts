@@ -9,7 +9,7 @@ import type { NextConfig } from 'next'
 const PACK_DIR = path.join(__dirname, 'packs', '_active')
 
 // Путевой роутинг: курс может жить не в корне домена, а в подпути школы
-// (academy.synergify.com/praktika). Пусто = как раньше, корень домена.
+// (synergify.com/silence). Пусто = как раньше, корень домена.
 // ⚠ Сырые ссылки на public-ассеты («/author.jpg») basePath НЕ переписывает —
 // для них есть assetPath() в lib/base-path.ts.
 const BASE_PATH = (process.env.COURSE_BASE_PATH ?? '').replace(/\/$/, '')

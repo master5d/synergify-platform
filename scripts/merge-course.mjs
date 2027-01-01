@@ -4,7 +4,7 @@
 // курс в подпути. Паттерн обкатан в лабе на связке блог → хаб (модель B).
 //
 //   node scripts/merge-course.mjs <pack-slug> <sub-path>
-//   пример: node scripts/merge-course.mjs living-practice praktika
+//   пример: node scripts/merge-course.mjs living-practice silence
 //
 // ⚠ Как это устроено у Next: при `basePath` экспорт кладёт страницы в КОРЕНЬ out/,
 // а префикс проставляет только внутри ссылок и ассетов. Поэтому весь каталог
@@ -23,6 +23,12 @@ if (!pack || !subPathRaw) {
   process.exit(1)
 }
 const subPath = subPathRaw.replace(/^\/+|\/+$/g, '')
+const registry = JSON.parse(await readFile(join(ROOT, 'LMS', 'registry.json'), 'utf8'))
+const course = registry.courses.find(entry => entry.slug === pack)
+if (course?.url !== `${registry.academy.url}/${subPath}`) {
+  console.error(`merge-course: подпуть /${subPath} не совпадает с адресом ${pack} в LMS/registry.json`)
+  process.exit(1)
+}
 
 const courseOut = join(ROOT, 'LMS', 'tochka-sborki', 'web', 'out')
 const shellOut = join(ROOT, 'academy', 'out')

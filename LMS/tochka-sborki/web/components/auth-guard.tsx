@@ -17,7 +17,7 @@ function AuthGuardLive({ children, locale = 'ru' }: { children: React.ReactNode;
   const t = getDictionary(locale).authGuard
 
   useEffect(() => {
-    // window.location не знает про basePath: без pagePath курс в подпути (/praktika) уводил
+    // window.location не знает про basePath: без pagePath курс в подпути (/silence) уводил
     // на /login/ корня домена школы — 404 вместо входа на всех уроках (intake LMS#16).
     // ?redirect= остаётся полным путём (с префиксом): его ждёт OAuth-callback (origin + path).
     // currentPath — всегда window.location.pathname, т.е. заведомо внутренний путь: чужого

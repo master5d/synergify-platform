@@ -5,7 +5,7 @@
   "unit": "u4-okupaemost",
   "locale": "ru",
   "title": "Таблица окупаемости, которая врёт",
-  "sourceHash": "sha256:fd21fa2e7c7f00365aeba79352d35e6a5aaaba13eb17bd3ecb058da036290e9a",
+  "sourceHash": "sha256:f90ad8eb7328b38165533d9f4b350002c23a48b0811cefd404b45e2b33c27ecf",
   "outline": [
     {
       "heading": "Учебная модель",

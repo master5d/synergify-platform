@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/program-examples.ts
 // Учебная неделя курса для конструктора программы академии: юниты ведут на живую страницу с заполненной сеткой
 // через `#data=<base64url JSON>` вида `{ v: 1, retreat, tool: { blocks } }` (academy/lib/retreat-core/tool-link.ts).
@@ -23,8 +25,7 @@ export interface ProgramExample {
 
 export const PROGRAM_EXAMPLES = EXAMPLES as ProgramExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/konstruktor-programmy/'
+const PATH = 'tools/program'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -52,5 +53,5 @@ export function programExampleById(id: ProgramExampleId): ProgramExample {
 export function programHref(id: ProgramExampleId, locale: 'ru' | 'en'): string {
   const ex = programExampleById(id)
   const payload = sorted({ ...ex.data, retreat: { ...ex.data.retreat, title: ex.title[locale] } })
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }

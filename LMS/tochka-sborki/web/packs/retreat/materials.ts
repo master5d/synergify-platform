@@ -1,3 +1,5 @@
+import { academyPageUrl } from '@/lib/academy/registry'
+
 // packs/retreat/materials.ts
 // Манифест материалов курса: шаблоны для практики (public/retreat-materials/, владелец — этот pack)
 // и ссылки на академию. У Material один href без локали — поэтому шаблоны двумя группами по языку.
@@ -11,6 +13,7 @@ export interface Material {
   title: Bi
   description?: Bi
   href: string
+  hrefRu?: string
   /** True for off-site links (open in a new tab). Keep in sync with the href. */
   external?: boolean
 }
@@ -150,7 +153,8 @@ export const COURSE_MATERIALS: MaterialGroup[] = [
           ru: 'Откуда этот курс и на каких правилах стоит академия',
           en: 'Where this course comes from and the rules the academy stands on',
         },
-        href: 'https://academy.synergify.com/',
+        href: academyPageUrl('en'),
+        hrefRu: academyPageUrl('ru'),
         external: true,
       },
       {
@@ -160,7 +164,8 @@ export const COURSE_MATERIALS: MaterialGroup[] = [
           ru: 'Правила академии: слова имеют происхождение, выход ничего не стоит',
           en: 'The academy rules: words have origins, the exit costs nothing',
         },
-        href: 'https://academy.synergify.com/pravila/',
+        href: academyPageUrl('en', 'rules'),
+        hrefRu: academyPageUrl('ru', 'rules'),
         external: true,
       },
     ],

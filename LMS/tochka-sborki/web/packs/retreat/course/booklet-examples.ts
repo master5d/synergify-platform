@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/booklet-examples.ts
 // Учебный буклет урока 03/u5 для инструмента «Буклет ретрита» академии: ссылка `#data=<base64url JSON>` вида
 // `{ v: 1, retreat, tool }` (academy/lib/retreat-booklet/form.ts, bookletHash). JSON собран настоящими функциями движка
@@ -17,8 +19,7 @@ export interface BookletExample {
 
 export const BOOKLET_EXAMPLES = EXAMPLES as BookletExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/buklet/'
+const PATH = 'tools/booklet'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -45,5 +46,5 @@ export function bookletExampleById(id: BookletExampleId): BookletExample {
 /** Ссылка на живой буклет академии с учебным буклетом на языке урока. */
 export function bookletHref(id: BookletExampleId, locale: 'ru' | 'en'): string {
   const ex = bookletExampleById(id)
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(sorted(ex.data[locale])))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(sorted(ex.data[locale])))}`
 }

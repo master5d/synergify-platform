@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/calc-examples.ts
 // Учебные сделки курса для калькулятора ретрита академии: юниты ведут на живую страницу с формой,
 // заполненной через `#data=<base64url JSON>` (формат ссылки v1, academy/lib/retreat-calc/link.ts).
@@ -49,8 +51,7 @@ export interface CalcExample {
 
 export const CALC_EXAMPLES = EXAMPLES as CalcExample[]
 
-export const CALC_BASE = 'https://academy.synergify.com'
-const CALC_PATH = '/instrumenty/kalkulyator-retrita/'
+const CALC_PATH = 'tools/retreat-calculator'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -78,5 +79,5 @@ export function exampleById(id: ExampleId): CalcExample {
 export function calcHref(id: ExampleId, locale: 'ru' | 'en'): string {
   const ex = exampleById(id)
   const payload = sorted({ ...ex.data, title: ex.title[locale] })
-  return `${CALC_BASE}${locale === 'en' ? '/en' : ''}${CALC_PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, CALC_PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }

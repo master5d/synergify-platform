@@ -39,10 +39,10 @@ const magicMail = () => sesMock.mock.calls.map(([, msg]) => msg).find((m) => m.s
 
 describe('magic link returns to the course site it was requested from', () => {
   it('a request from «Тишина» links to the academy and names that course', async () => {
-    const res = await handleSendLink(sendLink('academy.synergify.com', { email: 'a@example.com', return_to: 'https://academy.synergify.com/praktika' }), makeEnv(), ctx)
+    const res = await handleSendLink(sendLink('synergify.com', { email: 'a@example.com', return_to: 'https://synergify.com/silence' }), makeEnv(), ctx)
     expect(res.status).toBe(200)
     const m = magicMail()
-    expect(m.html).toContain('https://academy.synergify.com/praktika/auth/verify?token=')
+    expect(m.html).toContain('https://synergify.com/silence/auth/verify?token=')
     expect(m.text).toContain('«Тишина, в которой слышно»')
     expect(m.from).toContain('Тишина, в которой слышно')
     expect(m.text).not.toContain('Точка Сборки')
@@ -62,7 +62,7 @@ describe('magic link returns to the course site it was requested from', () => {
 
 describe('logout clears the whole school session', () => {
   it('on a school host both the host-only and the domain cookie are cleared', async () => {
-    const res = await handleLogout(new Request('https://academy.synergify.com/api/auth/logout', { method: 'POST' }), makeEnv())
+    const res = await handleLogout(new Request('https://synergify.com/api/auth/logout', { method: 'POST' }), makeEnv())
     const cookies = res.headers.getSetCookie()
     expect(cookies).toHaveLength(2)
     expect(cookies.some((c) => c.includes('Domain=.synergify.com') && c.includes('Max-Age=0'))).toBe(true)

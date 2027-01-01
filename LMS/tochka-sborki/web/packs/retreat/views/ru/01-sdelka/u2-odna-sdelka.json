@@ -5,7 +5,7 @@
   "unit": "u2-odna-sdelka",
   "locale": "ru",
   "title": "Одна сделка в калькуляторе",
-  "sourceHash": "sha256:ae49c2c61b58d283f4470cb23ecbc176c98c692cc6aa85fae71ff64db800b02d",
+  "sourceHash": "sha256:4da9c54c4f8345d7893b532e63995e66127b120042593322eb9c3ff11b75bafb",
   "outline": [
     {
       "heading": "Учебная сделка",

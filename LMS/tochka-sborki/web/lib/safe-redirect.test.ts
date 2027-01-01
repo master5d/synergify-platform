@@ -5,7 +5,7 @@ describe('sanitizeInternalPath', () => {
   it.each([
     '/lessons/01-introduction/',
     '/en/lessons/01-introduction/?x=1',
-    '/praktika/lessons/01-introduction/',
+    '/silence/lessons/01-introduction/',
     '/en/roadmap/',
     '/x?y=1&z=2',
   ])('внутренний путь %s проходит', (p) => {

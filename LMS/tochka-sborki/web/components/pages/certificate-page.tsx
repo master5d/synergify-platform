@@ -7,6 +7,7 @@ import { Footer } from '@/components/footer'
 import { CertificateSVG } from '@/components/certificate-svg'
 import { GraduateRetroForm } from '@/components/graduate-retro-form'
 import { COURSE } from '@/lib/course'
+import { academyPageUrl } from '@/lib/academy/registry'
 import type { Locale } from '@/lib/dictionaries'
 import type { CourseOutline } from '@/lib/progress-sync'
 import { BASE_PATH } from '@/lib/base-path'
@@ -33,7 +34,7 @@ const COPY = {
     academyHeading: 'Дверь открыта',
     academyBody: 'Золотой билет — это и вход. Точка сборки пройдена, и академия S.A.S.H.A — закрытая школа живых связей — теперь узнаёт тебя.',
     academyCta: 'Войти в академию →',
-    academyUrl: 'https://academy.synergify.com/',
+    academyUrl: academyPageUrl('ru'),
     evidenceLabel: '/ улики',
     evidenceHeading: 'Что освоено',
     evidenceNone: 'Платформа пока не видит ни одного пройденного модуля. Улики появятся, когда ты войдёшь и пройдёшь юниты — они попадут и на сертификат.',
@@ -60,7 +61,7 @@ const COPY = {
     academyHeading: 'The door is open',
     academyBody: 'The golden ticket is also an entrance. Your assembly point is set, and S.A.S.H.A — the gated school of living connections — now recognizes you.',
     academyCta: 'Enter the academy →',
-    academyUrl: 'https://academy.synergify.com/en/',
+    academyUrl: academyPageUrl('en'),
     evidenceLabel: '/ evidence',
     evidenceHeading: 'What was mastered',
     evidenceNone: 'The platform does not see any completed module yet. Evidence appears once you sign in and complete units — it goes onto the certificate too.',

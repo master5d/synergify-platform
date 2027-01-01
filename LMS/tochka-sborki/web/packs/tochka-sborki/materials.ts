@@ -10,6 +10,7 @@ export interface Material {
   title: Bi
   description?: Bi
   href: string
+  hrefRu?: string
   /** True for off-site links (open in a new tab). Keep in sync with the href. */
   external?: boolean
 }

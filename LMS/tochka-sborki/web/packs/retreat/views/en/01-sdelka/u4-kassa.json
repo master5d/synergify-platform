@@ -5,7 +5,7 @@
   "unit": "u4-kassa",
   "locale": "en",
   "title": "Cash: money over time",
-  "sourceHash": "sha256:c5028c7d8c3022990b347db930b9c17648b4ebc03bede994d895aa7993329553",
+  "sourceHash": "sha256:8cc671b93b90378069a2b571c4567f4acec344669dd03955d7fa8061dcf935ea",
   "outline": [
     {
       "heading": "Profit and money in the account are different things",

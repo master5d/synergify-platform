@@ -23,7 +23,7 @@ describe('checkAuth', () => {
 
   it('respects a course base path prefix in loginBase', async () => {
     const fakeFetch = (async () => new Response(null, { status: 401 })) as typeof fetch
-    const res = await checkAuth(fakeFetch, '/praktika/en/login/', '/praktika/en/lessons/01/')
-    expect(res).toEqual({ authed: false, redirectTo: '/praktika/en/login/?redirect=%2Fpraktika%2Fen%2Flessons%2F01%2F' })
+    const res = await checkAuth(fakeFetch, '/silence/en/login/', '/silence/en/lessons/01/')
+    expect(res).toEqual({ authed: false, redirectTo: '/silence/en/login/?redirect=%2Fsilence%2Fen%2Flessons%2F01%2F' })
   })
 })

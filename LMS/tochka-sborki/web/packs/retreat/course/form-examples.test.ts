@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { FORM_EXAMPLES, formHref, formSamplePath, type FormExampleId } from './form-examples'
 
 const PACK = join(process.cwd(), 'packs', 'retreat')
-const LINK = /https:\/\/academy\.synergify\.com(\/en)?\/instrumenty\/anketa-gostya\/#data=[A-Za-z0-9_-]+/g
+const LINK = /https:\/\/synergify\.com(\/ru)?\/tools\/guest-form\/#data=[A-Za-z0-9_-]+/g
 // allowlist ссылки — как в academy/lib/retreat-core/passport.ts и academy/lib/retreat-guest-form/form.ts
 const RETREAT_KEYS = new Set(['title', 'currency', 'start', 'nights', 'guests', 'arrivalMeal', 'departureMeal'])
 

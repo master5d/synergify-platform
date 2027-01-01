@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { COURSE } from '@/lib/course'
 import { LoginForm } from './login-form'
 // Шапка (Nav → SettingsMenu) читает useTheme()/useLite(): в приложении провайдеры даёт
 // app/layout.tsx (ThemeProvider → LiteProvider), в тесте — те же, явно.
@@ -47,4 +48,15 @@ describe('LoginForm', () => {
     const html = renderToStaticMarkup(<ThemeProvider><LiteProvider><LoginForm locale="ru" /></LiteProvider></ThemeProvider>)
     expect(html).not.toContain('Войди, и урок откроется')
   })
+})
+
+it.each(['ru', 'en'] as const)('shows the sign-in methods for the active course (%s)', locale => {
+  const html = renderToStaticMarkup(<ThemeProvider><LiteProvider><LoginForm locale={locale} /></LiteProvider></ThemeProvider>)
+  expect(html).toContain('type="email"')
+  expect(html).toContain('type="submit"')
+  if (COURSE.progressKey === 'tochka-sborki') {
+    expect(html).toContain('href="/api/auth/oauth/google/start"')
+  } else {
+    expect(html).not.toContain('/api/auth/oauth/google/start')
+  }
 })

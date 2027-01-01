@@ -1,3 +1,5 @@
+import { academyPageUrl } from '../../../lib/academy/registry'
+
 // packs/retreat/course/timeline-examples.ts
 // Учебные планы курса для таймлайна ретрита академии: юниты ведут на живую страницу с заполненной формой
 // через `#data=<base64url JSON>` вида `{ v: 1, retreat, tool }` (academy/lib/retreat-core/tool-link.ts).
@@ -21,8 +23,7 @@ export interface TimelineExample {
 
 export const TIMELINE_EXAMPLES = EXAMPLES as TimelineExample[]
 
-const BASE = 'https://academy.synergify.com'
-const PATH = '/instrumenty/tajmlajn/'
+const PATH = 'tools/timeline'
 
 function toBase64Url(text: string): string {
   const bytes = new TextEncoder().encode(text)
@@ -50,5 +51,5 @@ export function timelineExampleById(id: TimelineExampleId): TimelineExample {
 export function timelineHref(id: TimelineExampleId, locale: 'ru' | 'en'): string {
   const ex = timelineExampleById(id)
   const payload = sorted({ ...ex.data, retreat: { ...ex.data.retreat, title: ex.title[locale] } })
-  return `${BASE}${locale === 'en' ? '/en' : ''}${PATH}#data=${toBase64Url(JSON.stringify(payload))}`
+  return `${academyPageUrl(locale, PATH)}#data=${toBase64Url(JSON.stringify(payload))}`
 }

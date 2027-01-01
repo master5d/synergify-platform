@@ -23,6 +23,7 @@ export function MaterialsSection({ groups, locale }: { groups: MaterialGroup[]; 
             {g.items.map(it => {
               const label = it.title[locale === 'en' ? 'en' : 'ru']
               const desc = it.description?.[locale === 'en' ? 'en' : 'ru']
+              const href = locale === 'ru' ? it.hrefRu ?? it.href : it.href
               const row = (
                 <span style={{ display: 'flex', gap: '0.6rem', alignItems: 'baseline' }}>
                   <span aria-hidden="true">{ICON[it.kind]}</span>
@@ -37,11 +38,11 @@ export function MaterialsSection({ groups, locale }: { groups: MaterialGroup[]; 
               return (
                 <li key={it.href}>
                   {it.external ? (
-                    <a href={it.href} target="_blank" rel="noopener noreferrer" style={style}>{row}</a>
+                    <a href={href} target="_blank" rel="noopener noreferrer" style={style}>{row}</a>
                   ) : it.kind === 'template' ? (
-                    <a href={assetPath(it.href)} download style={style}>{row}</a>
+                    <a href={assetPath(href)} download style={style}>{row}</a>
                   ) : (
-                    <Link href={it.href} style={style}>{row}</Link>
+                    <Link href={href} style={style}>{row}</Link>
                   )}
                 </li>
               )

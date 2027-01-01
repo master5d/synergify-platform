@@ -5,7 +5,7 @@ import {
 } from './mirror'
 import { COURSE } from './course'
 
-// Основной сайт — домен АКТИВНОГО pack'а (у living-practice — academy.synergify.com/praktika), не литерал:
+// Основной сайт — домен АКТИВНОГО pack'а (у living-practice — synergify.com/silence), не литерал:
 // CI гоняет эти тесты под каждым pack'ом (build-packs).
 const MAIN = COURSE.domain.replace(/\/$/, '')
 

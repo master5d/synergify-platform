@@ -90,7 +90,7 @@ describe('verify page logic', () => {
   it('builds the same URL shape as the worker, per locale and base path', () => {
     expect(verifyPageUrl('https://ai.synergify.com/', 'ru', 'u.s')).toBe('https://ai.synergify.com/certificate/verify/?c=u.s')
     expect(verifyPageUrl('https://ai.synergify.com', 'en', 'u.s')).toBe('https://ai.synergify.com/en/certificate/verify/?c=u.s')
-    expect(verifyPageUrl('https://x.org', 'ru', 'u.s', '/praktika')).toBe('https://x.org/praktika/certificate/verify/?c=u.s')
+    expect(verifyPageUrl('https://x.org', 'ru', 'u.s', '/silence')).toBe('https://x.org/silence/certificate/verify/?c=u.s')
   })
 
   it('reads a well-formed code and rejects junk before the network', () => {

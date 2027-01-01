@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { BASE_PATH, pagePath } from '@/lib/base-path'
 import { COURSE } from '@/lib/course'
 
-/** router сам добавляет basePath: сохранённый полный путь (/praktika/…) без префикса, иначе /praktika/praktika/…. */
+/** router сам добавляет basePath: сохранённый полный путь (/silence/…) без префикса, иначе /silence/silence/…. */
 function stripBase(path: string): string {
   return BASE_PATH && path.startsWith(BASE_PATH) ? path.slice(BASE_PATH.length) || '/' : path
 }

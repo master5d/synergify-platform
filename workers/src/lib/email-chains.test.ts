@@ -219,7 +219,7 @@ describe('finish', () => {
     const p = pickStep(input({ locale: 'en', courseEventAt: NOW - 8 * D, sent }))
     expect(p?.step).toBe('finish-2')
     expect(p?.data).toMatchObject({
-      academy_url: 'https://academy.synergify.com/en/',
+      academy_url: 'https://synergify.com/',
       care_url: 'https://ai.synergify.com/en/care/',
     })
     expect(pickStep(input({ courseEventAt: NOW - 8 * D, sent: new Map([['finish-1', NOW - 3 * D]]) }))).toBeNull()

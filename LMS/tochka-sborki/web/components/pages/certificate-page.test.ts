@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
+import { academyPageUrl } from '@/lib/academy/registry'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const src = readFileSync(join(HERE, 'certificate-page.tsx'), 'utf8')
@@ -25,7 +26,9 @@ describe('certificate page — academy admission wiring (S4)', () => {
     // рендерится одинаково при fail/401 (инвариант fb_6ded7b0b7980 не нарушен).
     expect(src).toContain('academyGranted && (')
     expect(src).toMatch(/d\?\.granted.*setAcademyGranted\(true\)/)
-    expect(src).toContain('https://academy.synergify.com/')
-    expect(src).toContain('https://academy.synergify.com/en/')
+    expect(src).toContain("academyUrl: academyPageUrl('ru')")
+    expect(src).toContain("academyUrl: academyPageUrl('en')")
+    expect(academyPageUrl('ru')).toBe('https://synergify.com/ru/')
+    expect(academyPageUrl('en')).toBe('https://synergify.com/')
   })
 })

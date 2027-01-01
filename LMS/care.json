@@ -14,7 +14,7 @@
   ],
   "sites": {
     "tochka-sborki": { "name": { "ru": "Точка Сборки", "en": "Tochka Sborki" }, "origin": "https://ai.synergify.com" },
-    "academy": { "name": { "ru": "Школа синергемы", "en": "Synergema Authentica Starseed Holon Academy" }, "origin": "https://academy.synergify.com" },
+    "academy": { "name": { "ru": "Школа синергемы", "en": "Synergema Authentica Starseed Holon Academy" }, "origin": "https://synergify.com" },
     "mamaev-coach": { "name": { "ru": "mamaev.coach", "en": "mamaev.coach" }, "origin": "https://mamaev.coach" }
   },
   "limits": {

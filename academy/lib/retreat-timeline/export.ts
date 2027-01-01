@@ -49,7 +49,7 @@ const compact = (d: string) => d.replace(/-/g, '')
 
 /** `stamp` — момент выгрузки `YYYYMMDDTHHMMSSZ` (DTSTAMP по RFC 5545); без него — дата вехи, для детерминизма тестов. */
 export function milestonesToIcs(ms: Milestone[], title: string, lang: Lang, stamp?: string, passportId?: string): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//academy.synergify.com//retreat-timeline//${lang.toUpperCase()}`, 'CALSCALE:GREGORIAN']
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//synergify.com//retreat-timeline//${lang.toUpperCase()}`, 'CALSCALE:GREGORIAN']
   // UID события — веха + ретрит (дата заезда и название), без даты самой вехи: после правки сроков повторный
   // импорт обновляет события, а не плодит дубли; два ретрита с одним стартом не перетирают друг друга.
   const start = ms.find((m) => m.id === 'arrival')?.date ?? ''
@@ -62,7 +62,7 @@ export function milestonesToIcs(ms: Milestone[], title: string, lang: Lang, stam
       .filter(Boolean).join(' · ')
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${m.id}${m.n !== undefined ? `-${m.n}` : ''}-${retreatId}@academy.synergify.com`,
+      `UID:${m.id}${m.n !== undefined ? `-${m.n}` : ''}-${retreatId}@synergify.com`,
       `DTSTAMP:${stamp ?? `${compact(m.date)}T000000Z`}`,
       `DTSTART;VALUE=DATE:${compact(m.date)}`,
       `DTEND;VALUE=DATE:${compact(addDays(m.date, 1))}`,

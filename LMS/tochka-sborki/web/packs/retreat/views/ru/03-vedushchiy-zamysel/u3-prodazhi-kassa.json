@@ -5,7 +5,7 @@
   "unit": "u3-prodazhi-kassa",
   "locale": "ru",
   "title": "Продажи против кассового плана",
-  "sourceHash": "sha256:6f7833949a81d6380e87e01ddf60ee89c8054fb4bf556e29559d1ee1f014db39",
+  "sourceHash": "sha256:a20c573b8953acf8089639f2d864424f2ecfa2a8ef503ff62464fac27395a046",
   "outline": [
     {
       "heading": "Темп продаж против графика платежей",
