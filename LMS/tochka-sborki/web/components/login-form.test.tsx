@@ -64,7 +64,8 @@ it.each(['ru', 'en'] as const)('shows the sign-in methods for the active course 
   const html = renderToStaticMarkup(<ThemeProvider><LiteProvider><LoginForm locale={locale} /></LiteProvider></ThemeProvider>)
   expect(html).toContain('type="email"')
   expect(html).toContain('type="submit"')
-  if (COURSE.progressKey === 'tochka-sborki') {
+  const key: string = COURSE.progressKey
+  if (key === 'tochka-sborki') {
     expect(html).toContain('href="/api/auth/oauth/google/start"')
   } else {
     expect(html).not.toContain('/api/auth/oauth/google/start')
