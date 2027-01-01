@@ -6,8 +6,8 @@ compatibility_date = "2026-07-01"
 enabled = true
 
 [vars]
-CIRCLE_LIST_UUID_EN = ""
-CIRCLE_LIST_UUID_RU = ""
+CIRCLE_LIST_UUID_EN = "23ce1b11-ee68-4681-bcac-67dd13ae8886"
+CIRCLE_LIST_UUID_RU = "e65fc81a-736b-42f2-94d6-e561f06f251d"
 
 [[routes]]
 pattern = "synergify.com/api/subscribe*"

@@ -46,7 +46,7 @@ cutover 2026-08-06; mc_hub остался личным контуром mamaev.c
   CRM/telegram/checkout) → `/api/*` на всех доменах.
 - **`academy/`** — Synergema Authentica Starseed Holon Academy на synergify.com: EN в `/`, RU в `/ru/`;
   курсы и тренажёры открыты, вход необязателен и сохраняет прогресс. В курсах RU в корне, EN в `/en/`.
-- **`synergify/`** — home Worker: `/api/subscribe`, `/api/circle`, `/bimi-logo.svg` и прежняя главная до cutover.
+- **`synergify/`** — home Worker: `/api/subscribe`, `/api/circle`, `/bimi-logo.svg` и прежняя главная до cutover. Деплой — job `deploy-home` в `deploy.yml`, строго раньше `deploy-workers`.
   Контракт подписки и CORS для mamaev.coach сохраняются. Cutover ещё не выполнен: порядок в `BACKLOG.md`.
 
 Следующий круг задаётся в `LMS/circle.json`: `startsAt` — дата и время с часовым поясом или `null`;

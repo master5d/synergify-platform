@@ -10,6 +10,7 @@ on:
       - 'LMS/care.json'
       - 'academy/**'
       - 'workers/**'
+      - 'synergify/**'
       - 'scripts/merge-course.mjs'
       - 'scripts/check-retired-addresses.mjs'
       - '.github/workflows/deploy.yml'
@@ -268,6 +269,34 @@ jobs:
             --branch=main \
             --commit-message="${{ github.sha }}"
 
+  # ── synergify.com forms and mail logo (home Worker) ───────
+  # Goes before the platform API: the API holds synergify.com/api/*, so the more
+  # specific /api/subscribe and /api/circle routes must exist first.
+  deploy-home:
+    needs: check-retired-addresses
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: synergify/package-lock.json
+      - name: Install
+        working-directory: synergify
+        run: npm ci
+      - name: Test
+        working-directory: synergify
+        run: npm test
+      - name: Deploy
+        working-directory: synergify
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ env.CF_ACCOUNT }}
+        run: npx wrangler deploy
+
   # ── workers (platform API) ────────────────────────────────
   test-workers:
     permissions:
@@ -275,7 +304,7 @@ jobs:
     uses: ./.github/workflows/test-workers.yml
 
   deploy-workers:
-    needs: [check-retired-addresses, test-workers]
+    needs: [check-retired-addresses, test-workers, deploy-home]
     runs-on: ubuntu-latest
     permissions:
       contents: read
