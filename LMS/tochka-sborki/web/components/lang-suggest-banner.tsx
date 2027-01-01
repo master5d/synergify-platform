@@ -34,6 +34,11 @@ export function switchedHref(pathname: string, from: Locale, to: Locale): string
   return pagePath(switchedPath(pathname, from, to))
 }
 
+/** Страница из письма одна на оба языка, язык несёт сама ссылка: `/en/auth/verify/` не существует. */
+export function offersSwitch(pathname: string): boolean {
+  return !pathname.startsWith('/auth/verify')
+}
+
 export function LangSuggestBanner() {
   const pathname = usePathname() || '/'
   const locale = currentLocale(pathname)
@@ -68,7 +73,7 @@ export function LangSuggestBanner() {
     setShow(false)
   }
 
-  if (!show) return null
+  if (!show || !offersSwitch(pathname)) return null
 
   return (
     <div

@@ -17,6 +17,12 @@ import { IS_MIRROR } from '@/lib/mirror'
 
 interface Props { locale?: Locale }
 
+/** Путь, у которого есть пара на другом языке. Служебная 404 ведёт на главную, страница из письма — на вход. */
+export function switchablePath(pathname: string): string {
+  if (pathname.includes('_not-found')) return pathname.startsWith('/en') ? '/en/' : '/'
+  return pathname.startsWith('/auth/verify') ? '/login/' : pathname
+}
+
 export function Nav({ locale: localeProp }: Props = {}) {
   const pathname = usePathname() || '/'
   const detected: Locale = pathname.startsWith('/en') ? 'en' : 'ru'
@@ -57,7 +63,8 @@ export function Nav({ locale: localeProp }: Props = {}) {
   async function handleLogout() {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' })
     setEmail(null)
-    window.location.replace(locale === 'en' ? '/en/' : '/')
+    // Сырая навигация: без pagePath курс в подпути уводил на корень домена, где `/en/` нет.
+    window.location.replace(pagePath(homeHref))
   }
 
   function toggleOs() {
@@ -71,7 +78,7 @@ export function Nav({ locale: localeProp }: Props = {}) {
   const otherLocale: Locale = locale === 'en' ? 'ru' : 'en'
   // На странице 404 путь — служебный `/_not-found`: переключатель вёл на `/en/_not-found/` (снова 404).
   // Там язык меняем на главную нужной локали.
-  const langPath = pathname.includes('_not-found') ? (detected === 'en' ? '/en/' : '/') : pathname
+  const langPath = switchablePath(pathname)
   const otherHrefBase = otherLocale === 'en'
     ? '/en' + (langPath === '/' ? '/' : langPath.replace(/^\/en(\/|$)/, '/'))
     : langPath.replace(/^\/en(\/|$)/, '/') || '/'

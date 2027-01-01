@@ -4,7 +4,7 @@ import { VerifyClient, VerifyStatus, verifyDestination } from './verify-client'
 
 const params = new URLSearchParams('locale=en')
 vi.mock('next/navigation', () => ({ useRouter: () => ({}), useSearchParams: () => params }))
-vi.mock('@/components/nav', () => ({ Nav: () => null }))
+vi.mock('@/components/nav', () => ({ Nav: () => <nav /> }))
 vi.mock('@/lib/course', () => ({ COURSE: { gates: { intake: false } } }))
 vi.mock('@/lib/base-path', () => ({ BASE_PATH: '/silence', pagePath: (p: string) => '/silence' + p }))
 
@@ -18,6 +18,7 @@ it('opens the English syllabus in a fresh tab, letting the router add /silence o
 
 it('shows English verification, success, error and retry for an English link', () => {
   const loading = renderToStaticMarkup(<VerifyClient />)
+  expect(loading).toMatch(/^<div lang="en"><nav>/)
   expect(loading).toContain('Verification')
   expect(loading).toContain('Checking the link')
   expect(renderToStaticMarkup(<VerifyStatus locale="en" status="success" />)).toContain('Signed in')

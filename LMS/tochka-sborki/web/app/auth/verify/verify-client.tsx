@@ -56,9 +56,9 @@ export function VerifyClient() {
   }, [searchParams, router, requested])
 
   return (
-    <>
+    <div lang={locale}>
       <Nav locale={locale} />
-      <main lang={locale} style={{ maxWidth: '480px', margin: '0 auto', padding: '6rem 2rem' }}>
+      <main style={{ maxWidth: '480px', margin: '0 auto', padding: '6rem 2rem' }}>
         <div style={{
           fontFamily: 'var(--font-mono)',
           fontSize: 'var(--text-xs)',
@@ -71,7 +71,7 @@ export function VerifyClient() {
         </div>
         <VerifyStatus locale={locale} status={status} />
       </main>
-    </>
+    </div>
   )
 }
 
