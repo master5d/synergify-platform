@@ -14,10 +14,6 @@ import { localDate } from '../../lib/speedreading/local-date'
 
 type Phase = 'idle' | 'study' | 'recall' | 'done'
 
-const btn: React.CSSProperties = {
-  border: '1px solid var(--border-color)', borderRadius: 6, padding: '.4rem .9rem',
-  background: 'var(--bg-surface)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '.9rem',
-}
 const box: React.CSSProperties = {
   border: '1px solid var(--border-color)', borderRadius: 10, padding: '1.25rem', background: 'var(--bg-surface)',
 }
@@ -100,7 +96,7 @@ export function SeriesRecall({ locale }: { locale: Locale }) {
                   {lengths.map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>
-              <button style={btn} onClick={start}>{phase === 'done' ? t.again : t.start}</button>
+              <button className="a-btn-dark" onClick={start}>{phase === 'done' ? t.again : t.start}</button>
             </div>
             {phase === 'done' && score ? <ScoreLine s={score} kind={kind} t={t} /> : null}
           </>
@@ -111,7 +107,7 @@ export function SeriesRecall({ locale }: { locale: Locale }) {
             <ol style={{ display: 'flex', flexWrap: 'wrap', gap: '.5rem 1rem', listStyle: 'none', padding: 0, margin: '0 0 1rem', fontSize: '1.15rem', color: 'var(--text-primary)', fontFamily: kind === 'digits' ? 'var(--font-mono)' : 'inherit' }}>
               {series.map((w, i) => <li key={i}>{w}</li>)}
             </ol>
-            <button style={btn} onClick={() => setPhase('recall')}>{t.ready}</button>
+            <button className="a-btn-dark" onClick={() => setPhase('recall')}>{t.ready}</button>
           </>
         ) : null}
 
@@ -119,7 +115,7 @@ export function SeriesRecall({ locale }: { locale: Locale }) {
           <>
             <p style={{ margin: '0 0 .5rem', color: 'var(--text-secondary)' }}>{t.recallPrompt}</p>
             <textarea aria-label={t.recallPrompt} style={area} value={answer} onChange={e => setAnswer(e.target.value)} autoFocus />
-            <button style={{ ...btn, marginTop: '.75rem' }} onClick={check}>{t.check}</button>
+            <button className="a-btn-dark" style={{ marginTop: '.75rem' }} onClick={check}>{t.check}</button>
           </>
         ) : null}
       </section>
@@ -139,10 +135,10 @@ export function SeriesRecall({ locale }: { locale: Locale }) {
             {delayedId === s.id ? (
               <>
                 <textarea aria-label={t.recallPrompt} style={{ ...area, marginTop: '.75rem' }} value={delayedAnswer} onChange={e => setDelayedAnswer(e.target.value)} autoFocus />
-                <button style={{ ...btn, marginTop: '.75rem' }} onClick={() => checkDelayed(s)}>{t.check}</button>
+                <button className="a-btn-dark" style={{ marginTop: '.75rem' }} onClick={() => checkDelayed(s)}>{t.check}</button>
               </>
             ) : (
-              <button style={{ ...btn, marginTop: '.75rem' }} onClick={() => { setDelayedId(s.id); setDelayedAnswer(''); setDelayedScore(null) }}>{t.check}</button>
+              <button className="a-btn-dark" style={{ marginTop: '.75rem' }} onClick={() => { setDelayedId(s.id); setDelayedAnswer(''); setDelayedScore(null) }}>{t.check}</button>
             )}
           </div>
         ))}

@@ -96,7 +96,7 @@ export function RetreatLanding({ locale }: { locale: Locale }) {
     </div>
     <div className="bk-layout"><div className="bk-noprint"><ExtrasForm locale={locale} value={form.landing} onChange={setLanding} />
       <p className="bk-hint" style={{ marginTop: '1rem' }}>{t.bookletNote} — <a href={shellPath(locale, '/tools/booklet/') + bookletHash(form)}>{t.openBooklet}</a></p>
-      <div className="bk-row" style={{ marginTop: '1rem' }}><button type="button" style={button} onClick={copy}>{t.download}</button>
+      <div className="bk-row" style={{ marginTop: '1rem' }}><button type="button" className="a-btn-dark" onClick={copy}>{t.download}</button>
         <span className="bk-hint">{t.size(bytes)}</span></div>
       {checks.errors.length > 0 && <p className="bk-hint" style={{ color: 'var(--crit)' }}>{t.downloadBlocked}</p>}
     </div><div className="bk-preview-col">

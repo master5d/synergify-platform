@@ -10,10 +10,6 @@ const T = {
   en: { find: 'Find', start: 'Start', newTable: 'New table', reset: 'Reset', errors: 'Errors', best: 'Best', done: 'Done', size: 'Size', sec: 's' },
 }
 
-const btn: React.CSSProperties = {
-  border: '1px solid var(--border-color)', borderRadius: 6, padding: '.4rem .9rem',
-  background: 'var(--bg-surface)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '.9rem',
-}
 
 export function SchulteTable({ locale }: { locale: Locale }) {
   const t = T[locale]
@@ -72,7 +68,7 @@ export function SchulteTable({ locale }: { locale: Locale }) {
             ? <b style={{ color: 'var(--text-primary)' }}>{t.find}: {target}</b>
             : finished
               ? <b style={{ color: 'var(--text-primary)' }}>{t.done} — {seconds} {t.sec}</b>
-              : <button style={btn} onClick={start}>{t.start}</button>}
+              : <button className="a-btn-dark" onClick={start}>{t.start}</button>}
         </span>
         <span>{seconds} {t.sec}{best !== undefined ? ` · ${t.best} ${(best / 1000).toFixed(1)} ${t.sec}` : ''} · {t.errors}: {errors}</span>
       </div>
@@ -99,8 +95,8 @@ export function SchulteTable({ locale }: { locale: Locale }) {
       </div>
 
       <div style={{ display: 'flex', gap: '.5rem', justifyContent: 'center', alignItems: 'center', marginTop: '1rem', flexWrap: 'wrap' }}>
-        <button style={btn} onClick={newTable}>{t.newTable}</button>
-        <button style={btn} onClick={reset}>{t.reset}</button>
+        <button className="a-btn-dark" onClick={newTable}>{t.newTable}</button>
+        <button className="a-btn-dark" onClick={reset}>{t.reset}</button>
         <label style={{ fontSize: '.8rem', color: 'var(--text-secondary)' }}>
           {t.size}:{' '}
           <select value={size} onChange={e => { setSize(Number(e.target.value)); reset() }}

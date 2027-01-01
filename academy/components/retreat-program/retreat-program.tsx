@@ -164,8 +164,8 @@ export function RetreatProgram({ locale }: { locale: Locale }) {
           <button style={button} onClick={() => download(
             `program.${locale}.csv`, gridToCsv(form.passport, form.blocks, allCards, locale),
             'text/csv;charset=utf-8')}>{t.downloadCsv}</button>
-          <button style={button} onClick={() => printPart('grid')}>{t.printGrid}</button>
-          <button style={button} onClick={copyLink}>{t.copyLink}</button>
+          <button className="a-btn-dark" onClick={() => printPart('grid')}>{t.printGrid}</button>
+          <button className="a-btn-dark" onClick={copyLink}>{t.copyLink}</button>
         </div>
       </div>
       {/* реестр — вне pg-screen: его печатная часть должна оставаться видимой при печати карточек */}

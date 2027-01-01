@@ -7,9 +7,6 @@ import { LessonProse } from '../speedreading/lesson-prose'
 
 interface Props { locale: Locale; slug: string }
 
-// Текст/ссылки на бумаге — бронза (золото на светлом = 1.7:1)
-const GOLD = 'var(--accent-ink)'
-
 /** Страница урока «Эйдетики» — по образцу SpeedreadingLessonPage; назад — к странице модуля. */
 export function EideticsLessonPage({ locale, slug }: Props) {
   const t = EIDETICS_UI[locale]
@@ -32,10 +29,8 @@ export function EideticsLessonPage({ locale, slug }: Props) {
       `}</style>
 
       <section className="eid-lesson-wrap" style={{ maxWidth: '46rem', margin: '0 auto', padding: '6rem 2rem 5rem' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.25em', fontSize: 'var(--text-xs)', margin: 0 }}>
-          {t.lessonEyebrow} · {String(idx + 1).padStart(2, '0')}
-        </p>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(2rem, 4.5vw, 3rem)', letterSpacing: '-0.02em', margin: '1rem 0 1rem', color: 'var(--text-primary)' }}>
+
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2rem, 4.5vw, 3rem)', letterSpacing: '-0.02em', margin: '1rem 0 1rem', color: 'var(--text-primary)' }}>
           {lesson.title}
         </h1>
         <p style={{ color: 'var(--text-muted)', lineHeight: 1.6, fontSize: 'var(--text-base)', margin: '0 0 2.5rem', borderLeft: '2px solid var(--accent-line)', paddingLeft: '0.9rem' }}>
@@ -62,7 +57,7 @@ export function EideticsLessonPage({ locale, slug }: Props) {
         </nav>
 
         <p style={{ marginTop: '1.5rem' }}>
-          <a href={base} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+          <a href={base} className="a-link">
             ← {course.title}
           </a>
         </p>

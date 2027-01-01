@@ -162,10 +162,10 @@ export function RetreatBooklet({ locale }: { locale: Locale }) {
               </select></label>
           </div>
           <div className="bk-row" style={{ margin: '1rem 0 0.4rem' }}>
-            <button type="button" style={button} onClick={() => window.print()}>{t.savePdf}</button>
-            <button type="button" style={button} onClick={copyLink}>{t.copyLink}</button>
-            <button type="button" style={button} onClick={() => download('retreat-booklet.json', exportJson(form), 'application/json')}>{t.downloadJson}</button>
-            <button type="button" style={button} onClick={() => jsonInput.current?.click()}>{t.uploadJson}</button>
+            <button type="button" className="a-btn-dark" onClick={() => window.print()}>{t.savePdf}</button>
+            <button type="button" className="a-btn-dark" onClick={copyLink}>{t.copyLink}</button>
+            <button type="button" className="a-btn-dark" onClick={() => download('retreat-booklet.json', exportJson(form), 'application/json')}>{t.downloadJson}</button>
+            <button type="button" className="a-btn-dark" onClick={() => jsonInput.current?.click()}>{t.uploadJson}</button>
             <input ref={jsonInput} type="file" accept=".json,application/json" hidden aria-label={t.uploadJson}
               onChange={(e) => { loadJson(e.target.files?.[0]); e.target.value = '' }} />
           </div>

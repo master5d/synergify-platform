@@ -44,15 +44,10 @@ const T = {
 }
 
 const label: React.CSSProperties = {
-  fontFamily: 'var(--font-mono)', color: 'var(--accent-ink)', textTransform: 'lowercase',
-  letterSpacing: '0.12em', fontSize: 'var(--text-xs)', margin: '0 0 1.25rem',
+  color: 'var(--text-primary)', fontSize: 'var(--text-lg)', margin: '0 0 0.75rem',
 }
 
-const card: React.CSSProperties = {
-  border: '1px solid var(--accent-line)', borderRadius: 'var(--radius)', padding: '1.25rem 1.5rem',
-  background: 'var(--bg-surface)', display: 'block', textDecoration: 'none',
-}
-const cardDesc: React.CSSProperties = {
+const description: React.CSSProperties = {
   display: 'block', color: 'var(--text-muted)', fontSize: 'var(--text-sm)', marginTop: '0.25rem', lineHeight: 1.5,
 }
 
@@ -71,37 +66,26 @@ export function TrainersHub({ locale }: { locale: Locale }) {
   return (
     <section style={{ marginTop: '3.5rem' }}>
       <h2 style={label}>{t.trainers}</h2>
-      <div style={{ display: 'grid', gap: '0.75rem', marginBottom: '3rem' }}>
+      <ul className="a-list" style={{ marginBottom: '3rem' }}>
         {TRAINERS[locale].map(tr => (
-          <a
-            key={tr.slug}
-            href={shellPath(locale, `trainers/${tr.slug}`)}
-            style={{ border: '1px solid var(--accent-line)', borderRadius: 'var(--radius)', padding: '1.25rem 1.5rem', background: 'var(--bg-surface)', display: 'block', textDecoration: 'none' }}
-          >
-            <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{tr.name}</span>
-            <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: 'var(--text-sm)', marginTop: '0.25rem', lineHeight: 1.5 }}>{tr.desc}</span>
-          </a>
+          <li key={tr.slug}>
+            <a className="a-link" href={shellPath(locale, `trainers/${tr.slug}`)}>{tr.name}</a>
+            <span style={description}>{tr.desc}</span>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      {/* Модуль «Эйдетика»: пока status 'soon' — карточка без ссылки (не объявлен до вычитки владельцем). */}
       <h2 style={label}>{t.memory}</h2>
-      <div style={{ marginBottom: '3rem' }}>
-        {isEideticsLive() ? (
-          <a href={shellPath(locale, 'trainers/eidetics')} style={card}>
-            <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{eid.name}</span>
-            <span style={cardDesc}>{eid.desc}</span>
-          </a>
-        ) : (
-          <div style={{ ...card, borderColor: 'var(--border-soft)' }}>
-            <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{eid.name}</span>
-            <span style={{ marginLeft: '0.6rem', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', textTransform: 'lowercase', letterSpacing: '0.08em', color: 'var(--accent-ink)' }}>
-              {EIDETICS_UI[locale].badge}
-            </span>
-            <span style={cardDesc}>{eid.desc}</span>
-          </div>
-        )}
-      </div>
+      <ul className="a-list" style={{ marginBottom: '3rem' }}>
+        <li>
+          {isEideticsLive() ? (
+            <a className="a-link" href={shellPath(locale, 'trainers/eidetics')}>{eid.name}</a>
+          ) : (
+            <span>{eid.name} · {EIDETICS_UI[locale].badge}</span>
+          )}
+          <span style={description}>{eid.desc}</span>
+        </li>
+      </ul>
 
       <h2 style={label}>{t.progress}</h2>
       {!has ? (

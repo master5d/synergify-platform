@@ -327,12 +327,12 @@ export function RetreatMenu({ locale }: { locale: Locale }) {
               : <ul style={{ paddingLeft: '1.2rem', fontSize: 'var(--text-sm)' }}>{result.issues.map((i, k) => <li key={k}>{issueText(i, locale)}</li>)}</ul>}
 
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1.25rem' }}>
-              <button style={button} onClick={() => download(`menu.${locale}.csv`, menuToCsv(result.slots, f.grid, locale), 'text/csv;charset=utf-8')}>{t.downloadCsv}</button>
-              <button style={button} onClick={() => fileInput.current?.click()}>{t.uploadCsv}</button>
+              <button className="a-btn-dark" onClick={() => download(`menu.${locale}.csv`, menuToCsv(result.slots, f.grid, locale), 'text/csv;charset=utf-8')}>{t.downloadCsv}</button>
+              <button className="a-btn-dark" onClick={() => fileInput.current?.click()}>{t.uploadCsv}</button>
               <input ref={fileInput} type="file" accept=".csv,text/csv" hidden aria-label={t.uploadCsv}
                 onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = '' }} />
-              <button style={button} onClick={() => window.print()}>{t.print}</button>
-              <button style={button} onClick={copyLink}>{t.copyLink}</button>
+              <button className="a-btn-dark" onClick={() => window.print()}>{t.print}</button>
+              <button className="a-btn-dark" onClick={copyLink}>{t.copyLink}</button>
             </div>
           </>
         )}

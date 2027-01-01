@@ -271,10 +271,10 @@ export function RetreatVenue({ locale }: { locale: Locale }) {
         >
           {t.downloadCsv}
         </button>
-        <button style={button} disabled={errors.length > 0} onClick={() => window.print()}>
+        <button className="a-btn-dark" disabled={errors.length > 0} onClick={() => window.print()}>
           {t.print}
         </button>
-        <button style={button} onClick={copyLink}>
+        <button className="a-btn-dark" onClick={copyLink}>
           {t.copyLink}
         </button>
       </div>

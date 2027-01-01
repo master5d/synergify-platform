@@ -5,10 +5,6 @@ import { CareForm } from './care-form'
 
 interface Props { locale: Locale }
 
-// Текст/ссылки на бумаге — бронза (золото на светлом = 1.7:1, DESIGN.md)
-const INK = 'var(--accent-ink)'
-
-/** Служба заботы школы — та же грамматика, что у «Правил дома»: воздух, mono-микролейбл, бронза. */
 export function CarePage({ locale }: Props) {
   const t = getCare(locale)
   const home = shellPath(locale, '')
@@ -23,10 +19,8 @@ export function CarePage({ locale }: Props) {
       `}</style>
 
       <section className="care-wrap" style={{ maxWidth: '46rem', margin: '0 auto', padding: '6rem 2rem 5rem' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', color: INK, textTransform: 'lowercase', letterSpacing: '0.25em', fontSize: 'var(--text-xs)', margin: 0 }}>
-          {t.eyebrow}
-        </p>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 1.75rem', color: 'var(--text-primary)' }}>
+
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 1.75rem', color: 'var(--text-primary)' }}>
           {t.heading}
         </h1>
         <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, fontSize: 'var(--text-base)', marginBottom: '1rem' }}>{t.lead}</p>
@@ -37,7 +31,7 @@ export function CarePage({ locale }: Props) {
         <CareForm locale={locale} t={t.form} />
 
         <section aria-labelledby="care-related" style={{ marginTop: '3rem', paddingTop: '1.25rem', borderTop: '1px solid var(--accent-line)' }}>
-          <h2 id="care-related" style={{ fontFamily: 'var(--font-mono)', color: INK, textTransform: 'lowercase', letterSpacing: '0.12em', fontSize: 'var(--text-xs)', margin: '0 0 1rem' }}>
+          <h2 id="care-related" style={{ color: 'var(--text-primary)', fontSize: 'var(--text-lg)', margin: '0 0 1rem' }}>
             {t.relatedLabel}
           </h2>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, lineHeight: 1.9, color: 'var(--text-muted)' }}>
@@ -48,7 +42,7 @@ export function CarePage({ locale }: Props) {
         </section>
 
         <p style={{ marginTop: '3rem' }}>
-          <a href={home} style={{ color: INK, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+          <a href={home} className="a-link">
             {t.backLabel}
           </a>
         </p>

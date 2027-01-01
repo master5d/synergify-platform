@@ -120,8 +120,8 @@ export function RetreatGuestForm({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', margin: '1.25rem 0' }}>
-          <button style={button} onClick={() => copy(text, t.textCopied, () => setNotice(text))}>{t.copyText}</button>
-          <button style={button} onClick={() => printPart('form')}>{t.printForm}</button>
+          <button className="a-btn-dark" onClick={() => copy(text, t.textCopied, () => setNotice(text))}>{t.copyText}</button>
+          <button className="a-btn-dark" onClick={() => printPart('form')}>{t.printForm}</button>
           <button style={button} onClick={() => download(
             `guest-answers-template.${locale}.csv`, answersTemplateCsv(f.on, locale), 'text/csv;charset=utf-8',
           )}>{t.downloadTemplate}</button>

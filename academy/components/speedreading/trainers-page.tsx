@@ -41,15 +41,12 @@ export function TrainersPage({ locale }: Props) {
         @media (max-width: 720px) {
           .trainers-wrap { padding: 3.5rem 1.25rem 4rem !important; }
           .trainers-wrap h1 { font-size: clamp(2rem, 9vw, 3rem) !important; }
-          .trainers-lesson { grid-template-columns: 1fr !important; gap: 0.35rem !important; }
         }
       `}</style>
 
       <section className="trainers-wrap" style={{ maxWidth: '46rem', margin: '0 auto', padding: '6rem 2rem 5rem' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.25em', fontSize: 'var(--text-xs)', margin: 0 }}>
-          {t.eyebrow}
-        </p>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 0.75rem', color: 'var(--text-primary)' }}>
+
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 0.75rem', color: 'var(--text-primary)' }}>
           {c.title}
         </h1>
         <p style={{ color: GOLD, fontSize: 'var(--text-sm)', letterSpacing: '0.04em', margin: '0 0 1.75rem' }}>
@@ -59,25 +56,18 @@ export function TrainersPage({ locale }: Props) {
           {allWritten ? t.introAll : t.introPart}
         </p>
 
-        <h2 style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.12em', fontSize: 'var(--text-xs)', margin: '3rem 0 0' }}>
+        <h2 style={{ color: 'var(--text-primary)', fontSize: 'var(--text-lg)', margin: '3rem 0 0' }}>
           {t.lessonsLabel}
         </h2>
         <ol style={{ listStyle: 'none', padding: 0, margin: '1rem 0 0' }}>
           {c.lessons.map((lesson, i) => (
             <li
               key={lesson.slug}
-              className="trainers-lesson"
               style={{
-                display: 'grid',
-                gridTemplateColumns: '2.5rem 1fr',
-                gap: '1rem',
                 padding: '1.25rem 0',
                 borderTop: i === 0 ? '1px solid var(--accent-line)' : '1px solid var(--border-soft)',
               }}
             >
-              <span style={{ fontFamily: 'var(--font-mono)', color: GOLD, fontSize: 'var(--text-sm)', paddingTop: '0.15rem' }}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
               <div>
                 <h3 style={{ margin: '0 0 0.4rem', lineHeight: 1.35 }}>
                   {written.has(lesson.slug) ? (
@@ -104,7 +94,7 @@ export function TrainersPage({ locale }: Props) {
         <TrainersHub locale={locale} />
 
         <p style={{ marginTop: '3.5rem' }}>
-          <a href={home} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+          <a href={home} className="a-link">
             {t.backLabel}
           </a>
         </p>

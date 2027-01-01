@@ -104,7 +104,7 @@ export function CareForm({ locale, t }: { locale: Locale; t: CareFormCopy }) {
       {status === 'error' && <p role="alert" style={alert}>{t.error}</p>}
       {status === 'rate-limited' && <p role="alert" style={alert}>{t.rateLimited}</p>}
       <button type="submit" className="a-btn-dark" disabled={status === 'loading'}
-        style={{ alignSelf: 'flex-start', padding: '11px 22px', fontSize: '14px', border: 'none', borderRadius: 'var(--radius)', cursor: status === 'loading' ? 'wait' : 'pointer', fontFamily: 'var(--font-body)' }}>
+        style={{ alignSelf: 'flex-start', cursor: status === 'loading' ? 'wait' : undefined }}>
         {status === 'loading' ? t.submitting : t.submit}
       </button>
     </form>

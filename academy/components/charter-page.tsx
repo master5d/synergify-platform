@@ -4,9 +4,6 @@ import { getCharter } from '../lib/charter'
 
 interface Props { locale: Locale }
 
-// Текст/ссылки на бумаге — бронза (золото на светлом = 1.7:1)
-const GOLD = 'var(--accent-ink)'
-
 export function CharterPage({ locale }: Props) {
   const t = getCharter(locale)
   const home = shellPath(locale, '')
@@ -17,15 +14,12 @@ export function CharterPage({ locale }: Props) {
         @media (max-width: 720px) {
           .charter-wrap { padding: 3.5rem 1.25rem 4rem !important; }
           .charter-wrap h1 { font-size: clamp(2rem, 9vw, 3rem) !important; }
-          .charter-rule { grid-template-columns: 1fr !important; gap: 0.35rem !important; }
         }
       `}</style>
 
       <section className="charter-wrap" style={{ maxWidth: '46rem', margin: '0 auto', padding: '6rem 2rem 5rem' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.25em', fontSize: 'var(--text-xs)', margin: 0 }}>
-          {t.eyebrow}
-        </p>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 300, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 1.75rem', color: 'var(--text-primary)' }}>
+
+        <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', letterSpacing: '-0.02em', margin: '1rem 0 1.75rem', color: 'var(--text-primary)' }}>
           {t.heading}
         </h1>
 
@@ -37,18 +31,11 @@ export function CharterPage({ locale }: Props) {
           {t.rules.map((rule, i) => (
             <li
               key={rule.title}
-              className="charter-rule"
               style={{
-                display: 'grid',
-                gridTemplateColumns: '2.5rem 1fr',
-                gap: '1rem',
                 padding: '1.25rem 0',
                 borderTop: i === 0 ? '1px solid var(--accent-line)' : '1px solid var(--border-soft)',
               }}
             >
-              <span style={{ fontFamily: 'var(--font-mono)', color: GOLD, fontSize: 'var(--text-sm)', paddingTop: '0.15rem' }}>
-                {String(i + 1).padStart(2, '0')}
-              </span>
               <div>
                 <h2 style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 600, margin: '0 0 0.4rem', lineHeight: 1.35 }}>
                   {rule.title}
@@ -62,7 +49,7 @@ export function CharterPage({ locale }: Props) {
         </ol>
 
         <section style={{ marginTop: '3.5rem', border: '1px solid var(--accent)', borderRadius: 'var(--radius)', padding: '1.5rem', background: 'var(--accent-wash)' }}>
-          <h2 style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.12em', fontSize: 'var(--text-xs)', margin: '0 0 1rem' }}>
+          <h2 style={{ color: 'var(--text-primary)', fontSize: 'var(--text-lg)', margin: '0 0 1rem' }}>
             {t.autonomyHeading}
           </h2>
           {t.autonomyBody.map((p, i) => (
@@ -73,7 +60,7 @@ export function CharterPage({ locale }: Props) {
         </section>
 
         <p style={{ marginTop: '3rem' }}>
-          <a href={home} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+          <a href={home} className="a-link">
             {t.backLabel}
           </a>
         </p>

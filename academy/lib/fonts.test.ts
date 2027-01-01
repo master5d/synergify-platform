@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -16,20 +16,18 @@ describe('шрифты академии — локальные', () => {
 
   const srcs = [...layout.matchAll(/src:\s*'(\.\/fonts\/[^']+)'/g)].map((m) => m[1])
 
-  it('три семейства, каждый файл на месте', () => {
-    expect(srcs).toHaveLength(3)
-    for (const s of srcs) expect(existsSync(join(APP, s)), s).toBe(true)
+  it('подключает локальные Forum 400 и Geologica 300–500 в WOFF2', () => {
+    expect(srcs).toEqual(['./fonts/Forum-Regular.woff2', './fonts/Geologica-wght.woff2'])
+    expect(layout).toMatch(/Forum-Regular\.woff2',\s*weight: '400',\s*variable: '--font-display'/)
+    expect(layout).toMatch(/Geologica-wght\.woff2',\s*weight: '300 500',\s*variable: '--font-body'/)
+    for (const src of srcs) expect(readFileSync(join(APP, src)).subarray(0, 4).toString()).toBe('wOF2')
   })
 
   it('у каждого шрифта рядом его лицензия OFL', () => {
-    for (const fam of ['comfortaa', 'onest', 'unbounded']) {
-      const lic = join(APP, 'fonts', `OFL-${fam}.txt`)
-      expect(existsSync(lic), lic).toBe(true)
-      expect(readFileSync(lic, 'utf8')).toMatch(/SIL Open Font License, Version 1\.1/)
-    }
-  })
-
-  it('CSS-переменные дизайна сохранены', () => {
-    for (const v of ['--font-wordmark', '--font-display', '--font-body']) expect(layout).toContain(`'${v}'`)
+    const forum = readFileSync(join(APP, 'fonts', 'OFL-forum.txt'), 'utf8')
+    const geologica = readFileSync(join(APP, 'fonts', 'OFL-geologica.txt'), 'utf8')
+    expect(forum).toMatch(/SIL Open Font License, Version 1\.1/)
+    expect(geologica).toMatch(/SIL Open Font License, Version 1\.1/)
+    expect(forum).toMatch(/with Reserved Font Name "Forum"/)
   })
 })

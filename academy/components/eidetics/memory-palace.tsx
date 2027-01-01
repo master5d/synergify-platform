@@ -11,10 +11,6 @@ import { localDate } from '../../lib/speedreading/local-date'
 
 type Phase = 'route' | 'study' | 'recall' | 'done'
 
-const btn: React.CSSProperties = {
-  border: '1px solid var(--border-color)', borderRadius: 6, padding: '.4rem .9rem',
-  background: 'var(--bg-surface)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '.9rem',
-}
 const box: React.CSSProperties = {
   border: '1px solid var(--border-color)', borderRadius: 10, padding: '1.25rem', background: 'var(--bg-surface)',
 }
@@ -73,8 +69,8 @@ export function MemoryPalace({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div style={{ display: 'flex', gap: '.5rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-          {draft.length < MAX_LOCI ? <button style={btn} onClick={() => setDraft(d => [...d, ''])}>{t.addLocus}</button> : null}
-          <button style={btn} onClick={saveRoute}>{t.saveRoute}</button>
+          {draft.length < MAX_LOCI ? <button className="a-btn-dark" onClick={() => setDraft(d => [...d, ''])}>{t.addLocus}</button> : null}
+          <button className="a-btn-dark" onClick={saveRoute}>{t.saveRoute}</button>
         </div>
         {!ready ? <p style={{ margin: '.75rem 0 0', color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>{t.needMore}</p> : null}
       </section>
@@ -86,7 +82,7 @@ export function MemoryPalace({ locale }: { locale: Locale }) {
               {phase === 'done' ? (
                 <p style={{ margin: '0 0 1rem', color: 'var(--text-primary)' }}><b>{t.result}: {correct} {t.of} {words.length}</b></p>
               ) : null}
-              <button style={btn} onClick={start}>{phase === 'done' ? t.again : t.start}</button>
+              <button className="a-btn-dark" onClick={start}>{phase === 'done' ? t.again : t.start}</button>
             </>
           ) : null}
 
@@ -100,7 +96,7 @@ export function MemoryPalace({ locale }: { locale: Locale }) {
                   </div>
                 ))}
               </div>
-              <button style={btn} onClick={() => setPhase('recall')}>{t.ready}</button>
+              <button className="a-btn-dark" onClick={() => setPhase('recall')}>{t.ready}</button>
             </>
           ) : null}
 
@@ -116,7 +112,7 @@ export function MemoryPalace({ locale }: { locale: Locale }) {
                   </label>
                 ))}
               </div>
-              <button style={{ ...btn, marginTop: '1rem' }} onClick={check}>{t.check}</button>
+              <button className="a-btn-dark" style={{ marginTop: '1rem' }} onClick={check}>{t.check}</button>
             </>
           ) : null}
         </section>

@@ -1,14 +1,28 @@
 @import '../themes/academy.css';
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html, body {
   background: var(--bg-primary);
   color: var(--text-body);
-  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
 }
 
 a { text-decoration: none; color: var(--accent-ink); }
 a:hover { color: var(--text-primary); }
+
+:focus-visible {
+  outline: 2px solid var(--dawn-night);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--dawn-white);
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+}

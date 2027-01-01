@@ -23,10 +23,6 @@ const T = {
   },
 }
 
-const btn: React.CSSProperties = {
-  border: 'none', borderRadius: 'var(--radius)', padding: '.6rem 1.4rem', background: 'var(--bg-invert)',
-  color: 'var(--text-on-invert)', fontWeight: 600, cursor: 'pointer',
-}
 const card: React.CSSProperties = {
   border: '1px solid var(--border-color)', borderRadius: 10, padding: '1.25rem', background: 'var(--bg-surface)',
 }
@@ -84,7 +80,7 @@ export function WpmTest({ locale }: { locale: Locale }) {
     return (
       <section style={card}>
         <p style={{ color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 1.25rem' }}>{t.intro}</p>
-        <button style={btn} onClick={startReading} disabled={!ready}>{t.start}</button>
+        <button className="a-btn-dark" onClick={startReading} disabled={!ready}>{t.start}</button>
       </section>
     )
   }
@@ -94,7 +90,7 @@ export function WpmTest({ locale }: { locale: Locale }) {
       <section style={card}>
         <p style={{ fontSize: '.8rem', color: 'var(--accent-ink)', margin: '0 0 .75rem' }}>{t.reading}</p>
         <p style={{ color: 'var(--text-primary)', lineHeight: 1.7, fontSize: '1.05rem', margin: '0 0 1.5rem' }}>{passage.text}</p>
-        <button style={btn} onClick={finishReading}>{t.done}</button>
+        <button className="a-btn-dark" onClick={finishReading}>{t.done}</button>
       </section>
     )
   }
@@ -134,7 +130,7 @@ export function WpmTest({ locale }: { locale: Locale }) {
         </div>
         <div style={{ marginTop: '1.25rem' }}>
           {allAnswered
-            ? <button style={btn} onClick={seeResult}>{t.seeResult}</button>
+            ? <button className="a-btn-dark" onClick={seeResult}>{t.seeResult}</button>
             : <span style={{ fontSize: '.85rem', color: 'var(--text-secondary)' }}>{t.answerAll}</span>}
         </div>
       </section>
@@ -146,8 +142,8 @@ export function WpmTest({ locale }: { locale: Locale }) {
   const delta = r.prevEff !== null ? r.eff - r.prevEff : null
   return (
     <section style={{ ...card, textAlign: 'center' }}>
-      <div style={{ fontSize: '.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-secondary)', marginBottom: '.4rem' }}>{t.effective}</div>
-      <div style={{ fontSize: '3rem', fontWeight: 700, color: 'var(--accent-ink)', lineHeight: 1 }}>{r.eff}</div>
+      <div style={{ fontSize: '.8rem', color: 'var(--text-secondary)', marginBottom: '.4rem' }}>{t.effective}</div>
+      <div style={{ fontSize: '3rem', fontWeight: 500, color: 'var(--accent-ink)', lineHeight: 1 }}>{r.eff}</div>
       <div style={{ fontSize: '.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>{t.wpm}</div>
       <div style={{ fontSize: '.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
         {t.raw}: {r.wpm} {t.wpm} · {t.comprehension}: {Math.round(r.frac * 100)}% ({r.correct}/{r.total})
@@ -157,7 +153,7 @@ export function WpmTest({ locale }: { locale: Locale }) {
           {delta >= 0 ? '+' : ''}{delta} {t.wpm} {t.vsFirst}
         </div>
       )}
-      <button style={btn} onClick={again}>{t.again}</button>
+      <button className="a-btn-dark" onClick={again}>{t.again}</button>
     </section>
   )
 }

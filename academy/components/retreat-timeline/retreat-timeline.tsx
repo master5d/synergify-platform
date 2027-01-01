@@ -212,13 +212,13 @@ export function RetreatTimeline({ locale }: { locale: Locale }) {
             </table>
           </div>
           <div className="tl-noprint" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-            <button style={button} onClick={() => download(`timeline.${locale}.csv`, milestonesToCsv(result.milestones, locale), 'text/csv;charset=utf-8')}>{t.downloadCsv}</button>
-            <button style={button} onClick={() => download('retreat.ics', milestonesToIcs(
+            <button className="a-btn-dark" onClick={() => download(`timeline.${locale}.csv`, milestonesToCsv(result.milestones, locale), 'text/csv;charset=utf-8')}>{t.downloadCsv}</button>
+            <button className="a-btn-dark" onClick={() => download('retreat.ics', milestonesToIcs(
               result.milestones, f.passport.title ?? '', locale,
               new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', f.passport.id,
             ), 'text/calendar;charset=utf-8')}>{t.downloadIcs}</button>
-            <button style={button} onClick={() => window.print()}>{t.print}</button>
-            <button style={button} onClick={copyLink}>{t.copyLink}</button>
+            <button className="a-btn-dark" onClick={() => window.print()}>{t.print}</button>
+            <button className="a-btn-dark" onClick={copyLink}>{t.copyLink}</button>
           </div>
         </>
       )}

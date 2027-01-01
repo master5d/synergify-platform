@@ -54,8 +54,8 @@ export function RetreatAfterForm({ locale }: { locale: Locale }) {
           })}
         </fieldset>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', margin: '1rem 0' }}>
-          <button style={button} onClick={() => void copy()}>{t.copy}</button>
-          <button style={button} onClick={() => printPart('form')}>{t.print}</button>
+          <button className="a-btn-dark" onClick={() => void copy()}>{t.copy}</button>
+          <button className="a-btn-dark" onClick={() => printPart('form')}>{t.print}</button>
           <button style={button} onClick={() => download(
             `post-retreat-headers.${locale}.csv`, afterTemplateCsv(on, locale), 'text/csv;charset=utf-8',
           )}>{t.template}</button>
