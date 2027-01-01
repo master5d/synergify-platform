@@ -1,5 +1,6 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useMemo, useRef, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { decodeCsvBytes, isSpreadsheetBytes } from '../../lib/retreat-core/csv'
@@ -13,7 +14,6 @@ import { DIETS } from '../../lib/retreat-menu/engine'
 import { MENU_PATH } from '../../lib/retreat-menu/form'
 import { dietLabel } from '../../lib/retreat-menu/labels'
 import { arrivalsToCsv } from '../../lib/retreat-timeline/arrivals'
-import { localePath } from '../../lib/retreat-timeline/form'
 import { download } from '../retreat-timeline/download'
 import { button, card, field, GOLD, h2, label, printPart } from './styles'
 import { GF_UI } from './ui'
@@ -103,7 +103,7 @@ export function AnswersPanel({ locale, form }: { locale: Locale; form: GuestForm
               {noDiet > 0 && <p style={hint}>{t.noDietAnswer(noDiet)}</p>}
               {summary.diets.other ? <p style={hint}>{t.otherNotInMenu}</p> : null}
               {map.diet !== undefined && (
-                <a href={localePath(MENU_PATH, locale) + menuHashWithDiets(form.passport, summary.diets)} style={{ color: GOLD, fontSize: 'var(--text-sm)' }}>
+                <a href={shellPath(locale, MENU_PATH) + menuHashWithDiets(form.passport, summary.diets)} style={{ color: GOLD, fontSize: 'var(--text-sm)' }}>
                   {t.openMenu} →
                 </a>
               )}

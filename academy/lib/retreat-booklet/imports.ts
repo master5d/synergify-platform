@@ -1,3 +1,4 @@
+import { shellPath } from '../paths'
 import type { Lang } from '../retreat-calc/engine'
 import { decodeLink, type LinkData } from '../retreat-calc/link'
 import { decodeToolLink } from '../retreat-core/tool-link'
@@ -10,7 +11,7 @@ import { formFromDecoded, type BookletForm } from './form'
 import type { IsoDate } from '../retreat-core/dates'
 
 const pathOf = (url: string) => { try { return new URL(url, 'https://local.invalid').pathname.replace(/\/+$/, '/') } catch { return `${url.split('#')[0].replace(/\/+$/, '/')}/` } }
-const localPaths = (path: string) => [path, `/en${path}`]
+const localPaths = (path: string) => [shellPath('en', path), shellPath('ru', path)]
 const text = (lang: Lang, ru: string, en: string) => lang === 'ru' ? ru : en
 export interface CalcAccommodation { name: string; guests: number; surcharge: number; cost: number }
 export function calcAccommodation(data: LinkData): CalcAccommodation[] {

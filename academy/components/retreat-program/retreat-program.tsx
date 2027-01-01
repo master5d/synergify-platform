@@ -1,11 +1,12 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { localToday } from '../../lib/retreat-core/dates'
 import { PASSPORT_DEFAULTS, validatePassport, type RetreatPassport } from '../../lib/retreat-core/passport'
 import { decodeToolLink, TOOL_MAX_FRAGMENT } from '../../lib/retreat-core/tool-link'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { MENU_PATH, calcHashFromPassport, menuHashFromPassport, timelineHashFromPassport } from '../../lib/retreat-menu/form'
 import { FORM_PATH, formHashFromPassport } from '../../lib/retreat-guest-form/form'
 import { VENUE_PATH, venueHashFromPassport } from '../../lib/retreat-venue/form'
@@ -110,7 +111,7 @@ export function RetreatProgram({ locale }: { locale: Locale }) {
   const copyLink = async () => {
     const hash = programHash(form, allCards)
     if (hash.length > TOOL_MAX_FRAGMENT) return setNotice(t.tooLong)
-    const url = `${window.location.origin}${localePath(PROGRAM_PATH, locale)}${hash}`
+    const url = `${window.location.origin}${shellPath(locale, PROGRAM_PATH)}${hash}`
     try { await navigator.clipboard.writeText(url); setNotice(t.copied) } catch { window.location.hash = hash }
   }
   const printPart = (part: 'grid' | 'cards') => {
@@ -124,12 +125,12 @@ export function RetreatProgram({ locale }: { locale: Locale }) {
     <div>
       <div className="pg-screen">
         <PassportBar locale={locale} passport={form.passport} links={[
-          { href: localePath(TIMELINE_PATH, locale) + timelineHashFromPassport(form.passport), label: t.openTimeline },
-          { href: localePath(MENU_PATH, locale) + menuHashFromPassport(form.passport), label: t.openMenu },
-          { href: localePath(CALC_PATH, locale) + calcHashFromPassport(form.passport), label: t.openCalc },
-          { href: localePath(FORM_PATH, locale) + formHashFromPassport(form.passport), label: t.openForm },
-          { href: localePath(VENUE_PATH, locale) + venueHashFromPassport(form.passport), label: t.openVenue },
-          { href: localePath(BOOKLET_PATH, locale) + bookletHashWithImport(form.passport, 'program', programHash(form, allCards), localToday(), locale), label: t.buildBooklet },
+          { href: shellPath(locale, TIMELINE_PATH) + timelineHashFromPassport(form.passport), label: t.openTimeline },
+          { href: shellPath(locale, MENU_PATH) + menuHashFromPassport(form.passport), label: t.openMenu },
+          { href: shellPath(locale, CALC_PATH) + calcHashFromPassport(form.passport), label: t.openCalc },
+          { href: shellPath(locale, FORM_PATH) + formHashFromPassport(form.passport), label: t.openForm },
+          { href: shellPath(locale, VENUE_PATH) + venueHashFromPassport(form.passport), label: t.openVenue },
+          { href: shellPath(locale, BOOKLET_PATH) + bookletHashWithImport(form.passport, 'program', programHash(form, allCards), localToday(), locale), label: t.buildBooklet },
         ]} />
         {notice && <p role="status" style={{ ...card, color: 'var(--accent-ink)' }}>{notice}</p>}
         {previousDraft && <p>

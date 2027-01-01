@@ -35,7 +35,7 @@ describe('eidetics UI strings', () => {
   })
 
   it('trainer slugs match the routes', () => {
-    expect(EIDETICS_UI.ru.trainers.map(t => t.slug)).toEqual(['ryad', 'dvorec'])
-    expect(EIDETICS_UI.en.trainers.map(t => t.slug)).toEqual(['ryad', 'dvorec'])
+    expect(EIDETICS_UI.ru.trainers.map(t => t.slug)).toEqual(['series', 'palace'])
+    expect(EIDETICS_UI.en.trainers.map(t => t.slug)).toEqual(['series', 'palace'])
   })
 })

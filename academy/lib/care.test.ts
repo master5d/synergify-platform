@@ -17,13 +17,13 @@ describe('care desk (служба заботы школы)', () => {
   })
 
   it('has its own route in both locales', () => {
-    expect(existsSync(join(APP, 'zabota', 'page.tsx'))).toBe(true)
-    expect(existsSync(join(APP, 'en', 'zabota', 'page.tsx'))).toBe(true)
+    expect(existsSync(join(APP, 'ru', 'care', 'page.tsx'))).toBe(true)
+    expect(existsSync(join(APP, 'care', 'page.tsx'))).toBe(true)
   })
 
   it('the footer "doors" link to the care desk in both locales', () => {
-    expect(getDictionary('ru').academy.footer.links).toContainEqual({ label: 'Служба заботы', href: '/zabota/' })
-    expect(getDictionary('en').academy.footer.links).toContainEqual({ label: 'Care desk', href: '/en/zabota/' })
+    expect(getDictionary('ru').academy.footer.links).toContainEqual({ label: 'Служба заботы', href: '/ru/care/' })
+    expect(getDictionary('en').academy.footer.links).toContainEqual({ label: 'Care desk', href: '/care/' })
   })
 
   it('never uses the acronym and never puts gold on paper as text (DESIGN.md)', () => {

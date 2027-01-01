@@ -1,6 +1,6 @@
 # Таймлайн ретрита — движок
 
-Страница: `academy.synergify.com/instrumenty/tajmlajn/` (+ `/en/…`).
+Страница: `synergify.com/tools/timeline/` (русская версия под `/ru/`).
 
 - `engine.ts` — `buildTimeline(passport, terms, today)` → вехи по датам и предупреждения. Платежи площадке — тот же
   график, что у калькулятора (`venuePayments`): депозит в день подписания, взносы месяц за месяцем, последний платёж —

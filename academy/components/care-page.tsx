@@ -1,3 +1,4 @@
+import { shellPath } from '../lib/paths'
 import type { Locale } from '../lib/registry'
 import { getCare } from '../lib/care'
 import { CareForm } from './care-form'
@@ -10,7 +11,7 @@ const INK = 'var(--accent-ink)'
 /** Служба заботы школы — та же грамматика, что у «Правил дома»: воздух, mono-микролейбл, бронза. */
 export function CarePage({ locale }: Props) {
   const t = getCare(locale)
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
 
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>

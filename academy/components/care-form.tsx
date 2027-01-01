@@ -17,7 +17,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type Fields = { topic: string; message: string; email: string; pageUrl: string; company: string }
 
-/** Форма службы заботы школы → POST /api/care (воркер; academy.synergify.com/api/* маршрутизирован). */
+/** Форма службы заботы школы → POST /api/care (воркер; маршрут академии). */
 export function CareForm({ locale, t }: { locale: Locale; t: CareFormCopy }) {
   const [f, setF] = useState<Fields>({ topic: '', message: '', email: '', pageUrl: '', company: '' })
   const [invalid, setInvalid] = useState(false)

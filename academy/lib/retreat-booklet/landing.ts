@@ -11,7 +11,7 @@ import { ctaUrlOk, LANDING_LIMITS, videoEmbedUrl } from './landing-media'
 import type { BookletForm } from './form'
 import type { SectionId } from './sections'
 
-export const LANDING_PATH = '/instrumenty/lending/'
+export const LANDING_PATH = '/tools/landing/'
 
 export { ctaUrlOk, LANDING_LIMITS, videoEmbedUrl }
 

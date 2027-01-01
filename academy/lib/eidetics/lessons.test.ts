@@ -43,8 +43,8 @@ describe('eidetics prose', () => {
   // Под output:'export' маршрут [slug] с пустым generateStaticParams роняет сборку, а проза без
   // маршрута — мёртвые ссылки. Маршруты заведены 2026-09-28 вместе с черновиком прозы (RU и EN).
   it('written prose requires a lesson route in both locales (no dead links to unwritten pages)', () => {
-    for (const parts of [['app', 'trenazhery'], ['app', 'en', 'trenazhery']]) {
-      const route = join(process.cwd(), ...parts, 'eidetika', '[slug]', 'page.tsx')
+    for (const parts of [['app', 'ru', 'trainers'], ['app', 'trainers']]) {
+      const route = join(process.cwd(), ...parts, 'eidetics', '[slug]', 'page.tsx')
       if (!existsSync(route)) expect(writtenEideticsSlugs(), route).toEqual([])
     }
   })

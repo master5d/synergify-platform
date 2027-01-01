@@ -1,5 +1,5 @@
 // lib/speedreading/progress.ts
-// Aggregates the three trainer stores for the /trenazhery hub.
+// Aggregates the three trainer stores for the trainers hub.
 // В LMS здесь жил односторонний мост к кошельку Cognitive Shards (@/lib/cs);
 // в академии кошелька нет — при переезде мост отрезан, остался только
 // localStorage-прогресс (summarizeProgress).

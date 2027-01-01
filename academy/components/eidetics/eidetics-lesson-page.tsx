@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { resolveEideticsCourse } from '../../lib/eidetics/course'
 import { getEideticsProse } from '../../lib/eidetics/lessons'
@@ -17,7 +18,7 @@ export function EideticsLessonPage({ locale, slug }: Props) {
   const lesson = course.lessons[idx]
   const body = lesson ? getEideticsProse(slug, locale) : null
   if (!lesson || !body) return null
-  const base = locale === 'en' ? '/en/trenazhery/eidetika/' : '/trenazhery/eidetika/'
+  const base = shellPath(locale, 'trainers/eidetics')
   const prev = course.lessons[idx - 1]
   const next = course.lessons[idx + 1]
 
@@ -46,14 +47,14 @@ export function EideticsLessonPage({ locale, slug }: Props) {
         <nav style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-soft)', fontSize: 'var(--text-sm)' }}>
           <span>
             {prev && getEideticsProse(prev.slug, locale) && (
-              <a href={`${base}${prev.slug}/`} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
+              <a href={shellPath(locale, `trainers/eidetics/${prev.slug}`)} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
                 ← {prev.title}
               </a>
             )}
           </span>
           <span style={{ textAlign: 'right' }}>
             {next && getEideticsProse(next.slug, locale) && (
-              <a href={`${base}${next.slug}/`} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
+              <a href={shellPath(locale, `trainers/eidetics/${next.slug}`)} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
                 {next.title} →
               </a>
             )}

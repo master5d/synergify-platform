@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatProgram } from './retreat-program'
 import { PG_UI } from './ui'
@@ -35,7 +36,7 @@ export function ProgramPage({ locale }: { locale: Locale }) {
           fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', margin: '1rem 0 0.75rem', color: 'var(--text-primary)' }}>{t.h1}</h1>
         <p className="pg-noprint" style={{ color: 'var(--text-secondary)', lineHeight: 1.7, margin: '0 0 2rem' }}>{t.lead}</p>
         <RetreatProgram locale={locale} />
-        <p className="pg-noprint" style={{ marginTop: '3rem' }}><a href={locale === 'en' ? '/en/' : '/'} style={{ color: 'var(--accent-ink)' }}>{t.backLabel}</a></p>
+        <p className="pg-noprint" style={{ marginTop: '3rem' }}><a href={shellPath(locale, '')} style={{ color: 'var(--accent-ink)' }}>{t.backLabel}</a></p>
       </section>
     </main>
   )

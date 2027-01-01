@@ -1,3 +1,4 @@
+import { shellPath } from '../paths'
 import { LIMITS, type Lang } from '../retreat-calc/engine'
 import { encodeToolLink, type DecodedTool } from '../retreat-core/tool-link'
 import { pickPassport, type RetreatPassport } from '../retreat-core/passport'
@@ -133,16 +134,16 @@ export function importJson(text: string, today: IsoDate, lang: Lang): BookletFor
   if (o.v !== 1 || !o.booklet) return null; const b = o.booklet as Record<string, unknown>;
   return formFromDecoded({ ok: true, kind: 'tool', link: { v: 1, retreat: pickPassport(b.passport), tool: pickBookletTool(b) } }, today, lang) } catch { return null } }
 
-export const BOOKLET_PATH = '/instrumenty/buklet/'
+export const BOOKLET_PATH = '/tools/booklet/'
 
 /** Ссылка на буклет с уже встроенными данными инструмента-соседа. */
 export function bookletHashWithImport(passport: RetreatPassport, kind: 'program' | 'menu' | 'calc' | 'timeline', toolHash: string,
   today: IsoDate, lang: Lang = 'ru'): string {
   const form = defaultForm(today, lang)
-  const paths = { program: '/instrumenty/konstruktor-programmy/', menu: '/instrumenty/generator-menyu/',
-    calc: '/instrumenty/kalkulyator-retrita/', timeline: '/instrumenty/tajmlajn/' }
+  const paths = { program: '/tools/program/', menu: '/tools/menu/',
+    calc: '/tools/retreat-calculator/', timeline: '/tools/timeline/' }
   const imported = toolHash.length <= TOOL_MAX_FRAGMENT
-    ? importLink(form, `${paths[kind]}${toolHash}`, lang, today) : { ok: false as const, error: 'too long' }
+    ? importLink(form, shellPath(lang, paths[kind]) + toolHash, lang, today) : { ok: false as const, error: 'too long' }
   if (imported.ok) {
     imported.form.passport = { ...imported.form.passport, ...pickPassport(passport) }
     return bookletHash(imported.form)

@@ -1,8 +1,8 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { FORM_PATH, formHashFromPassport } from '../../lib/retreat-guest-form/form'
-import { localePath } from '../../lib/retreat-timeline/form'
 import {
   blockTitle, checkGrid, dayLoad, freeMinutes, fromMinutes, STEP, EARLIEST, DAY_END,
   toMinutes, type Block, type BlockKind,
@@ -101,7 +101,7 @@ export function GridPanel({ locale, form, cards, onUpdate, onRemove, onAdd }: Pr
           <ul>{issues.map((issue, index) => {
             const name = issue.card ? nameOf(issue.card) : ''
             return <li key={`${issue.id}-${index}`}>{gridIssueText(issue, name, locale)}
-              {issue.id === 'touch-check-form' && <>{' '}<a href={localePath(FORM_PATH, locale) + formHashFromPassport(form.passport)}>{t.openForm}</a></>}</li>
+              {issue.id === 'touch-check-form' && <>{' '}<a href={shellPath(locale, FORM_PATH) + formHashFromPassport(form.passport)}>{t.openForm}</a></>}</li>
           })}</ul>
           {cardIssues.map(({ issue, practice }, index) => (
             <p key={`${practice.id}-${issue.id}-${index}`}>{cardIssueText(issue, practice.name, locale)}</p>

@@ -1,3 +1,4 @@
+import { courseUrl } from '../registry'
 import { SEDONA } from './guides/sedona'
 import { SHASTA } from './guides/shasta'
 import type { Bi, RegionGuide, RegionStub } from './types'
@@ -30,10 +31,10 @@ export function guideBySlug(slug: string): RegionGuide | undefined {
 }
 
 // Базовый путь страниц инструмента «Регионы ретритов»
-export const REGIONS_PATH = '/instrumenty/regiony/'
+export const REGIONS_PATH = '/tools/regions/'
 
 // Ссылка на методический урок курса ретритов
 export const REGION_LESSON_URL: Bi = {
-  ru: 'https://academy.synergify.com/retrit/lessons/03-vedushchiy-zamysel/u7-region/',
-  en: 'https://academy.synergify.com/retrit/en/lessons/03-vedushchiy-zamysel/u7-region/',
+  ru: courseUrl('retreat', 'ru') + 'lessons/03-vedushchiy-zamysel/u7-region/',
+  en: courseUrl('retreat', 'en') + 'lessons/03-vedushchiy-zamysel/u7-region/',
 }

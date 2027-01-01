@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { resolveSpeedreadingCourse } from '../../lib/speedreading/course'
 import { getSpeedreadingProse } from '../../lib/speedreading/lessons'
@@ -20,7 +21,7 @@ export function SpeedreadingLessonPage({ locale, slug }: Props) {
   const lesson = course.lessons[idx]
   const body = lesson ? getSpeedreadingProse(slug, locale) : null
   if (!lesson || !body) return null
-  const base = locale === 'en' ? '/en/trenazhery/' : '/trenazhery/'
+  const base = shellPath(locale, 'trainers')
   const prev = course.lessons[idx - 1]
   const next = course.lessons[idx + 1]
 
@@ -49,14 +50,14 @@ export function SpeedreadingLessonPage({ locale, slug }: Props) {
         <nav style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--border-soft)', fontSize: 'var(--text-sm)' }}>
           <span>
             {prev && (
-              <a href={`${base}${prev.slug}/`} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
+              <a href={shellPath(locale, `trainers/${prev.slug}`)} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
                 ← {prev.title}
               </a>
             )}
           </span>
           <span style={{ textAlign: 'right' }}>
             {next && (
-              <a href={`${base}${next.slug}/`} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
+              <a href={shellPath(locale, `trainers/${next.slug}`)} style={{ color: 'var(--text-primary)', fontWeight: 600, textDecoration: 'none' }}>
                 {next.title} →
               </a>
             )}

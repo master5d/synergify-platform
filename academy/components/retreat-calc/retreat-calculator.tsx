@@ -1,5 +1,6 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { compute, profitGrid, validate, type ContractModel } from '../../lib/retreat-calc/engine'
@@ -8,7 +9,7 @@ import { decodeLink } from '../../lib/retreat-calc/link'
 import { calcHash, calcPassport } from './booklet-link'
 import { MoneyInput } from '../retreat-core/money-input'
 import { localToday } from '../../lib/retreat-core/dates'
-import { localePath, TIMELINE_PATH, timelineHashFromCalcForm } from '../../lib/retreat-timeline/form'
+import { TIMELINE_PATH, timelineHashFromCalcForm } from '../../lib/retreat-timeline/form'
 import { BOOKLET_PATH, bookletHashWithImport } from '../../lib/retreat-booklet/form'
 import { RC_UI } from './ui'
 
@@ -279,8 +280,8 @@ export function RetreatCalculator({ locale }: { locale: Locale }) {
       )}
 
       <p style={{ marginTop: '2rem' }}>
-        <a style={{ color: GOLD }} href={localePath(TIMELINE_PATH, locale) + timelineHashFromCalcForm(f, localToday())}>{t.openTimeline} →</a>
-        {' · '}<a style={{ color: GOLD }} href={localePath(BOOKLET_PATH, locale) + bookletHashWithImport(calcPassport(f, localToday()), 'calc', calcHash(f, localToday()), localToday(), locale)}>{t.buildBooklet} →</a>
+        <a style={{ color: GOLD }} href={shellPath(locale, TIMELINE_PATH) + timelineHashFromCalcForm(f, localToday())}>{t.openTimeline} →</a>
+        {' · '}<a style={{ color: GOLD }} href={shellPath(locale, BOOKLET_PATH) + bookletHashWithImport(calcPassport(f, localToday()), 'calc', calcHash(f, localToday()), localToday(), locale)}>{t.buildBooklet} →</a>
       </p>
 
       <p style={{ ...label, marginTop: '2.5rem' }}>{t.disclaimer}</p>

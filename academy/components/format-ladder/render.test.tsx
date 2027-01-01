@@ -27,11 +27,11 @@ describe('format ladder render contract', () => {
     const ru = renderToStaticMarkup(<LadderGrid locale="ru" />)
     const en = renderToStaticMarkup(<LadderGrid locale="en" />)
     expect(ru).toContain('data-format="retreat"')
-    expect(ru).toContain('href="https://academy.synergify.com/retrit/"')
+    expect(ru).toContain('href="https://synergify.com/retreat/"')
     const marathon = ru.split('data-format="marathon"')[1].split('</article>')[0]
     expect(marathon).not.toContain('<a')
     expect(marathon).toContain('скоро')
-    expect(en).toContain('href="https://academy.synergify.com/retrit/en/"')
+    expect(en).toContain('href="https://synergify.com/retreat/en/"')
   })
 
   it('P02b индивидуальные сессии в обеих клетках ведут в курс «Один на один и дальше» на своём языке', () => {
@@ -40,8 +40,8 @@ describe('format ladder render contract', () => {
     const en = cards(renderToStaticMarkup(<LadderGrid locale="en" />))
     expect(ru).toHaveLength(2)
     expect(en).toHaveLength(2)
-    for (const c of ru) expect(c).toContain('href="https://academy.synergify.com/odin-na-odin/"')
-    for (const c of en) expect(c).toContain('href="https://academy.synergify.com/odin-na-odin/en/"')
+    for (const c of ru) expect(c).toContain('href="https://synergify.com/one-to-one/"')
+    for (const c of en) expect(c).toContain('href="https://synergify.com/one-to-one/en/"')
   })
 
   it('P03 формат с двумя клетками показан в обеих, id в DOM уникальны', () => {
@@ -78,8 +78,8 @@ describe('format ladder render contract', () => {
     expect(Object.values(UI.en).every((value) => !/[а-яё]/i.test(value))).toBe(true)
   })
 
-  it('P07 sitemap содержит instrumenty/lesenka', () => {
-    expect(sitemap().map((entry) => entry.url)).toContain('https://academy.synergify.com/instrumenty/lesenka/')
+  it('P07 sitemap содержит tools/format-ladder', () => {
+    expect(sitemap().map((entry) => entry.url)).toContain('https://synergify.com/tools/format-ladder/')
   })
 
   it('P08 страница без внешних ресурсов: нет src/href на чужие домены, кроме KNOWN_COURSES', () => {

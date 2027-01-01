@@ -1,1 +1,1 @@
-export const AFTER_FORM_PATH = '/instrumenty/anketa-posle/'
+export const AFTER_FORM_PATH = '/tools/after-form/'

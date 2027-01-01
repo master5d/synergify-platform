@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { ReactNode } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatGuestForm } from './retreat-guest-form'
@@ -16,7 +17,7 @@ export function QuestionnairePage({ locale, copy, children }: {
   copy: { eyebrow: string; h1: string; lead: string; backLabel: string }
   children: ReactNode
 }) {
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>
       <style>{`

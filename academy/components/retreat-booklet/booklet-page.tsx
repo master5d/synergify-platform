@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatBooklet } from './retreat-booklet'
 import { BOOKLET_STYLE, GOLD } from './styles'
@@ -6,7 +7,7 @@ import { BK_UI } from './ui'
 /** Страница инструмента: воздух, mono-микролейбл, обратная ссылка — как у соседних инструментов. */
 export function BookletPage({ locale }: { locale: Locale }) {
   const t = BK_UI[locale]
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>
       <style>{BOOKLET_STYLE}</style>

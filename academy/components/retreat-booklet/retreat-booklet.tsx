@@ -1,5 +1,6 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 // Страница «Буклет ретрита»: форма по разделам слева, предпросмотр (он же печать) справа. Данные соседних инструментов
 // приходят их ссылками и правятся только там; тексты и фото — здесь. Всё хранится в этом браузере.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -15,7 +16,7 @@ import { importLink } from '../../lib/retreat-booklet/imports'
 import { checkBooklet } from '../../lib/retreat-booklet/checks'
 import { issueText } from '../../lib/retreat-booklet/labels'
 import { bookletModel } from '../../lib/retreat-booklet/pages'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { MENU_PATH, calcHashFromPassport, menuHashFromPassport, timelineHashFromPassport } from '../../lib/retreat-menu/form'
 import { PROGRAM_PATH, programHashFromPassport } from '../../lib/retreat-program/form'
 import { FORM_PATH, formHashFromPassport } from '../../lib/retreat-guest-form/form'
@@ -83,7 +84,7 @@ export function RetreatBooklet({ locale }: { locale: Locale }) {
   const copyLink = async () => {
     const hash = bookletHash(form)
     if (hash.length > TOOL_MAX_FRAGMENT) return setNotice({ text: t.tooLong, alert: true })
-    const link = `${window.location.origin}${localePath(BOOKLET_PATH, locale)}${hash}`
+    const link = `${window.location.origin}${shellPath(locale, BOOKLET_PATH)}${hash}`
     try { await navigator.clipboard.writeText(link); setNotice({ text: t.copied, alert: false }) } catch {
       window.location.hash = hash; setNotice({ text: t.copyFailed, alert: true })
     }
@@ -102,12 +103,12 @@ export function RetreatBooklet({ locale }: { locale: Locale }) {
       <style>{pageRule(form.paper)}</style>
       <div className="bk-noprint">
         <PassportBar locale={locale} passport={p} links={[
-          { href: localePath(TIMELINE_PATH, locale) + timelineHashFromPassport(p), label: t.openTimeline },
-          { href: localePath(CALC_PATH, locale) + calcHashFromPassport(p), label: t.openCalc },
-          { href: localePath(MENU_PATH, locale) + menuHashFromPassport(p), label: t.openMenu },
-          { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(p), label: t.openProgram },
-          { href: localePath(FORM_PATH, locale) + formHashFromPassport(p), label: t.openForm },
-          { href: localePath(LANDING_PATH, locale) + bookletHash(form), label: t.openLanding },
+          { href: shellPath(locale, TIMELINE_PATH) + timelineHashFromPassport(p), label: t.openTimeline },
+          { href: shellPath(locale, CALC_PATH) + calcHashFromPassport(p), label: t.openCalc },
+          { href: shellPath(locale, MENU_PATH) + menuHashFromPassport(p), label: t.openMenu },
+          { href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport(p), label: t.openProgram },
+          { href: shellPath(locale, FORM_PATH) + formHashFromPassport(p), label: t.openForm },
+          { href: shellPath(locale, LANDING_PATH) + bookletHash(form), label: t.openLanding },
         ]} />
         {notice && <p role={notice.alert ? 'alert' : 'status'} style={{ ...card, color: notice.alert ? 'var(--crit)' : GOLD, margin: '0 0 1.25rem' }}>{notice.text}</p>}
         <div style={{ ...card, marginBottom: '1.5rem' }}>

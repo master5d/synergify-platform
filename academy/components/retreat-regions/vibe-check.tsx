@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { courseUrl } from '../../lib/registry'
 import type { Locale } from '../../lib/dictionaries'
 import type { AudienceId, RegionGuide, ThemeId } from '../../lib/retreat-regions/types'
 import { AUDIENCES, THEMES, VENUE_KINDS } from '../../lib/retreat-regions/vocab'
@@ -94,7 +95,7 @@ function VenueCard({ venue, locale, buildDate, picked, t }: {
 }
 
 function technicalUrl(locale: Locale, lesson: 'logistics' | 'package') {
-  const base = locale === 'ru' ? 'https://academy.synergify.com/retrit/lessons/' : 'https://academy.synergify.com/retrit/en/lessons/'
+  const base = courseUrl('retreat', locale) + 'lessons/'
   return `${base}${lesson === 'logistics' ? '04-vedushchiy-programma/u4-logistika/' : '05-ploshchadka-model/u1-paket-stavka/'}`
 }
 

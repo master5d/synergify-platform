@@ -1,5 +1,6 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import type { ContractModel, Venue } from '../../lib/retreat-calc/engine'
@@ -9,7 +10,7 @@ import { decodeToolLink } from '../../lib/retreat-core/tool-link'
 import { buildTimeline, validateTimeline, type TimelineTerms } from '../../lib/retreat-timeline/engine'
 import { milestonesToCsv, milestonesToIcs } from '../../lib/retreat-timeline/export'
 import {
-  CALC_PATH, calcHashFromTimeline, defaultForm, draftOf, formFromDecoded, formFromDraft, localePath,
+  CALC_PATH, calcHashFromTimeline, defaultForm, draftOf, formFromDecoded, formFromDraft,
   pickTimelineTool, TIMELINE_DRAFT_KEY, TIMELINE_PATH, timelineHash, type TimelineForm, withPassportId,
 } from '../../lib/retreat-timeline/form'
 import { milestoneLabel, warningText, SOURCE_LABELS, STATUS_LABELS, WHO_LABELS } from '../../lib/retreat-timeline/labels'
@@ -102,9 +103,9 @@ export function RetreatTimeline({ locale }: { locale: Locale }) {
     <label style={label}>{text}<MoneyInput locale={locale} value={cents} onChange={(value) => onChange(value ?? 0)} /></label>
   )
 
-  const calcHref = localePath(CALC_PATH, locale) + calcHashFromTimeline(f)
+  const calcHref = shellPath(locale, CALC_PATH) + calcHashFromTimeline(f)
   const copyLink = async () => {
-    const url = `${window.location.origin}${localePath(TIMELINE_PATH, locale)}${timelineHash(f)}`
+    const url = `${window.location.origin}${shellPath(locale, TIMELINE_PATH)}${timelineHash(f)}`
     try { await navigator.clipboard.writeText(url); setNotice(t.copied) } catch { window.location.hash = timelineHash(f) }
   }
 
@@ -120,10 +121,10 @@ export function RetreatTimeline({ locale }: { locale: Locale }) {
 
       <div className="tl-noprint"><PassportBar locale={locale} passport={f.passport} links={[
         { href: calcHref, label: t.openCalc },
-        { href: localePath(MENU_PATH, locale) + menuHashFromPassport(f.passport), label: t.openMenu },
-        { href: localePath(FORM_PATH, locale) + formHashFromPassport(f.passport), label: t.openForm },
-        { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(f.passport), label: t.openProgram },
-        { href: localePath(BOOKLET_PATH, locale) + bookletHashWithImport(f.passport, 'timeline', timelineHash(f), localToday(), locale), label: t.buildBooklet },
+        { href: shellPath(locale, MENU_PATH) + menuHashFromPassport(f.passport), label: t.openMenu },
+        { href: shellPath(locale, FORM_PATH) + formHashFromPassport(f.passport), label: t.openForm },
+        { href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport(f.passport), label: t.openProgram },
+        { href: shellPath(locale, BOOKLET_PATH) + bookletHashWithImport(f.passport, 'timeline', timelineHash(f), localToday(), locale), label: t.buildBooklet },
       ]} /></div>
       {notice && <p className="tl-noprint" role="status" style={{ ...card, color: GOLD, margin: '0 0 1.25rem' }}>{notice}</p>}
 

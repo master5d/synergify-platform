@@ -22,9 +22,8 @@ export interface TimelineLinkTool {
 }
 
 export const TIMELINE_DRAFT_KEY = 'retreat-timeline:draft'
-export const TIMELINE_PATH = '/instrumenty/tajmlajn/'
-export const CALC_PATH = '/instrumenty/kalkulyator-retrita/'
-export const localePath = (path: string, locale: 'ru' | 'en') => (locale === 'en' ? `/en${path}` : path)
+export const TIMELINE_PATH = '/tools/timeline/'
+export const CALC_PATH = '/tools/retreat-calculator/'
 
 const MODELS: ContractModel[] = ['full_campus', 'per_guest', 'buyout']
 const MONEY_MAX = LIMITS.moneyCents / 100

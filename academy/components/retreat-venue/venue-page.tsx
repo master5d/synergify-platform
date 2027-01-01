@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatVenue } from './retreat-venue'
 import { VY_UI } from './ui'
@@ -55,7 +56,7 @@ export function VenuePage({ locale }: { locale: Locale }) {
       </p>
       <RetreatVenue locale={locale} />
       <p className="pg-noprint">
-        <a href={locale === 'en' ? '/en/' : '/'} style={{ color: 'var(--accent-ink)' }}>
+        <a href={shellPath(locale, '')} style={{ color: 'var(--accent-ink)' }}>
           {t.backLabel}
         </a>
       </p>

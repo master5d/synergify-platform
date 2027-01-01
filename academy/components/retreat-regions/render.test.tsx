@@ -5,17 +5,17 @@ import { SEDONA } from '../../lib/retreat-regions/guides/sedona'
 import { REGIONS_UI } from './ui'
 import { RegionsPage } from './regions-page'
 import { VibeCheck } from './vibe-check'
-import { generateStaticParams } from '../../app/instrumenty/regiony/[slug]/page'
+import { generateStaticParams } from '../../app/tools/regions/[slug]/page'
 import sitemap from '../../app/sitemap'
 
 describe('retreat regions render contract', () => {
   it('P01 список показывает пять типов мест, два гайда ссылками и 11 регионов «скоро» без ссылок', () => {
     const html = renderToStaticMarkup(<RegionsPage locale="ru" />)
-    expect(html).toContain('href="/instrumenty/regiony/shasta/"')
-    expect(html).toContain('href="/instrumenty/regiony/sedona/"')
+    expect(html).toContain('href="/ru/tools/regions/shasta/"')
+    expect(html).toContain('href="/ru/tools/regions/sedona/"')
     expect(html.match(/— скоро/g)).toHaveLength(11)
-    for (const region of SOON) expect(html).not.toContain(`href="/instrumenty/regiony/${region.slug}/"`)
-    expect(renderToStaticMarkup(<RegionsPage locale="en" />)).toContain('href="/en/instrumenty/regiony/sedona/"')
+    for (const region of SOON) expect(html).not.toContain(`href="/ru/tools/regions/${region.slug}/"`)
+    expect(renderToStaticMarkup(<RegionsPage locale="en" />)).toContain('href="/tools/regions/sedona/"')
   })
 
   it('P02 гайд: разделы в порядке и пометка нарратива', () => {
@@ -92,8 +92,8 @@ describe('retreat regions render contract', () => {
 
   it('P08 sitemap содержит список и оба гайда', () => {
     const urls = sitemap().map((entry) => entry.url)
-    expect(urls).toContain('https://academy.synergify.com/instrumenty/regiony/')
-    expect(urls).toContain('https://academy.synergify.com/instrumenty/regiony/shasta/')
-    expect(urls).toContain('https://academy.synergify.com/instrumenty/regiony/sedona/')
+    expect(urls).toContain('https://synergify.com/tools/regions/')
+    expect(urls).toContain('https://synergify.com/tools/regions/shasta/')
+    expect(urls).toContain('https://synergify.com/tools/regions/sedona/')
   })
 })

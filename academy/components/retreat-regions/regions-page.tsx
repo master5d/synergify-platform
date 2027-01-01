@@ -1,13 +1,13 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { REGIONS_PATH, REGION_LESSON_URL, GUIDES, SOON } from '../../lib/retreat-regions/regions'
 import { PLACE_TYPES } from '../../lib/retreat-regions/vocab'
-import { localePath } from '../../lib/retreat-timeline/form'
 import { BOOKLET_STYLE, GOLD, card } from '../retreat-booklet/styles'
 import { REGIONS_UI } from './ui'
 
 export function RegionsPage({ locale }: { locale: Locale }) {
   const t = REGIONS_UI[locale]
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return <main style={mainStyle}><style>{BOOKLET_STYLE}</style>
     <section className="bk-wrap" style={wrapStyle}>
       <p className="bk-noprint" style={eyebrowStyle}>{t.eyebrow}</p>
@@ -21,7 +21,7 @@ export function RegionsPage({ locale }: { locale: Locale }) {
             <h2 style={placeTitleStyle}>{place.label[locale]}</h2>
             <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>{place.about[locale]}</p>
             <div style={{ display: 'grid', gap: '0.4rem' }}>
-              {guides.map((guide) => <a key={guide.slug} href={localePath(`${REGIONS_PATH}${guide.slug}/`, locale)} style={linkStyle}>{guide.name[locale]}</a>)}
+              {guides.map((guide) => <a key={guide.slug} href={shellPath(locale, `${REGIONS_PATH}${guide.slug}`)} style={linkStyle}>{guide.name[locale]}</a>)}
               {soon.map((region) => <span key={region.slug}>{region.name[locale]} — {t.soon}</span>)}
             </div>
           </section>

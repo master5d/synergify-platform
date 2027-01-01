@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { BOOKLET_STYLE, GOLD } from '../retreat-booklet/styles'
 import { LANDING_UI } from './ui'
@@ -5,7 +6,7 @@ import { RetreatLanding } from './retreat-landing'
 
 export function LandingPage({ locale }: { locale: Locale }) {
   const t = LANDING_UI[locale]
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}><style>{BOOKLET_STYLE}</style>
     <section className="bk-wrap" style={{ maxWidth: '76rem', margin: '0 auto', padding: '6rem 2rem 5rem' }}>
       <p className="bk-noprint" style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase',

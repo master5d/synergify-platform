@@ -177,9 +177,9 @@ describe('retreat-regions', () => {
     expect(guideBySlug('shasta')).toBe(SHASTA)
     expect(guideBySlug('unknown')).toBeUndefined()
 
-    expect(REGIONS_PATH).toBe('/instrumenty/regiony/')
-    expect(REGION_LESSON_URL.ru).toContain('https://academy.synergify.com')
-    expect(REGION_LESSON_URL.en).toContain('https://academy.synergify.com')
+    expect(REGIONS_PATH).toBe('/tools/regions/')
+    expect(REGION_LESSON_URL.ru).toContain('https://synergify.com')
+    expect(REGION_LESSON_URL.en).toContain('https://synergify.com')
   })
 
   it('R11 настоящие гайды проходят checkGuide без замечаний', () => {

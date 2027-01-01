@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import type { RegionGuide } from '../../lib/retreat-regions/types'
 import { PLACE_TYPES } from '../../lib/retreat-regions/vocab'
@@ -7,7 +8,7 @@ import { VibeCheck } from './vibe-check'
 
 export function GuidePage({ locale, guide, buildDate }: { locale: Locale; guide: RegionGuide; buildDate: string }) {
   const t = REGIONS_UI[locale]
-  const home = locale === 'en' ? '/en/instrumenty/regiony/' : '/instrumenty/regiony/'
+  const home = shellPath(locale, 'tools/regions')
   return <main style={mainStyle}><style>{BOOKLET_STYLE}</style>
     <section className="bk-wrap" style={wrapStyle}>
       <p className="bk-noprint" style={eyebrowStyle}>{t.eyebrow}</p>

@@ -1,3 +1,4 @@
+import { SITE, shellPath } from '../../lib/paths'
 export const UI: Record<'ru' | 'en', {
   eyebrow: string; title: string; lead: string; eventClass: string; all: string
   channel: string; step: string; attention: string; pricePerHead: string; team: string; voice: string; gives: string
@@ -28,4 +29,4 @@ export const UI: Record<'ru' | 'en', {
   },
 }
 
-export const LADDER_URL: { ru: string; en: string } = { ru: 'https://academy.synergify.com/instrumenty/lesenka/', en: 'https://academy.synergify.com/en/instrumenty/lesenka/' }
+export const LADDER_URL = { ru: SITE + shellPath('ru', 'tools/format-ladder'), en: SITE + shellPath('en', 'tools/format-ladder') }

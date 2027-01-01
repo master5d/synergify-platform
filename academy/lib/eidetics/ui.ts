@@ -22,8 +22,8 @@ export const EIDETICS_UI = {
     ],
     backLabel: '← к тренажёрам',
     trainers: [
-      { slug: 'ryad', name: 'Запомни ряд', desc: 'Слова или цифры: проверка сразу и через час — держится ли' },
-      { slug: 'dvorec', name: 'Свой дворец памяти', desc: 'Свой маршрут из 5–10 точек и прогон по нему' },
+      { slug: 'series', name: 'Запомни ряд', desc: 'Слова или цифры: проверка сразу и через час — держится ли' },
+      { slug: 'palace', name: 'Свой дворец памяти', desc: 'Свой маршрут из 5–10 точек и прогон по нему' },
     ],
     hubCard: { name: 'Эйдетика', desc: 'Образы, сюжет, дворец памяти — и честный замер, держится ли.' },
     local: 'Результаты и маршрут хранятся только в этом браузере.',
@@ -48,8 +48,8 @@ export const EIDETICS_UI = {
     ],
     backLabel: '← back to the trainers',
     trainers: [
-      { slug: 'ryad', name: 'Remember the series', desc: 'Words or digits: checked right away and an hour later — does it hold' },
-      { slug: 'dvorec', name: 'Your own memory palace', desc: 'Your own route of 5–10 places and a walk along it' },
+      { slug: 'series', name: 'Remember the series', desc: 'Words or digits: checked right away and an hour later — does it hold' },
+      { slug: 'palace', name: 'Your own memory palace', desc: 'Your own route of 5–10 places and a walk along it' },
     ],
     hubCard: { name: 'Eidetics', desc: 'Images, stories, a memory palace — and an honest check of whether it holds.' },
     local: 'Results and your route are stored only in this browser.',

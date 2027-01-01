@@ -1,7 +1,7 @@
 import { AcademyPage } from '../components/academy-page'
 import { getDictionary } from '../lib/dictionaries'
 
-const t = getDictionary('ru').academy
+const t = getDictionary('en').academy
 
 export const metadata = {
   title: t.metaTitle,
@@ -9,5 +9,5 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <AcademyPage locale="ru" />
+  return <AcademyPage locale="en" />
 }

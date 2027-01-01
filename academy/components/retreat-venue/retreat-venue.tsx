@@ -1,8 +1,9 @@
 'use client'
+
+import { shellPath } from '../../lib/paths'
 import { useEffect, useRef, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { decodeToolLink, TOOL_MAX_FRAGMENT } from '../../lib/retreat-core/tool-link'
-import { localePath } from '../../lib/retreat-timeline/form'
 import { PROGRAM_PATH, programHashFromPassport } from '../../lib/retreat-program/form'
 import { venueToCsv } from '../../lib/retreat-venue/export'
 import { checkVenue, computeYear, defaultVenue, validateVenue, type VenueYear } from '../../lib/retreat-venue/engine'
@@ -112,7 +113,7 @@ export function RetreatVenue({ locale }: { locale: Locale }) {
   const copyLink = async () => {
     const hash = venueHash(form)
     if (hash.length > TOOL_MAX_FRAGMENT) return setNotice(t.tooLong)
-    const url = `${window.location.origin}${localePath(VENUE_PATH, locale)}${hash}`
+    const url = `${window.location.origin}${shellPath(locale, VENUE_PATH)}${hash}`
     try {
       await navigator.clipboard.writeText(url)
       setNotice(t.copied)
@@ -128,7 +129,7 @@ export function RetreatVenue({ locale }: { locale: Locale }) {
         links={[
           { href: calcHrefForMonth(form, 1, locale), label: t.openCalc },
           {
-            href: localePath(PROGRAM_PATH, locale) + programHashFromPassport({ title: form.title, currency: form.currency }),
+            href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport({ title: form.title, currency: form.currency }),
             label: t.openProgram,
           },
         ]}

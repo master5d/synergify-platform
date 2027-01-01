@@ -1,5 +1,6 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { localToday } from '../../lib/retreat-core/dates'
@@ -10,7 +11,7 @@ import {
 } from '../../lib/retreat-guest-form/form'
 import { answersTemplateCsv, formText, normalizeOn, QUESTIONS, SECTION_TITLE, SECTION_WHY, type QuestionId, type SectionId } from '../../lib/retreat-guest-form/questions'
 import { calcHashFromPassport, menuHashFromPassport, MENU_PATH, timelineHashFromPassport } from '../../lib/retreat-menu/form'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { PROGRAM_PATH, programHashFromPassport } from '../../lib/retreat-program/form'
 import { PassportBar } from '../retreat-core/passport-bar'
 import { download } from '../retreat-timeline/download'
@@ -69,11 +70,11 @@ export function RetreatGuestForm({ locale }: { locale: Locale }) {
 
       <div className="gf-screen">
         <PassportBar locale={locale} passport={f.passport} links={[
-          { href: localePath(TIMELINE_PATH, locale) + timelineHashFromPassport(f.passport), label: t.openTimeline },
-          { href: localePath(MENU_PATH, locale) + menuHashFromPassport(f.passport), label: t.openMenuBar },
-          { href: localePath(CALC_PATH, locale) + calcHashFromPassport(f.passport), label: t.openCalc },
-          { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(f.passport), label: t.openProgram },
-          { href: localePath(AFTER_FORM_PATH, locale), label: locale === 'ru' ? 'Анкета после ретрита' : 'Post-retreat form' },
+          { href: shellPath(locale, TIMELINE_PATH) + timelineHashFromPassport(f.passport), label: t.openTimeline },
+          { href: shellPath(locale, MENU_PATH) + menuHashFromPassport(f.passport), label: t.openMenuBar },
+          { href: shellPath(locale, CALC_PATH) + calcHashFromPassport(f.passport), label: t.openCalc },
+          { href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport(f.passport), label: t.openProgram },
+          { href: shellPath(locale, AFTER_FORM_PATH), label: locale === 'ru' ? 'Анкета после ретрита' : 'Post-retreat form' },
         ]} />
         {notice && <p role="status" style={{ ...card, color: GOLD, margin: '0 0 1.25rem', whiteSpace: 'pre-wrap' }}>{notice}</p>}
 
@@ -125,7 +126,7 @@ export function RetreatGuestForm({ locale }: { locale: Locale }) {
             `guest-answers-template.${locale}.csv`, answersTemplateCsv(f.on, locale), 'text/csv;charset=utf-8',
           )}>{t.downloadTemplate}</button>
           <button style={button} onClick={() => {
-            const url = `${window.location.origin}${localePath(FORM_PATH, locale)}${formHash(f)}`
+            const url = `${window.location.origin}${shellPath(locale, FORM_PATH)}${formHash(f)}`
             copy(url, t.copied, () => { window.location.hash = formHash(f) })
           }}>{t.copyLink}</button>
         </div>

@@ -1,8 +1,9 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { localToday } from '../../lib/retreat-core/dates'
 import type { Meal, RetreatPassport } from '../../lib/retreat-core/passport'
 import { decodeToolLink, TOOL_MAX_FRAGMENT } from '../../lib/retreat-core/tool-link'
@@ -144,7 +145,7 @@ export function RetreatMenu({ locale }: { locale: Locale }) {
   const copyLink = async () => {
     const hash = menuHash(f)
     if (hash.length > TOOL_MAX_FRAGMENT) { setNotice(t.tooLong); return }
-    const url = `${window.location.origin}${localePath(MENU_PATH, locale)}${hash}`
+    const url = `${window.location.origin}${shellPath(locale, MENU_PATH)}${hash}`
     try { await navigator.clipboard.writeText(url); setNotice(t.copied) } catch { window.location.hash = menuHash(f) }
   }
 
@@ -167,11 +168,11 @@ export function RetreatMenu({ locale }: { locale: Locale }) {
 
       <div className="mn-screen">
         <PassportBar locale={locale} passport={f.passport} links={[
-          { href: localePath(TIMELINE_PATH, locale) + timelineHashFromPassport(f.passport), label: t.openTimeline },
-          { href: localePath(CALC_PATH, locale) + calcHashFromPassport(f.passport), label: t.openCalc },
-          { href: localePath(FORM_PATH, locale) + formHashFromPassport(f.passport), label: t.openForm },
-          { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(f.passport), label: t.openProgram },
-          { href: localePath(BOOKLET_PATH, locale) + bookletHashWithImport(f.passport, 'menu', menuHash(f), localToday(), locale), label: t.buildBooklet },
+          { href: shellPath(locale, TIMELINE_PATH) + timelineHashFromPassport(f.passport), label: t.openTimeline },
+          { href: shellPath(locale, CALC_PATH) + calcHashFromPassport(f.passport), label: t.openCalc },
+          { href: shellPath(locale, FORM_PATH) + formHashFromPassport(f.passport), label: t.openForm },
+          { href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport(f.passport), label: t.openProgram },
+          { href: shellPath(locale, BOOKLET_PATH) + bookletHashWithImport(f.passport, 'menu', menuHash(f), localToday(), locale), label: t.buildBooklet },
         ]} />
         {notice && <p role="status" style={{ ...card, color: GOLD, margin: '0 0 1.25rem' }}>{notice}</p>}
         {canRestore && (

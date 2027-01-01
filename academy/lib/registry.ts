@@ -1,7 +1,5 @@
-// Build-time reader for the academy course registry (LMS/registry.json).
-// fs-read, not a source import: the academy app is independent from hub.
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import registry from '../../LMS/registry.json'
+import { SITE } from './paths'
 
 export type Locale = 'ru' | 'en'
 
@@ -17,36 +15,45 @@ export interface AcademyCourse {
   status: 'live' | 'coming-soon'
 }
 
-interface RegistryFile {
-  academy: AcademyInfo
-  courses: { slug: string; name: Bi; tagline: Bi; url: string; status: 'live' | 'coming-soon' }[]
-}
-
-function registry(): RegistryFile {
-  const raw = readFileSync(join(process.cwd(), '..', 'LMS', 'registry.json'), 'utf8')
-  return JSON.parse(raw) as RegistryFile
-}
-
 export function getAcademy(): AcademyInfo {
-  return registry().academy
+  return { ...registry.academy, url: SITE }
 }
 
-/** Курс в подпути академии (merge-course: /praktika, /retrit) держит EN внутри своего подпути — /<sub>/en/.
- *  Внешние курсы (свой домен) ведут по адресу из registry как есть. */
+// The shell moves first. Task 2 moves the course builds and their registry URLs.
+const NEW_FOLDERS: Readonly<Partial<Record<string, string>>> = {
+  'living-practice': 'silence',
+  retreat: 'retreat',
+  'one-to-one': 'one-to-one',
+}
+
 export function localizedCourseUrl(url: string, locale: Locale, academyUrl: string | null): string {
-  if (locale !== 'en' || !academyUrl) return url
-  const base = academyUrl.replace(/\/+$/, '')
-  return url.startsWith(`${base}/`) ? `${url.replace(/\/+$/, '')}/en/` : url
+  if (!academyUrl || !url.startsWith(`${academyUrl.replace(/\/+$/, '')}/`)) return url
+  const base = url.replace(/\/+$/, '')
+  return locale === 'en' ? `${base}/en/` : `${base}/`
+}
+
+function courseAddress(course: (typeof registry.courses)[number], locale: Locale): string {
+  const folder = NEW_FOLDERS[course.slug]
+  return folder ? localizedCourseUrl(`${SITE}/${folder}/`, locale, SITE) : course.url
+}
+
+export function courseUrl(slug: string, locale: Locale): string {
+  const course = registry.courses.find((entry) => entry.slug === slug)
+  if (!course) throw new Error(`Unknown course: ${slug}`)
+  return courseAddress(course, locale)
+}
+
+export function courseUrlPair(slug: string): Bi {
+  return { en: courseUrl(slug, 'en'), ru: courseUrl(slug, 'ru') }
 }
 
 /** Localized course list, registry order, ALL statuses (live + coming-soon). */
 export function getCourses(locale: Locale): AcademyCourse[] {
-  const r = registry()
-  return r.courses.map((c) => ({
+  return registry.courses.map((c) => ({
     slug: c.slug,
     name: c.name[locale],
     tagline: c.tagline[locale],
-    url: localizedCourseUrl(c.url, locale, r.academy.url),
-    status: c.status,
+    url: courseAddress(c, locale),
+    status: c.status as AcademyCourse['status'],
   }))
 }

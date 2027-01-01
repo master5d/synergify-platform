@@ -1,3 +1,4 @@
+import { shellPath } from '../lib/paths'
 import type { Locale } from '../lib/registry'
 import { getCharter } from '../lib/charter'
 
@@ -8,7 +9,7 @@ const GOLD = 'var(--accent-ink)'
 
 export function CharterPage({ locale }: Props) {
   const t = getCharter(locale)
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
 
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>

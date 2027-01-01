@@ -1,3 +1,5 @@
+import { shellPath } from './paths'
+import { courseUrl, getCourses } from './registry'
 import type { Locale } from './registry'
 
 export type { Locale }
@@ -97,13 +99,11 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         tagline: 'Закрытая школа живых связей. Вход — через открытый курс «Точка Сборки».',
         linksLabel: '// двери',
         links: [
-          { label: 'Точка Сборки', href: 'https://ai.synergify.com' },
-          { label: 'Тишина, в которой слышно', href: '/praktika/' },
-          { label: 'Ретрит с двух сторон', href: '/retrit/' },
-          { label: 'Один на один и дальше', href: '/odin-na-odin/' },
-          { label: 'Тренажёры', href: '/trenazhery/' },
-          { label: 'Правила дома', href: '/pravila/' },
-          { label: 'Служба заботы', href: '/zabota/' },
+          ...getCourses('ru').map((course) => ({ label: course.name, href: course.url })),
+          { label: 'Тренажёры', href: shellPath('ru', 'trainers') },
+          { label: 'Инструменты', href: shellPath('ru', 'tools') },
+          { label: 'Правила дома', href: shellPath('ru', 'rules') },
+          { label: 'Служба заботы', href: shellPath('ru', 'care') },
           { label: 'mamaev.coach', href: 'https://mamaev.coach' },
         ],
         rights: '© 2026 · Synergify n-Labs',
@@ -132,7 +132,7 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
       practiceCard: {
         name: 'Тишина, в которой слышно',
         tagline: 'восемь шагов практики внимания: честно про пользу и риск, с собеседником между сессиями',
-        href: '/praktika/',
+        href: courseUrl('living-practice', 'ru'),
       },
       trainersCard: {
         name: 'Тренажёры',
@@ -222,13 +222,11 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
         tagline: 'A gated school of living connections. The way in is the open course Tochka Sborki.',
         linksLabel: '// doors',
         links: [
-          { label: 'Tochka Sborki', href: 'https://ai.synergify.com' },
-          { label: 'The Silence Where You Can Hear', href: '/praktika/en/' },
-          { label: 'A Retreat From Both Sides', href: '/retrit/en/' },
-          { label: 'One to One and Beyond', href: '/odin-na-odin/en/' },
-          { label: 'Trainers', href: '/en/trenazhery/' },
-          { label: 'House rules', href: '/en/pravila/' },
-          { label: 'Care desk', href: '/en/zabota/' },
+          ...getCourses('en').map((course) => ({ label: course.name, href: course.url })),
+          { label: 'Trainers', href: shellPath('en', 'trainers') },
+          { label: 'Tools', href: shellPath('en', 'tools') },
+          { label: 'House rules', href: shellPath('en', 'rules') },
+          { label: 'Care desk', href: shellPath('en', 'care') },
           { label: 'mamaev.coach', href: 'https://mamaev.coach' },
         ],
         rights: '© 2026 · Synergify n-Labs',
@@ -257,7 +255,7 @@ export const dictionaries: Record<Locale, AcademyDictionary> = {
       practiceCard: {
         name: 'The Silence Where You Can Hear',
         tagline: 'eight steps of attention practice: honest about benefit and risk, with a companion between sessions',
-        href: '/praktika/en/',
+        href: courseUrl('living-practice', 'en'),
       },
       trainersCard: {
         name: 'Trainers',

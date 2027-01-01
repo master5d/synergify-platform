@@ -13,7 +13,7 @@ export const LEGACY_PROGRAM_DRAFT_KEY = 'retreat-program:draft'
 export const LEGACY_PROGRAM_PREV_KEY = 'retreat-program:draft-before-link'
 export const REGISTRY_KEY = 'retreat-program:registry'
 export const registryKey = (lang: Lang) => `${REGISTRY_KEY}:${lang}`
-export const PROGRAM_PATH = '/instrumenty/konstruktor-programmy/'
+export const PROGRAM_PATH = '/tools/program/'
 
 export interface DraftStorage {
   getItem: (key: string) => string | null

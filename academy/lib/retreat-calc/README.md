@@ -1,6 +1,6 @@
 # Калькулятор ретрита — движок и формат ссылки
 
-Страница: `academy.synergify.com/instrumenty/kalkulyator-retrita/` (+ `/en/…`). Компоненты —
+Страница: `synergify.com/tools/retreat-calculator/` (русская версия под `/ru/`). Компоненты —
 `components/retreat-calc/`, движок — `engine.ts`, ссылка — `link.ts`.
 
 ## Движок (`engine.ts`)

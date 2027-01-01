@@ -1,8 +1,9 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { FORM_PATH } from '../../lib/retreat-guest-form/form'
 import { MENU_PATH } from '../../lib/retreat-menu/form'
 import { PROGRAM_PATH } from '../../lib/retreat-program/form'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { QuestionnairePage } from '../retreat-guest-form/guest-form-page'
 import { card, GOLD } from '../retreat-guest-form/styles'
 import { RetreatAfterForm } from './retreat-after-form'
@@ -20,7 +21,7 @@ export function AfterFormPage({ locale }: { locale: Locale }) {
   return (
     <QuestionnairePage locale={locale} copy={t}>
       <nav className="gf-noprint" style={{ ...card, display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', fontSize: 'var(--text-sm)' }}>
-        {links.map(({ href, label }) => <a key={href} href={localePath(href, locale)} style={{ color: GOLD }}>{label} →</a>)}
+        {links.map(({ href, label }) => <a key={href} href={shellPath(locale, href)} style={{ color: GOLD }}>{label} →</a>)}
       </nav>
       <RetreatAfterForm locale={locale} />
     </QuestionnairePage>

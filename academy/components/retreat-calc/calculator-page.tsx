@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatCalculator } from './retreat-calculator'
 import { RC_UI } from './ui'
@@ -8,7 +9,7 @@ const GOLD = 'var(--accent-ink)'
 /** Страница инструмента: воздух, mono-микролейбл, обратная ссылка — как у тренажёров. */
 export function CalculatorPage({ locale }: { locale: Locale }) {
   const t = RC_UI[locale]
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>
       <style>{`

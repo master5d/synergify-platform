@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { Locale } from '../../lib/dictionaries'
 import { RetreatTimeline } from './retreat-timeline'
 import { TL_UI } from './ui'
@@ -8,7 +9,7 @@ const GOLD = 'var(--accent-ink)'
 /** Страница инструмента: воздух, mono-микролейбл, обратная ссылка — как у калькулятора. */
 export function TimelinePage({ locale }: { locale: Locale }) {
   const t = TL_UI[locale]
-  const home = locale === 'en' ? '/en/' : '/'
+  const home = shellPath(locale, '')
   return (
     <main className="tl-page" style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>
       <style>{`

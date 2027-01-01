@@ -20,7 +20,7 @@ describe('EIDETICS_COURSE', () => {
   it('slugs are unique and never collide with speed-reading lessons or trainer routes', () => {
     const slugs = EIDETICS_COURSE.lessons.map(l => l.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
-    const taken = new Set([...SPEEDREADING_COURSE.lessons.map(l => l.slug), 'ryad', 'dvorec'])
+    const taken = new Set([...SPEEDREADING_COURSE.lessons.map(l => l.slug), 'series', 'palace'])
     for (const s of slugs) {
       expect(taken.has(s), s).toBe(false)
       expect(s).not.toMatch(/^\d{2}-/)

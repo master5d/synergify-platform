@@ -1,13 +1,14 @@
+import { shellPath } from '../paths'
 import type { Lang } from '../retreat-calc/engine'
 import { decodeLink, encodeLink } from '../retreat-calc/link'
 import { encodeToolLink, type DecodedTool } from '../retreat-core/tool-link'
 import { pickPassport, type RetreatPassport } from '../retreat-core/passport'
-import { CALC_PATH, localePath } from '../retreat-timeline/form'
+import { CALC_PATH } from '../retreat-timeline/form'
 import { defaultVenue, VENUE_LIMITS, type DealModel, type MonthInput, type VenueType, type VenueYear } from './engine'
 
 export const VENUE_DRAFT_KEY = 'retreat-venue:draft'
 export const VENUE_PREV_KEY = 'retreat-venue:draft-before-link'
-export const VENUE_PATH = '/instrumenty/god-ploshchadki/'
+export const VENUE_PATH = '/tools/venue-year/'
 
 export interface VenueForm {
   venue: VenueYear
@@ -114,7 +115,7 @@ export function draftWorthKeeping(saved: string | null, fromLink: VenueForm): bo
 
 export function calcHrefForMonth(f: VenueForm, month: number, lang: Lang): string {
   const m = f.venue.months[month - 1]
-  return `${localePath(CALC_PATH, lang)}#data=${encodeLink({
+  return `${shellPath(lang, CALC_PATH)}#data=${encodeLink({
     v: 1,
     currency: f.currency,
     title: f.title,

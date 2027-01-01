@@ -1,5 +1,6 @@
+import { shellPath } from '../lib/paths'
 import { getDictionary, type Locale } from '../lib/dictionaries'
-import { getCourses } from '../lib/registry'
+import { courseUrl, getCourses } from '../lib/registry'
 import { DragonOrnament } from './dragon-ornament'
 
 interface Props { locale: Locale }
@@ -37,8 +38,8 @@ export function AcademyPage({ locale }: Props) {
   // (coming-soon, контрактный домен) на этой странице не показываем, иначе дубль.
   const courses = getCourses(locale).filter((c) => c.slug !== 'living-practice')
   const practice = t.practiceCard
-  const trainersHref = locale === 'en' ? '/en/trenazhery/' : '/trenazhery/'
-  const charterHref = locale === 'en' ? '/en/pravila/' : '/pravila/'
+  const trainersHref = shellPath(locale, 'trainers')
+  const charterHref = shellPath(locale, 'rules')
 
   return (
     <div style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
@@ -68,7 +69,7 @@ export function AcademyPage({ locale }: Props) {
           <a className="a-nav-link" href="#courses">{t.nav.courses}</a>
           <a className="a-nav-link" href="#faq">{t.nav.faq}</a>
         </nav>
-        <a className="a-btn-dark" href="https://ai.synergify.com" style={{ padding: '11px 22px', fontSize: '14px', borderRadius: 'var(--radius)' }}>
+        <a className="a-btn-dark" href={courseUrl('tochka-sborki', locale)} style={{ padding: '11px 22px', fontSize: '14px', borderRadius: 'var(--radius)' }}>
           {t.nav.cta}
         </a>
       </header>
@@ -100,7 +101,7 @@ export function AcademyPage({ locale }: Props) {
             display: 'flex', flexDirection: 'column', gap: '22px', alignItems: 'flex-start',
           }}>
             <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.6, color: 'var(--text-secondary)' }}>{t.gate}</p>
-            <a className="a-btn-dark" href="https://ai.synergify.com" style={{
+            <a className="a-btn-dark" href={courseUrl('tochka-sborki', locale)} style={{
               display: 'inline-flex', alignItems: 'center', gap: '12px',
               padding: '17px 30px', fontSize: '16px', borderRadius: 'var(--radius)',
             }}>

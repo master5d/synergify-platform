@@ -1,4 +1,5 @@
-// Служба заботы школы (волна 18, 2026-09-28): /zabota/ (+ /en/zabota/).
+import { shellPath } from './paths'
+import { courseUrl } from './registry'
 // Темы, срок ответа и лимиты — из общего LMS/care.json (его же читают воркер /api/care и курс).
 // fs-мост на сборке, как lib/registry.ts: апп академии не импортирует исходники движка.
 import { readFileSync } from 'node:fs'
@@ -66,8 +67,8 @@ export function getCare(locale: Locale): CarePageCopy {
       ],
       relatedLabel: 'also here',
       related: [
-        { label: 'House rules', href: '/en/pravila/', note: 'how the school works' },
-        { label: 'Practice feedback', href: '/praktika/en/feedback/', note: 'a review of a step, not a request for help' },
+        { label: 'House rules', href: shellPath('en', 'rules'), note: 'how the school works' },
+        { label: 'Practice feedback', href: courseUrl('living-practice', 'en') + 'feedback/', note: 'a review of a step, not a request for help' },
       ],
       backLabel: '← back to the school',
       form: {
@@ -103,8 +104,8 @@ export function getCare(locale: Locale): CarePageCopy {
     ],
     relatedLabel: 'ещё здесь',
     related: [
-      { label: 'Правила дома', href: '/pravila/', note: 'как устроена школа' },
-      { label: 'Отзыв о практике', href: '/praktika/feedback/', note: 'оценка шага, а не просьба о помощи' },
+      { label: 'Правила дома', href: shellPath('ru', 'rules'), note: 'как устроена школа' },
+      { label: 'Отзыв о практике', href: courseUrl('living-practice', 'ru') + 'feedback/', note: 'оценка шага, а не просьба о помощи' },
     ],
     backLabel: '← в школу',
     form: {

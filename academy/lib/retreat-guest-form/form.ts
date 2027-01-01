@@ -13,7 +13,7 @@ export interface GuestFormState { passport: RetreatPassport; on: QuestionId[] }
 export interface FormLinkTool { on: QuestionId[] }
 
 export const FORM_DRAFT_KEY = 'retreat-guest-form:draft'
-export const FORM_PATH = '/instrumenty/anketa-gostya/'
+export const FORM_PATH = '/tools/guest-form/'
 
 /** Allowlist ссылки анкеты: только набор вопросов. Ссылка без набора (из соседнего инструмента) — все вопросы. */
 export function pickFormTool(raw: unknown): FormLinkTool {

@@ -1,16 +1,8 @@
+import { courseUrlPair } from '../registry'
 import type { Bi, Family } from './types'
 
 // Известные ссылки на курсы Академии
-export const KNOWN_COURSES: Bi[] = [
-  {
-    ru: 'https://academy.synergify.com/retrit/',
-    en: 'https://academy.synergify.com/retrit/en/',
-  },
-  {
-    ru: 'https://academy.synergify.com/odin-na-odin/',
-    en: 'https://academy.synergify.com/odin-na-odin/en/',
-  },
-]
+export const KNOWN_COURSES: Bi[] = [courseUrlPair('retreat'), courseUrlPair('one-to-one')]
 
 // Семейства форматов в порядке эпиков
 export const FAMILIES: Family[] = [

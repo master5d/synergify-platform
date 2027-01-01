@@ -15,7 +15,7 @@ export interface MenuForm { passport: RetreatPassport; grid: MenuGrid; diets: Di
 export interface MenuLinkTool { grid?: MenuGrid; diets?: Diets }
 
 export const MENU_DRAFT_KEY = 'retreat-menu:draft'
-export const MENU_PATH = '/instrumenty/generator-menyu/'
+export const MENU_PATH = '/tools/menu/'
 /** Обрезка текста при записи: неделя со всеми полями по максимуму остаётся короче TOOL_MAX_FRAGMENT. */
 export const MENU_LIMITS = { text: 80, optionName: 40, cells: 400 } as const
 

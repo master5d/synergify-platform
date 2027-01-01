@@ -1,3 +1,4 @@
+import { shellPath } from '../paths'
 // lib/speedreading/lessons.ts
 // Проза уроков скорочтения. Отдельно от course.ts (там структура) — чтобы длинный
 // markdown не мешал читать скелет курса. Ключ = slug урока из SPEEDREADING_COURSE.
@@ -37,7 +38,7 @@ export const SPEEDREADING_PROSE: Record<string, Bi> = {
 
 Сегодня, 15 минут.
 
-1. Откройте \`/trenazhery/test/\` и пройдите замер один раз в обычном темпе. Запишите две цифры: wpm и процент понимания. Не переделывайте, если результат не понравился — это и есть точка отсчёта.
+1. Откройте \`${shellPath('ru', 'trainers/test')}\` и пройдите замер один раз в обычном темпе. Запишите две цифры: wpm и процент понимания. Не переделывайте, если результат не понравился — это и есть точка отсчёта.
 2. Возьмите любой текст на 3-4 минуты чтения — статью, главу, рабочий документ. Читайте с карандашом или заметкой рядом и ставьте палочку каждый раз, когда поймали себя на возврате назад. Не боритесь с возвратами, просто считайте.
 3. Запишите три строки: скорость, понимание, число возвратов за 3-4 минуты. Это ваш профиль на старте.
 4. Повторите замер через неделю в тех же условиях. Одна точка — не данные, две — уже линия.
@@ -73,7 +74,7 @@ A baseline is only useful if you can repeat it. Same time of day, notifications 
 
 Today, 15 minutes.
 
-1. Open \`/trenazhery/test/\` and take one measurement at your normal pace. Write down two numbers: wpm and comprehension percentage. Do not retake it because you dislike the result — that result is the starting point.
+1. Open \`${shellPath('en', 'trainers/test')}\` and take one measurement at your normal pace. Write down two numbers: wpm and comprehension percentage. Do not retake it because you dislike the result — that result is the starting point.
 2. Take any text worth 3-4 minutes of reading: an article, a chapter, a work document. Keep a pen or a note nearby and make a mark every time you catch yourself jumping back. Do not fight the jumps, just count them.
 3. Record three lines: rate, comprehension, regressions per 3-4 minutes. That is your starting profile.
 4. Repeat the measurement in a week under the same conditions. One point is not data; two points make a line.
@@ -110,7 +111,7 @@ Measuring makes you faster by exactly zero words per minute. What it gives you i
 Сегодня, 12-15 минут.
 
 1. Возьмите текст средней сложности. 5 минут читайте с карточкой, закрывающей прочитанные строки сверху. Двигайте её равномерно, чуть быстрее комфортного темпа.
-2. Откройте \`/trenazhery/rsvp/\`. Поставьте скорость примерно на 10% выше вашей базовой из первого урока. Прочитайте 3 минуты. Не гонитесь за максимальной цифрой: цель — не рекорд, а опыт чтения без возможности вернуться.
+2. Откройте \`${shellPath('ru', 'trainers/rsvp')}\`. Поставьте скорость примерно на 10% выше вашей базовой из первого урока. Прочитайте 3 минуты. Не гонитесь за максимальной цифрой: цель — не рекорд, а опыт чтения без возможности вернуться.
 3. Затем 4 минуты обычного чтения без всяких приспособлений, снова считая возвраты. Сравните с числом из первого урока.
 4. Повторяйте связку 4-5 раз в течение двух недель.
 
@@ -146,7 +147,7 @@ Rapid serial visual presentation shows words one at a time in a fixed position. 
 Today, 12-15 minutes.
 
 1. Take a text of moderate difficulty. Read for 5 minutes with a card covering the lines above. Move it steadily, slightly faster than comfortable.
-2. Open \`/trenazhery/rsvp/\`. Set the rate about 10% above the baseline from lesson one. Read for 3 minutes. Do not chase the highest number — the goal is the experience of reading with no way back, not a record.
+2. Open \`${shellPath('en', 'trainers/rsvp')}\`. Set the rate about 10% above the baseline from lesson one. Read for 3 minutes. Do not chase the highest number — the goal is the experience of reading with no way back, not a record.
 3. Then read normally for 4 minutes with no aids, counting regressions again. Compare with your lesson-one count.
 4. Repeat the sequence 4-5 times over two weeks.
 
@@ -186,7 +187,7 @@ A realistic outcome is fewer empty regressions and a 10-15% saving in overall ti
 Сегодня, 12 минут.
 
 1. Возьмите лёгкий текст — новостную статью, знакомую тему. 4 минуты читайте, ведя пальцем чуть быстрее комфортного. Заметьте, где голос отстал, а где вернулся.
-2. Откройте \`/trenazhery/rsvp/\`, поставьте 280-320 wpm — заведомо выше речевого потолка. Читайте 3 минуты, затем своими словами перескажите вслух главную мысль в двух предложениях. Если пересказ не получился — снизьте скорость на 40 wpm и повторите.
+2. Откройте \`${shellPath('ru', 'trainers/rsvp')}\`, поставьте 280-320 wpm — заведомо выше речевого потолка. Читайте 3 минуты, затем своими словами перескажите вслух главную мысль в двух предложениях. Если пересказ не получился — снизьте скорость на 40 wpm и повторите.
 3. Последние 4 минуты возьмите сложный текст и читайте намеренно с голосом, спокойно. Это не откат назад, а вторая половина навыка: научиться включать голос осознанно.
 
 ## Что это даёт и чего не даёт
@@ -223,7 +224,7 @@ RSVP just above your speech ceiling. When words arrive faster than they can be p
 Today, 12 minutes.
 
 1. Take an easy text — a news article on a familiar topic. Read for 4 minutes, guiding with a finger slightly faster than comfortable. Notice where the voice falls behind and where it returns.
-2. Open \`/trenazhery/rsvp/\` and set 280-320 wpm, deliberately above the speech ceiling. Read for 3 minutes, then say the main idea out loud in two sentences in your own words. If you cannot, drop 40 wpm and repeat.
+2. Open \`${shellPath('en', 'trainers/rsvp')}\` and set 280-320 wpm, deliberately above the speech ceiling. Read for 3 minutes, then say the main idea out loud in two sentences in your own words. If you cannot, drop 40 wpm and repeat.
 3. For the last 4 minutes, take a difficult text and read it deliberately with the voice on, unhurried. This is not backsliding — it is the second half of the skill: turning the voice on by choice.
 
 ## What this gives you, and what it does not
@@ -255,7 +256,7 @@ Quieting the voice on easy material gives a real but bounded gain — roughly fr
 
 Сегодня, 12-14 минут.
 
-1. \`/trenazhery/schulte/\` — 4 подхода по таблице 5×5. Держите взгляд в центре, ищите числа периферией. Записывайте время каждого подхода; между подходами 30 секунд паузы.
+1. \`${shellPath('ru', 'trainers/schulte')}\` — 4 подхода по таблице 5×5. Держите взгляд в центре, ищите числа периферией. Записывайте время каждого подхода; между подходами 30 секунд паузы.
 2. Возьмите текст с узкой колонкой — новостной сайт, PDF в две колонки, книга в мягкой обложке. 5 минут читайте, сознательно ставя ровно две остановки на строку: примерно на трети и на двух третях длины. Строки будут «проваливаться» — это нормально первые пару минут.
 3. 3 минуты обычного чтения широкого текста, без правил. Просто заметьте, изменилось ли ощущение ритма.
 4. Повторяйте 3-4 раза в неделю. Ширина колонки важнее усердия: на строке в 90 знаков две фиксации не работают.
@@ -287,7 +288,7 @@ A Schulte table is a grid of shuffled numbers you locate in order while holding 
 
 Today, 12-14 minutes.
 
-1. \`/trenazhery/schulte/\` — 4 rounds on a 5×5 table. Keep your gaze centred and find the numbers peripherally. Record each round's time; rest 30 seconds between rounds.
+1. \`${shellPath('en', 'trainers/schulte')}\` — 4 rounds on a 5×5 table. Keep your gaze centred and find the numbers peripherally. Record each round's time; rest 30 seconds between rounds.
 2. Take a text in a narrow column — a news site, a two-column PDF, a paperback. Read for 5 minutes placing exactly two stops per line, at roughly one third and two thirds of its length. Lines will feel like they are collapsing for the first minute or two. That is expected.
 3. Read a wide-column text normally for 3 minutes with no rules. Just notice whether the rhythm feels different.
 4. Repeat 3-4 times a week. Column width matters more than effort: on a 90-character line, two fixations do not work.
@@ -333,7 +334,7 @@ Saving fixations is the most real source of speed gain in the whole speed-readin
 2. Сначала 2 минуты разведки: заголовки, первый и последний абзацы, выделения. Запишите предполагаемую структуру в 3-4 пункта.
 3. Прочитайте текст целиком в нормальном темпе — около 8 минут. По ходу правьте свои 3-4 пункта, если ошиблись.
 4. Закройте текст. Три предложения по памяти: ответ на ваш вопрос, главный аргумент, слабое место.
-5. Раз в неделю проверяйте себя на \`/trenazhery/test/\` — там понимание считается вместе со скоростью, и это единственный способ заметить, что вы разогнались за счёт смысла.
+5. Раз в неделю проверяйте себя на \`${shellPath('ru', 'trainers/test')}\` — там понимание считается вместе со скоростью, и это единственный способ заметить, что вы разогнались за счёт смысла.
 
 ## Что это даёт и чего не даёт
 
@@ -374,7 +375,7 @@ Today, 20 minutes.
 2. Spend 2 minutes on reconnaissance: headings, first and last paragraphs, emphasis. Write your predicted structure as 3-4 bullets.
 3. Read the whole text at normal pace, about 8 minutes. Correct your 3-4 bullets as you go where you guessed wrong.
 4. Close the text. Three sentences from memory: the answer to your question, the main argument, the weakest point.
-5. Once a week, check yourself on \`/trenazhery/test/\`, where comprehension is scored alongside rate. It is the only way to notice that you sped up by spending meaning.
+5. Once a week, check yourself on \`${shellPath('en', 'trainers/test')}\`, where comprehension is scored alongside rate. It is the only way to notice that you sped up by spending meaning.
 
 ## What this gives you, and what it does not
 

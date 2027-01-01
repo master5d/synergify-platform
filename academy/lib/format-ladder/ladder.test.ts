@@ -77,8 +77,8 @@ describe('format-ladder', () => {
 
     const oneToOne = FAMILIES.find((family) => family.id === 'one-to-one')
     expect(oneToOne?.course).toEqual({
-      ru: 'https://academy.synergify.com/odin-na-odin/',
-      en: 'https://academy.synergify.com/odin-na-odin/en/',
+      ru: 'https://synergify.com/one-to-one/',
+      en: 'https://synergify.com/one-to-one/en/',
     })
     expect(courseOf(FORMATS.find((f) => f.id === 'individual')!)).toEqual(KNOWN_COURSES[1])
   })

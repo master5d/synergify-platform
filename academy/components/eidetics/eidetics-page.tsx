@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { ReactNode } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { resolveEideticsCourse } from '../../lib/eidetics/course'
@@ -34,7 +35,6 @@ function Shell({ className, children }: { className: string; children: ReactNode
 export function EideticsPage({ locale }: { locale: Locale }) {
   const t = EIDETICS_UI[locale]
   const c = resolveEideticsCourse(locale)
-  const prefix = locale === 'en' ? '/en' : ''
 
   return (
     <Shell className="eid-wrap">
@@ -66,7 +66,7 @@ export function EideticsPage({ locale }: { locale: Locale }) {
               <h3 style={{ margin: '0 0 0.4rem', lineHeight: 1.35 }}>
                 {/* Ссылка — только у урока с прозой: ненаписанный slug страницы не имеет (lessons.test.ts). */}
                 {getEideticsProse(lesson.slug, locale) ? (
-                  <a href={`${prefix}/trenazhery/eidetika/${lesson.slug}/`} style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 600, textDecoration: 'none' }}>
+                  <a href={shellPath(locale, `trainers/eidetics/${lesson.slug}`)} style={{ color: 'var(--text-primary)', fontSize: 'var(--text-base)', fontWeight: 600, textDecoration: 'none' }}>
                     {lesson.title}
                   </a>
                 ) : (
@@ -86,7 +86,7 @@ export function EideticsPage({ locale }: { locale: Locale }) {
       <h2 style={monoLabel}>{t.trainersLabel}</h2>
       <div style={{ display: 'grid', gap: '0.75rem' }}>
         {t.trainers.map(tr => (
-          <a key={tr.slug} href={`${prefix}/trenazhery/eidetika/${tr.slug}/`}
+          <a key={tr.slug} href={shellPath(locale, `trainers/eidetics/${tr.slug}`)}
             style={{ border: '1px solid var(--accent-line)', borderRadius: 'var(--radius)', padding: '1.25rem 1.5rem', background: 'var(--bg-surface)', display: 'block', textDecoration: 'none' }}>
             <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{tr.name}</span>
             <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: 'var(--text-sm)', marginTop: '0.25rem', lineHeight: 1.5 }}>{tr.desc}</span>
@@ -99,7 +99,7 @@ export function EideticsPage({ locale }: { locale: Locale }) {
       <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: '1rem 0 0' }}>{t.local}</p>
 
       <p style={{ marginTop: '3.5rem' }}>
-        <a href={`${prefix}/trenazhery/`} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+        <a href={shellPath(locale, 'trainers')} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
           {t.backLabel}
         </a>
       </p>
@@ -112,7 +112,6 @@ export function EideticsTrainerPage({ locale, title, description, children }: {
   locale: Locale; title: string; description: string; children: ReactNode
 }) {
   const t = EIDETICS_UI[locale]
-  const prefix = locale === 'en' ? '/en' : ''
   return (
     <Shell className="eid-trainer-wrap">
       <p style={{ fontFamily: 'var(--font-mono)', color: GOLD, textTransform: 'lowercase', letterSpacing: '0.25em', fontSize: 'var(--text-xs)', margin: 0 }}>
@@ -125,7 +124,7 @@ export function EideticsTrainerPage({ locale, title, description, children }: {
       {children}
       <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: '1.5rem 0 0' }}>{t.local}</p>
       <p style={{ marginTop: '3rem' }}>
-        <a href={`${prefix}/trenazhery/eidetika/`} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
+        <a href={shellPath(locale, 'trainers/eidetics')} style={{ color: GOLD, fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', letterSpacing: '0.08em', textDecoration: 'none' }}>
           ← {resolveEideticsCourse(locale).title}
         </a>
       </p>

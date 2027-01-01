@@ -1,3 +1,4 @@
+import { shellPath } from '../paths'
 // lib/eidetics/lessons.ts
 // Проза уроков «Эйдетики». Как у скорочтения: структура — course.ts, проза — здесь.
 // 2026-09-28: черновик агента по решению владельца («сделай черновик и вычитку») + вычитка вторым агентом
@@ -48,7 +49,7 @@ export const EIDETICS_PROSE: Record<string, Bi> = {
 
 Сегодня — 20 минут, плюс одна короткая проверка позже.
 
-1. Замер «до». Открой \`/trenazhery/eidetika/ryad/\`, выбери слова и длину 10. Запоминай как обычно, без приёмов из этого урока, и сразу проверь себя. Через час или завтра пройди отложенную проверку этого ряда. Запиши обе цифры — это твоя точка отсчёта.
+1. Замер «до». Открой \`${shellPath('ru', 'trainers/eidetics/series')}\`, выбери слова и длину 10. Запоминай как обычно, без приёмов из этого урока, и сразу проверь себя. Через час или завтра пройди отложенную проверку этого ряда. Запиши обе цифры — это твоя точка отсчёта.
 2. Возьми новый ряд из 10 слов (новый ряд в тренажёре или любые 10 слов из книги). На каждое слово — образ за 10–15 секунд. Запиши одной строкой, что ты видишь: не «кот», а «рыжий кот с порванным ухом».
 3. Разбей слова на пары: первое со вторым, третье с четвёртым и так далее. Для каждой пары сделай сцену, где один образ что-то делает с другим.
 4. Через час закрой записи. Называй первое слово каждой пары и вспоминай второе. Отметь, какие пары выпали, и посмотри на их образы: чаще всего там не было действия.
@@ -98,7 +99,7 @@ Not everyone's inner pictures are vivid, and that is fine. The technique needs n
 
 Today: 20 minutes, plus one short check later.
 
-1. The "before" measurement. Open \`/en/trenazhery/eidetika/ryad/\`, choose words and length 10. Memorise the way you normally would, without anything from this lesson, and check yourself right away. An hour later or tomorrow, take the delayed check for that series. Write down both numbers — that is your starting point.
+1. The "before" measurement. Open \`${shellPath('en', 'trainers/eidetics/series')}\`, choose words and length 10. Memorise the way you normally would, without anything from this lesson, and check yourself right away. An hour later or tomorrow, take the delayed check for that series. Write down both numbers — that is your starting point.
 2. Take a new series of 10 words (a new series in the trainer, or any 10 words from a book). Give each word an image in 10–15 seconds. Write down in one line what you see: not "cat" but "ginger cat with a torn ear".
 3. Split the words into pairs: first with second, third with fourth, and so on. For each pair make a scene in which one image does something to the other.
 4. An hour later, close your notes. Say the first word of each pair and recall the second. Mark which pairs dropped out and look at their images: most often there was no action in them.
@@ -146,7 +147,7 @@ What it does not give you. Separate images do not store order: you will recall t
 
 Сегодня — 20–25 минут, плюс отложенная проверка.
 
-1. Открой \`/trenazhery/eidetika/ryad/\`, слова, длина 10. Сначала на каждое слово сделай образ, как в прошлом уроке, затем свяжи их в одну историю по порядку. Времени бери столько, сколько нужно: скорость сейчас не важна.
+1. Открой \`${shellPath('ru', 'trainers/eidetics/series')}\`, слова, длина 10. Сначала на каждое слово сделай образ, как в прошлом уроке, затем свяжи их в одну историю по порядку. Времени бери столько, сколько нужно: скорость сейчас не важна.
 2. Воспроизведи ряд, пройдя историю в голове от начала до конца. Посмотри на две цифры тренажёра: сколько названо и сколько на своём месте.
 3. Через час или больше пройди отложенную проверку этого ряда, не перечитывая историю заранее.
 4. Если на 10 словах обе проверки прошли спокойно, в следующий раз возьми 15.
@@ -191,7 +192,7 @@ An example series: lighthouse, glove, soup, violin, cloud. You climb the lightho
 
 Today: 20–25 minutes, plus the delayed check.
 
-1. Open \`/en/trenazhery/eidetika/ryad/\`, words, length 10. First make an image for each word, as in the previous lesson, then link them into one story in order. Take as long as you need: speed does not matter yet.
+1. Open \`${shellPath('en', 'trainers/eidetics/series')}\`, words, length 10. First make an image for each word, as in the previous lesson, then link them into one story in order. Take as long as you need: speed does not matter yet.
 2. Recall the series by walking through the story in your head from beginning to end. Look at the trainer's two numbers: how many recalled and how many in the right place.
 3. An hour or more later, take the delayed check for that series without rereading the story first.
 4. If both checks went smoothly with 10 words, take 15 next time.
@@ -246,10 +247,10 @@ What it does not give you. Recalling from the middle is awkward: to get to the s
 
 Сегодня — 25–30 минут, плюс отложенная проверка.
 
-1. Открой \`/trenazhery/eidetika/dvorec/\` и запиши свой маршрут: 10 точек по порядку. Маршрут хранится только в этом браузере.
+1. Открой \`${shellPath('ru', 'trainers/eidetics/palace')}\` и запиши свой маршрут: 10 точек по порядку. Маршрут хранится только в этом браузере.
 2. Закрой глаза и пройди маршрут дважды, не открывая список. Если какая-то точка всплывает с трудом, замени её на более заметную.
 3. Запусти тренировку дворца: разложи слова по точкам и пройди маршрут. Не торопись, скорость сейчас не важна.
-4. Затем открой \`/trenazhery/eidetika/ryad/\`, слова, длина 10 — по слову на точку, — и разложи ряд по тому же маршруту. Через час или больше пройди отложенную проверку.
+4. Затем открой \`${shellPath('ru', 'trainers/eidetics/series')}\`, слова, длина 10 — по слову на точку, — и разложи ряд по тому же маршруту. Через час или больше пройди отложенную проверку.
 5. Сравни с историей из прошлого урока. Какой приём держался лучше именно у тебя?
 
 ## Что это даёт и чего не даёт
@@ -301,10 +302,10 @@ The same route can be filled many times. After a day or two the old images fade 
 
 Today: 25–30 minutes, plus the delayed check.
 
-1. Open \`/en/trenazhery/eidetika/dvorec/\` and write down your route: 10 places in order. The route is stored only in this browser.
+1. Open \`${shellPath('en', 'trainers/eidetics/palace')}\` and write down your route: 10 places in order. The route is stored only in this browser.
 2. Close your eyes and walk the route twice without looking at the list. If a place is hard to bring to mind, replace it with a more noticeable one.
 3. Start a palace walk: place the words at the places and walk the route. Do not hurry; speed does not matter yet.
-4. Then open \`/en/trenazhery/eidetika/ryad/\`, words, length 10 — one word per place — and lay the series out along the same route. An hour or more later, take the delayed check.
+4. Then open \`${shellPath('en', 'trainers/eidetics/series')}\`, words, length 10 — one word per place — and lay the series out along the same route. An hour or more later, take the delayed check.
 5. Compare with the story from the previous lesson. Which technique held better for you in particular?
 
 ## What this gives you, and what it does not
@@ -350,7 +351,7 @@ What it does not give you. It takes preparation: the route has to be set up and 
 
 1. Выучи таблицу: 10 минут. Выпиши её, закрой, восстанови по памяти, сверь. Повтори, пока не восстановишь без ошибок.
 2. Составь слова для десяти двузначных чисел — любых, например от 10 до 19. Запиши по одному слову на число и больше его не меняй: постоянный словарь работает быстрее, чем каждый раз новое слово.
-3. Открой \`/trenazhery/eidetika/ryad/\`, режим цифр, длина 10. Разбей ряд на пять пар, каждую переведи в слово, слова свяжи историей или положи на маршрут. Проверь сразу и через час или больше.
+3. Открой \`${shellPath('ru', 'trainers/eidetics/series')}\`, режим цифр, длина 10. Разбей ряд на пять пар, каждую переведи в слово, слова свяжи историей или положи на маршрут. Проверь сразу и через час или больше.
 4. Не беспокойся, если сначала выходит медленнее, чем просто повторять цифры. Код окупается позже, когда словарь пар уже готов.
 5. В следующие дни дополняй словарь по десять чисел за раз.
 
@@ -397,7 +398,7 @@ Today: 25–30 minutes, then 5 minutes a day for a few days.
 
 1. Learn the table: 10 minutes. Write it out, cover it, rebuild it from memory, compare. Repeat until you can rebuild it without mistakes.
 2. Make words for ten two-digit numbers — any ten, say 10 to 19. Write down one word per number and do not change it afterwards: a fixed dictionary works faster than a new word each time.
-3. Open \`/en/trenazhery/eidetika/ryad/\`, digit mode, length 10. Split the series into five pairs, turn each pair into a word, and link the words with a story or place them on your route. Check right away and again an hour or more later.
+3. Open \`${shellPath('en', 'trainers/eidetics/series')}\`, digit mode, length 10. Split the series into five pairs, turn each pair into a word, and link the words with a story or place them on your route. Check right away and again an hour or more later.
 4. Do not worry if at first this is slower than simply repeating the digits. The code pays off later, once your dictionary of pairs is ready.
 5. Over the following days, add ten numbers at a time to the dictionary.
 
@@ -538,7 +539,7 @@ What it does not give you. It does not work if the name went past you: attention
 
 Сегодня — 15 минут, дальше по две минуты в назначенные дни.
 
-1. Открой \`/trenazhery/eidetika/ryad/\`, слова, длина 15. Запомни ряд приёмом, который у тебя лучше сработал в прошлых уроках: историей или по маршруту. Пока ряд на экране, сфотографируй его или перепиши на листок и убери, не перечитывая: тренажёр ряд больше не покажет, а эталон понадобится для сверки. Проверь себя сразу.
+1. Открой \`${shellPath('ru', 'trainers/eidetics/series')}\`, слова, длина 15. Запомни ряд приёмом, который у тебя лучше сработал в прошлых уроках: историей или по маршруту. Пока ряд на экране, сфотографируй его или перепиши на листок и убери, не перечитывая: тренажёр ряд больше не покажет, а эталон понадобится для сверки. Проверь себя сразу.
 2. Через час или больше пройди отложенную проверку в тренажёре.
 3. Дальше повторяй по плану, без тренажёра: запиши ряд по памяти, потом сверь с эталоном из первого дня. Отметь дату и сколько вспомнил.
 4. Через неделю сравни три строки: замер «до» из первого урока, отложенную проверку сегодня и результат через неделю.
@@ -587,7 +588,7 @@ Each repetition takes a minute or two. Three or four such returns cost under ten
 
 Today: 15 minutes, then two minutes on the scheduled days.
 
-1. Open \`/en/trenazhery/eidetika/ryad/\`, words, length 15. Memorise the series with the technique that worked better for you in the earlier lessons: a story or a route. While the series is on screen, take a photo of it or copy it onto paper and put it away unread: the trainer will not show it again, and you will need this reference to check against. Check yourself right away.
+1. Open \`${shellPath('en', 'trainers/eidetics/series')}\`, words, length 15. Memorise the series with the technique that worked better for you in the earlier lessons: a story or a route. While the series is on screen, take a photo of it or copy it onto paper and put it away unread: the trainer will not show it again, and you will need this reference to check against. Check yourself right away.
 2. An hour or more later, take the delayed check in the trainer.
 3. After that, repeat on schedule without the trainer: write the series down from memory, then compare it with your reference from the first day. Note the date and how many you recalled.
 4. After a week, compare three lines: the "before" measurement from the first lesson, today's delayed check, and the result a week later.

@@ -1,10 +1,11 @@
 'use client'
 
+import { shellPath } from '../../lib/paths'
 import { useEffect, useMemo, useState } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 import { localToday, type IsoDate } from '../../lib/retreat-core/dates'
 import { decodeToolLink } from '../../lib/retreat-core/tool-link'
-import { CALC_PATH, localePath, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
+import { CALC_PATH, TIMELINE_PATH } from '../../lib/retreat-timeline/form'
 import { MENU_PATH, calcHashFromPassport, menuHashFromPassport, timelineHashFromPassport } from '../../lib/retreat-menu/form'
 import { PROGRAM_PATH, programHashFromPassport } from '../../lib/retreat-program/form'
 import { FORM_PATH, formHashFromPassport } from '../../lib/retreat-guest-form/form'
@@ -84,17 +85,17 @@ export function RetreatLanding({ locale }: { locale: Locale }) {
   const warningItems = checks.warnings.map((x, i) => <li key={i}>{issueText(x, locale)}</li>)
   return <div>
     <div className="bk-noprint"><PassportBar locale={locale} passport={p} links={[
-      { href: localePath('/instrumenty/buklet/', locale) + bookletHash(form), label: locale === 'ru' ? 'Буклет' : 'Booklet' },
-      { href: localePath(TIMELINE_PATH, locale) + timelineHashFromPassport(p), label: locale === 'ru' ? 'Таймлайн' : 'Timeline' },
-      { href: localePath(CALC_PATH, locale) + calcHashFromPassport(p), label: locale === 'ru' ? 'Калькулятор' : 'Calculator' },
-      { href: localePath(MENU_PATH, locale) + menuHashFromPassport(p), label: locale === 'ru' ? 'Меню' : 'Menu' },
-      { href: localePath(PROGRAM_PATH, locale) + programHashFromPassport(p), label: locale === 'ru' ? 'Программа' : 'Programme' },
-      { href: localePath(FORM_PATH, locale) + formHashFromPassport(p), label: locale === 'ru' ? 'Анкета' : 'Guest form' },
+      { href: shellPath(locale, '/tools/booklet/') + bookletHash(form), label: locale === 'ru' ? 'Буклет' : 'Booklet' },
+      { href: shellPath(locale, TIMELINE_PATH) + timelineHashFromPassport(p), label: locale === 'ru' ? 'Таймлайн' : 'Timeline' },
+      { href: shellPath(locale, CALC_PATH) + calcHashFromPassport(p), label: locale === 'ru' ? 'Калькулятор' : 'Calculator' },
+      { href: shellPath(locale, MENU_PATH) + menuHashFromPassport(p), label: locale === 'ru' ? 'Меню' : 'Menu' },
+      { href: shellPath(locale, PROGRAM_PATH) + programHashFromPassport(p), label: locale === 'ru' ? 'Программа' : 'Programme' },
+      { href: shellPath(locale, FORM_PATH) + formHashFromPassport(p), label: locale === 'ru' ? 'Анкета' : 'Guest form' },
     ]} />
       {notice && <p role={notice.alert ? 'alert' : 'status'} style={{ ...card, color: notice.alert ? 'var(--crit)' : GOLD }}>{notice.text}</p>}
     </div>
     <div className="bk-layout"><div className="bk-noprint"><ExtrasForm locale={locale} value={form.landing} onChange={setLanding} />
-      <p className="bk-hint" style={{ marginTop: '1rem' }}>{t.bookletNote} — <a href={localePath('/instrumenty/buklet/', locale) + bookletHash(form)}>{t.openBooklet}</a></p>
+      <p className="bk-hint" style={{ marginTop: '1rem' }}>{t.bookletNote} — <a href={shellPath(locale, '/tools/booklet/') + bookletHash(form)}>{t.openBooklet}</a></p>
       <div className="bk-row" style={{ marginTop: '1rem' }}><button type="button" style={button} onClick={copy}>{t.download}</button>
         <span className="bk-hint">{t.size(bytes)}</span></div>
       {checks.errors.length > 0 && <p className="bk-hint" style={{ color: 'var(--crit)' }}>{t.downloadBlocked}</p>}

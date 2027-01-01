@@ -1,3 +1,4 @@
+import { shellPath } from '../../lib/paths'
 import type { ReactNode } from 'react'
 import type { Locale } from '../../lib/dictionaries'
 
@@ -14,7 +15,7 @@ const UI = {
 /** Общая обёртка страницы одного тренажёра: воздух, mono-микролейбл, обратная ссылка. */
 export function TrainerPage({ locale, title, description, children }: Props) {
   const t = UI[locale]
-  const base = locale === 'en' ? '/en/trenazhery/' : '/trenazhery/'
+  const base = shellPath(locale, 'trainers')
 
   return (
     <main style={{ background: 'var(--bg-primary)', color: 'var(--text-body)', minHeight: '100vh' }}>
