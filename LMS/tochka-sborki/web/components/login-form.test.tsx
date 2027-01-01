@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { COURSE } from '@/lib/course'
 import { LoginForm } from './login-form'
 import { buildLoginBody } from '@/lib/login-flow'
 import { BASE_PATH } from '@/lib/base-path'
@@ -64,10 +63,5 @@ it.each(['ru', 'en'] as const)('shows the sign-in methods for the active course 
   const html = renderToStaticMarkup(<ThemeProvider><LiteProvider><LoginForm locale={locale} /></LiteProvider></ThemeProvider>)
   expect(html).toContain('type="email"')
   expect(html).toContain('type="submit"')
-  const key: string = COURSE.progressKey
-  if (key === 'tochka-sborki') {
-    expect(html).toContain('href="/api/auth/oauth/google/start"')
-  } else {
-    expect(html).not.toContain('/api/auth/oauth/google/start')
-  }
+  expect(html).toContain('href="/api/auth/oauth/google/start"')
 })

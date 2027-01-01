@@ -21,7 +21,7 @@ export const COURSE = {
   lessonViews: { summaryDefault: 'paraphrase' as 'paraphrase' | 'verbatim' },
   pedagogy: { pretest: false, thinkFirst: false, fadeByChecks: false },
   features: {
-    googleSignIn: false,
+    googleSignIn: true,
     rpg: false,
     certificate: false,
     graduateRetro: false,
