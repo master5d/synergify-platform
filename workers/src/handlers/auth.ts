@@ -27,7 +27,7 @@ function buildSource(body: { utm_source?: string; utm_medium?: string; utm_campa
   return parts.length > 0 ? parts.join('/') : 'direct'
 }
 
-// Письмо magic-link на языке юзера (users.language). RU — дефолт; EN только для language === 'en'.
+// Язык страницы входа, для старых клиентов — users.language. RU — дефолт; EN только для language === 'en'.
 // Имя курса — из LMS/registry.json по сайту, с которого просили вход (intake LMS#16): студент «Тишины»
 // больше не получает письмо «войти в курс «Точка Сборки»».
 function buildMagicLinkEmail(lang: string, verifyUrl: string, courseName: { ru: string; en: string }): { subject: string; text: string; html: string } {
@@ -37,7 +37,7 @@ function buildMagicLinkEmail(lang: string, verifyUrl: string, courseName: { ru: 
       text: `Hi!\n\nYour sign-in link for the "${courseName.en}" course (valid for 15 minutes):\n${verifyUrl}\n\nIf you didn't request this, just ignore this email.`,
       html: `<p>Hi!</p>
 <p>Your sign-in link for the "${courseName.en}" course (valid for 15 minutes):</p>
-<p><a href="${verifyUrl}">Sign in to the course</a></p>
+<p><a href="${verifyUrl.replaceAll('&', '&amp;')}">Sign in to the course</a></p>
 <p>If you didn't request this, just ignore this email.</p>`,
     }
   }
@@ -46,7 +46,7 @@ function buildMagicLinkEmail(lang: string, verifyUrl: string, courseName: { ru: 
     text: `Здравствуйте!\n\nВаша ссылка для входа в курс «${courseName.ru}» (действует 15 минут):\n${verifyUrl}\n\nЕсли вы не запрашивали вход — просто проигнорируйте это письмо.`,
     html: `<p>Здравствуйте!</p>
 <p>Ваша ссылка для входа в курс «${courseName.ru}» (действует 15 минут):</p>
-<p><a href="${verifyUrl}">Войти в курс</a></p>
+<p><a href="${verifyUrl.replaceAll('&', '&amp;')}">Войти в курс</a></p>
 <p>Если вы не запрашивали вход — просто проигнорируйте это письмо.</p>`,
   }
 }
@@ -69,7 +69,7 @@ async function recordMagicLinkSend(
 }
 
 export async function handleSendLink(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  let body: { email?: string; telegram_handle?: string; utm_source?: string; utm_medium?: string; utm_campaign?: string; return_to?: string }
+  let body: { email?: string; telegram_handle?: string; utm_source?: string; utm_medium?: string; utm_campaign?: string; return_to?: string; locale?: unknown }
   try { body = await request.json() } catch { return Response.json({ error: 'Invalid JSON' }, { status: 400 }) }
 
   const email = body.email?.trim().toLowerCase() ?? ''
@@ -105,8 +105,9 @@ export async function handleSendLink(request: Request, env: Env, ctx: ExecutionC
   // Ссылка ведёт на сайт курса, с которого просили вход (вариант A, intake LMS#16): только адрес курса
   // из LMS/registry.json, иначе Точка Сборки. Раньше — всегда ai.synergify.com, и вход из академии не работал.
   const { base, course } = resolveReturnBase(body.return_to)
-  const verifyUrl = `${base}/auth/verify?token=${token}`
-  const mail = buildMagicLinkEmail(lang, verifyUrl, course.name)
+  const locale = body.locale === 'en' || body.locale === 'ru' ? body.locale : null
+  const verifyUrl = `${base}/auth/verify?token=${token}` + (locale ? `&locale=${locale}` : '')
+  const mail = buildMagicLinkEmail(locale ?? lang, verifyUrl, course.name)
 
   // Транзакционное письмо: plain-text + минимальный HTML, одна ссылка, без маркетинговых стилей —
   // чтобы Gmail клал его в Inbox/Primary, а не в Promotions.
@@ -137,7 +138,7 @@ export async function handleSendLink(request: Request, env: Env, ctx: ExecutionC
         .catch(e => console.error('listmonk contact add failed', e))
     )
     ctx.waitUntil(
-      sendWelcomeEmail(env, { email, lang, verifyUrl })
+      sendWelcomeEmail(env, { email, lang: locale ?? lang, verifyUrl, courseSlug: course.slug })
         .catch(e => console.error('welcome email failed', e))
     )
   }

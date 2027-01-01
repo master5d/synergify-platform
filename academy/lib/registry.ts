@@ -18,8 +18,18 @@ export function getAcademy(): AcademyInfo {
   return registry.academy
 }
 
+function isEmbedded(url: string, academyUrl: string | null): boolean {
+  return !!academyUrl && url.startsWith(`${academyUrl.replace(/\/+$/, '')}/`)
+}
+
+export function liveEmbeddedCourseUrls(): Bi[] {
+  return registry.courses
+    .filter(({ status, url }) => status === 'live' && isEmbedded(url, registry.academy.url))
+    .map(({ slug }) => courseUrlPair(slug))
+}
+
 export function localizedCourseUrl(url: string, locale: Locale, academyUrl: string | null): string {
-  if (!academyUrl || !url.startsWith(`${academyUrl.replace(/\/+$/, '')}/`)) return url
+  if (!isEmbedded(url, academyUrl)) return url
   const base = url.replace(/\/+$/, '')
   return locale === 'en' ? `${base}/en/` : `${base}/`
 }

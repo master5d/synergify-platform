@@ -8,6 +8,8 @@ on:
       - 'LMS/tochka-sborki/web/**'
       - 'LMS/registry.json'
       - 'LMS/care.json'
+      - 'LMS/circle.json'
+      - 'LMS/masters.json'
       - 'academy/**'
       - 'workers/**'
       - 'synergify/**'

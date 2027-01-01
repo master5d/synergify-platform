@@ -38,6 +38,20 @@ function sendLink(host: string, body: Record<string, unknown>) {
 const magicMail = () => sesMock.mock.calls.map(([, msg]) => msg).find((m) => m.subject === 'Ваша ссылка для входа')!
 
 describe('magic link returns to the course site it was requested from', () => {
+  it.each(['en', 'ru', 'en&redirect=bad', null, undefined])('carries only a supported locale (%s)', async locale => {
+    const req = sendLink('synergify.com', { email: 'a@example.com', return_to: 'https://synergify.com/silence', locale })
+    expect((await handleSendLink(req, makeEnv(), ctx)).status).toBe(200)
+    const [, mail] = sesMock.mock.calls[0]
+    expect(mail.subject).toBe(locale === 'en' ? 'Your sign-in link' : 'Ваша ссылка для входа')
+    const url = mail.text!.match(/https:\/\/\S+/)![0]
+    const link = new URL(url)
+    expect(link.origin + link.pathname).toBe('https://synergify.com/silence/auth/verify')
+    expect(link.searchParams.get('token')).toBeTruthy()
+    link.searchParams.delete('token')
+    expect(link.search).toBe(locale === 'en' || locale === 'ru' ? '?locale=' + locale : '')
+    expect(mail.html).toContain('href="' + url.replaceAll('&', '&amp;') + '"')
+  })
+
   it('a request from «Тишина» links to the academy and names that course', async () => {
     const res = await handleSendLink(sendLink('synergify.com', { email: 'a@example.com', return_to: 'https://synergify.com/silence' }), makeEnv(), ctx)
     expect(res.status).toBe(200)

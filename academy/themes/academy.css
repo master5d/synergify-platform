@@ -347,8 +347,9 @@
 .tool-shelf ul { margin-bottom: 2rem; }
 
 @media (min-width: 1280px) {
-  .academy-home:lang(en) .home-path > li:last-child .home-pair {
-    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
+  .academy-home:lang(en) .home-path .home-pair {
+    grid-template-columns: 50% minmax(0, 1fr);
+    column-gap: 3.5%;
   }
 }
 @media (min-width: 900px) {

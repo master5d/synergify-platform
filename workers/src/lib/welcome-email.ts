@@ -57,7 +57,7 @@ author of the Tochka Sborki course`
 <p><strong>Two steps to start:</strong></p>
 <ol>
 <li><a href="${intake}">Take the intake quest</a> — 10 minutes. The course tailors itself to your niche and goal.</li>
-<li><a href="${magic}">Open module 1 and set up your tools</a> — one button signs you in, no password.</li>
+<li><a href="${magic.replaceAll('&', '&amp;')}">Open module 1 and set up your tools</a> — one button signs you in, no password.</li>
 </ol>
 <p>If you want one quick win right now: <a href="${cheatsheet}">the cheatsheet</a> — the moves that actually work, on one page.</p>
 <p style="color:#555"><strong>What you won't get here:</strong> no spam, no fluff, no "buy before it's gone" pressure. The course is free and stays free. If it's not for you, unsubscribe with the "Unsubscribe" button in your mail client.</p>
@@ -99,7 +99,7 @@ author of the Tochka Sborki course`
 <p><strong>Два шага, чтобы начать:</strong></p>
 <ol>
 <li><a href="${intake}">Пройдите intake-квест</a> — 10 минут. Курс подстроится под вашу нишу и цель.</li>
-<li><a href="${magic}">Откройте первый модуль и поставьте инструменты</a> — одна кнопка, вы внутри, без пароля.</li>
+<li><a href="${magic.replaceAll('&', '&amp;')}">Откройте первый модуль и поставьте инструменты</a> — одна кнопка, вы внутри, без пароля.</li>
 </ol>
 <p>На случай «с чего ухватиться прямо сейчас»: <a href="${cheatsheet}">шпаргалка</a> — самые рабочие приёмы на одной странице.</p>
 <p style="color:#555"><strong>Чего тут НЕ будет:</strong> ни спама, ни воды, ни дожимающих писем «успей купить». Курс бесплатный и останется бесплатным. Если что-то не зайдёт — отписаться можно кнопкой «Unsubscribe» в вашей почте.</p>
@@ -111,9 +111,9 @@ author of the Tochka Sborki course`
 // Best-effort welcome send (mirrors owner-notify.ts / purchase-email.ts). Never throws; returns whether it sent.
 export async function sendWelcomeEmail(
   env: Env,
-  p: { email: string; lang: string; verifyUrl: string },
+  p: { email: string; lang: string; verifyUrl: string; courseSlug: string },
 ): Promise<boolean> {
-  if (!strip(env.SES_ACCESS_KEY_ID)) return false
+  if (p.courseSlug !== 'tochka-sborki' || !strip(env.SES_ACCESS_KEY_ID)) return false
   const mail = buildWelcomeEmail(p.lang, { verifyUrl: p.verifyUrl, ownerEmail: strip(env.OWNER_EMAIL) })
   const res = await sendEmailSES(env, {
     from: 'Точка Сборки <noreply@synergify.com>',

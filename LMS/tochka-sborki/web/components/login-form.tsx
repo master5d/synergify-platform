@@ -6,7 +6,7 @@ import { getDictionary, type Locale } from '@/lib/dictionaries'
 import { COURSE } from '@/lib/course'
 import { BASE_PATH } from '@/lib/base-path'
 import { sanitizeInternalPath } from '@/lib/safe-redirect'
-import { sendLoginLink } from '@/lib/login-flow'
+import { buildLoginBody, sendLoginLink } from '@/lib/login-flow'
 
 const inputStyle = {
   padding: '0.875rem',
@@ -81,25 +81,12 @@ export function LoginForm({ locale }: Props) {
     setOauthHref(`/api/auth/oauth/google/start${qs ? `?${qs}` : ''}`)
   }, [])
 
-  function buildBody(currentEmail: string, currentTelegram: string): Record<string, string> {
-    // return_to — адрес сайта ЭТОГО курса: ссылка из письма приведёт сюда же (воркер сверяет с LMS/registry.json).
-    const body: Record<string, string> = { email: currentEmail, return_to: `${window.location.origin}${BASE_PATH}` }
-    if (currentTelegram.trim()) body.telegram_handle = currentTelegram.trim()
-    const params = new URLSearchParams(window.location.search)
-    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign'] as const
-    for (const key of utmKeys) {
-      const val = params.get(key)
-      if (val) body[key] = val
-    }
-    return body
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (status === 'loading') return
     setStatus('loading')
     setErrorMsg('')
-    const result = await sendLoginLink(fetch, buildBody(email, telegram), t)
+    const result = await sendLoginLink(fetch, buildLoginBody(email, telegram, locale, window.location), t)
     if (result.ok) {
       if (redirect) sessionStorage.setItem('login_redirect', redirect)
       sessionStorage.setItem('login_locale', locale)
@@ -114,7 +101,7 @@ export function LoginForm({ locale }: Props) {
     if (resending) return
     setResending(true)
     setResendError('')
-    const result = await sendLoginLink(fetch, buildBody(email, telegram), t)
+    const result = await sendLoginLink(fetch, buildLoginBody(email, telegram, locale, window.location), t)
     if (!result.ok) setResendError(result.message)
     setResending(false)
   }

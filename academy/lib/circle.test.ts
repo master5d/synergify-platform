@@ -21,8 +21,11 @@ it('a future circle is shown in the time zone of the visitor', () => {
   expect(circleDate(circle, 'ru', now, 'Asia/Tokyo')).toMatch(/1 января 2030.*10:30/)
 })
 
-it('keeps the start time until the circle ends', () => {
+it('switches to the letter exactly at the start', () => {
   const circle = { startsAt: '2029-12-31T23:30Z', durationMinutes: 60 }
-  expect(circleDate(circle, 'en', now, 'UTC')).toContain('11:30')
+  const start = Date.parse(circle.startsAt)
+  expect(circleDate(circle, 'en', start - 1, 'UTC')).toContain('11:30')
+  expect(circleDate(circle, 'en', start, 'UTC')).toBe('The date comes by letter.')
+  expect(circleDate(circle, 'ru', now, 'UTC')).toBe('Дата придёт письмом.')
   expect(circleDate(circle, 'en', now + 30 * 60_000, 'UTC')).toBe('The date comes by letter.')
 })

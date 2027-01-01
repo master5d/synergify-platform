@@ -8,7 +8,9 @@
 - [ ] Подготовить home Worker: отдельные маршруты `/api/subscribe`, `/api/circle`, `/bimi-logo.svg`, сохранив прежнюю главную до переключения.
 - [ ] Подготовить два отдельных списка Circle по языкам, добавить новый Google OAuth callback академии в Google Console и домен synergify.com в существующий Pages-проект; до callback — вход по письму.
 - [ ] Выложить новую сборку на preview того же Pages-проекта и проверить её без изменения production.
-- [ ] Cutover одним проходом: merge в main, добавить platform API маршрут `synergify.com/api/*`, затем убрать общий маршрут home Worker `synergify.com/*`. Откат: прежние маршруты Worker, прежний Pages deployment и прежний platform Worker.
+- [ ] При переключении слить ветку в main и добавить маршрут platform API `synergify.com/api/*`.
+- [ ] В том же проходе отдельным коммитом удалить общий маршрут `synergify.com/*` из `synergify/wrangler.toml`, сохранив узкие маршруты. Проверить маршруты после автодеплоя. Если снять общий маршрут только в панели, следующий деплой вернёт старую главную. Для отката вернуть прежние маршруты Worker, прежний Pages deployment и прежний platform Worker.
+- [ ] Загрузить в Listmonk обе версии `ts-finish-2` и сверить опубликованные письма с `workers/email-templates/ts-finish-2-ru.html` и `workers/email-templates/ts-finish-2-en.html`.
 - [ ] Проверить production: все страницы sitemap, вход по письму, прогресс, форму круга, форму мастеров, форму подписки на mamaev.coach и почтовый логотип.
 - [ ] Обновить ссылки в других проектах; только после этого отключить старый домен академии, его API route и DNS без redirect.
 - [ ] Назначить первую дату, время и часовой пояс круга в `LMS/circle.json`; до назначения и при прошедшей дате дата приходит письмом.

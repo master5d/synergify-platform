@@ -59,7 +59,7 @@ it('the sitemap lists every public page once in both languages', () => {
     const suffix = name ? `${name}/` : ''
     return { en: `${site}/${suffix}`, ru: `${site}/ru/${suffix}` }
   })
-  const courses = ['retreat', 'one-to-one'].map((name) => ({
+  const courses = ['silence', 'retreat', 'one-to-one'].map((name) => ({
     en: `${site}/${name}/en/`, ru: `${site}/${name}/`,
   }))
   const entries = [...shell, ...courses].flatMap(({ en, ru }) =>

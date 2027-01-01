@@ -3,7 +3,22 @@
 // jsdom/testing-library, тесты компонентов рендерят только статику
 // (react-dom/server), а сетевые сценарии (reject/коды ответа) проверяются на этой
 // чистой функции с подставным fetch.
-import type { Dictionary } from './dictionaries'
+import type { Dictionary, Locale } from './dictionaries'
+import { BASE_PATH } from './base-path'
+
+// The worker matches return_to against the registry. Locale travels separately.
+export function buildLoginBody(
+  email: string, telegram: string, locale: Locale, location: Pick<Location, 'origin' | 'search'>,
+): Record<string, string> {
+  const body: Record<string, string> = { email, locale, return_to: location.origin + BASE_PATH }
+  if (telegram.trim()) body.telegram_handle = telegram.trim()
+  const params = new URLSearchParams(location.search)
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+    const value = params.get(key)
+    if (value) body[key] = value
+  }
+  return body
+}
 
 export interface SendLinkErrorBody {
   error?: string

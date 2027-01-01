@@ -22,6 +22,7 @@ export function SchulteTable({ locale }: { locale: Locale }) {
   const startAt = useRef(0)
   const tick = useRef<ReturnType<typeof setInterval> | null>(null)
 
+  const gap = 4
   const size = state.size
   const grid = useMemo(() => generateGrid(seed, size), [seed, size])
   const total = size * size
@@ -74,14 +75,15 @@ export function SchulteTable({ locale }: { locale: Locale }) {
       </div>
 
       {/* grid with center fixation dot */}
-      <div style={{ position: 'relative', margin: '0 auto', width: 'fit-content' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${size}, 1fr)`, gap: 4 }}>
+      <div style={{ position: 'relative', margin: '0 auto', maxWidth: `calc(${size * 3}rem + ${(size - 1) * gap}px)` }}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, gap }}>
           {grid.map((v) => {
             const done = v < target
             return (
               <button key={v} onClick={() => click(v)} disabled={!running || done}
                 style={{
-                  width: '3rem', height: '3rem', fontFamily: 'var(--font-mono)', fontSize: '1.1rem',
+                  width: '100%', aspectRatio: '1', minWidth: 0, padding: 0, boxSizing: 'border-box',
+                  fontFamily: 'var(--font-mono)', fontSize: '1.1rem',
                   border: '1px solid var(--border-color)', borderRadius: 6, cursor: running && !done ? 'pointer' : 'default',
                   background: done ? 'var(--bg-primary)' : 'var(--bg-surface)',
                   color: done ? 'var(--text-secondary)' : 'var(--text-primary)', opacity: done ? 0.4 : 1,

@@ -1,6 +1,8 @@
 import { existsSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
+import Care from '../../app/care/page'
+import RussianCare from '../../app/ru/care/page'
 import sitemap from '../../app/sitemap'
 
 async function renderMasters() {
@@ -80,4 +82,22 @@ it('six deals are listed in both languages', async () => {
   )
   expect(deals(en)).toEqual(['Full campus', 'Payment per guest', 'Buyout', 'Free place for the leader', 'Package with meals', 'Expedition'])
   expect(deals(ru)).toEqual(['Полный кампус', 'Оплата за гостя', 'Выкуп', 'Бесплатное место', 'Пакет с питанием', 'Экспедиция'])
+})
+
+it('keeps care and lead fields disabled until hydration in both languages', async () => {
+  const masters = await renderMasters()
+  for (const [lead, care, message] of [
+    [masters.en, renderToStaticMarkup(<Care />), 'This form needs JavaScript.'],
+    [masters.ru, renderToStaticMarkup(<RussianCare />), 'Для этой формы нужен JavaScript.'],
+  ]) {
+    for (const page of [lead, care]) {
+      const form = page.match(/<form\b.*?<\/form>/)?.[0] ?? ''
+      expect(form).toContain(`<noscript>${message}</noscript>`)
+      expect(form).toMatch(/<form[^>]*method="post"/i)
+      const group = form.match(/<fieldset[^>]* disabled[^>]*>(.*?)<\/fieldset>/)?.[1] ?? ''
+      expect(group).toContain('name="message"')
+      expect(group).toContain('name="email"')
+      expect(group).toContain('type="submit"')
+    }
+  }
 })

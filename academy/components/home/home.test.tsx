@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { expect, it, vi } from 'vitest'
 import Home from '../../app/page'
 import RussianHome from '../../app/ru/page'
 import Masters from '../../app/masters/page'
@@ -8,6 +9,25 @@ import Tools from '../../app/tools/page'
 import RussianTools from '../../app/ru/tools/page'
 import { getDictionary } from '../../lib/dictionaries'
 import { TOOL_ROUTES } from '../../lib/paths'
+
+vi.mock('../../../LMS/masters.json', () => ({
+  default: [
+    {
+      name: { en: 'Alexander', ru: 'Александр' },
+      craft: { en: 'Attention practice, one-to-one work, tools', ru: 'Практика внимания, работа один на один, инструменты' },
+    },
+    { name: null, craft: { en: 'Astrology', ru: 'Астрология' } },
+    { name: null, craft: { en: 'Shamanic traditions', ru: 'Шаманские традиции' } },
+    { name: null, craft: { en: 'Energy and healing', ru: 'Энергия и исцеление' } },
+  ],
+}))
+
+it('publishes changes to the circle and roster', () => {
+  const workflow = readFileSync('../.github/workflows/deploy.yml', 'utf8')
+  const paths = workflow.split('    paths:')[1].split(/\n\S/)[0]
+  expect(paths).toContain("'LMS/circle.json'")
+  expect(paths).toContain("'LMS/masters.json'")
+})
 
 const en = renderToStaticMarkup(<Home />)
 const ru = renderToStaticMarkup(<RussianHome />)
@@ -83,10 +103,10 @@ it('the home holds the approved texts in both languages', () => {
     'Час по видео, раз в две недели, на английском. Мастер открывает круг, каждый говорит по разу, потом общий разговор. Можно просто слушать с выключенной камерой.',
     'Дата придёт письмом.',
     'Пишем только о круге.',
-    'восемь шагов практики внимания, честно про пользу и риск.',
-    'для тех, кто ведёт ретриты, и тех, кто их принимает.',
-    'для тех, кто работает с людьми и хочет собрать первую малую группу.',
-    'память, внимание, скорочтение. Без входа.',
+    'Восемь шагов практики внимания, честно про пользу и риск.',
+    'Для тех, кто ведёт ретриты, и тех, кто их принимает.',
+    'Для тех, кто работает с людьми и хочет собрать первую малую группу.',
+    'Память, внимание, скорочтение. Без входа.',
     'Другие инструменты',
     'Мастера академии',
     'Над кругом никто не стоит. Каждый мастер держит своё ремесло и передаёт его дальше.',

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { circleDate, circleEndsAt, nextCircle } from '../../lib/circle'
+import { circleDate, circleStartsAt, nextCircle } from '../../lib/circle'
 import { getDictionary, type Locale } from '../../lib/dictionaries'
 
 // Start with the same undated markup on the server and during hydration.
@@ -37,6 +37,6 @@ export function Today({ locale }: { locale: Locale }) {
 }
 
 export function CircleDate({ locale }: { locale: Locale }) {
-  const now = useVisitorTime(circleEndsAt(nextCircle))
+  const now = useVisitorTime(circleStartsAt(nextCircle))
   return now === null ? getDictionary(locale).academy.circle.noDate : circleDate(nextCircle, locale, now)
 }

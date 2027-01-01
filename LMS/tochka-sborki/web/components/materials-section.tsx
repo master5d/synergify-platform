@@ -5,6 +5,14 @@ import { assetPath } from '@/lib/base-path'
 
 const ICON: Record<MaterialKind, string> = { template: '📄', link: '🔗', tool: '🛠' }
 
+// Install scripts are links too. Only page routes have a translated version.
+function pageHref(href: string, locale: Locale) {
+  const path = href.split(/[?#]/, 1)[0]
+  if (locale !== 'en' || !path.startsWith('/') || path.startsWith('//') ||
+      /^\/en(?:\/|$)/.test(path) || /\.[^/]+$/.test(path)) return href
+  return '/en' + href
+}
+
 // Generic Course Materials renderer — driven by a MaterialGroup[] manifest, reusable by any course.
 export function MaterialsSection({ groups, locale }: { groups: MaterialGroup[]; locale: Locale }) {
   const heading = locale === 'en' ? 'Course Materials' : 'Материалы курса'
@@ -42,7 +50,7 @@ export function MaterialsSection({ groups, locale }: { groups: MaterialGroup[]; 
                   ) : it.kind === 'template' ? (
                     <a href={assetPath(href)} download style={style}>{row}</a>
                   ) : (
-                    <Link href={href} style={style}>{row}</Link>
+                    <Link href={pageHref(href, locale)} style={style}>{row}</Link>
                   )}
                 </li>
               )

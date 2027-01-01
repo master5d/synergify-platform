@@ -2,12 +2,22 @@ import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { COURSE } from '@/lib/course'
 import { LoginForm } from './login-form'
+import { buildLoginBody } from '@/lib/login-flow'
+import { BASE_PATH } from '@/lib/base-path'
 // Шапка (Nav → SettingsMenu) читает useTheme()/useLite(): в приложении провайдеры даёт
 // app/layout.tsx (ThemeProvider → LiteProvider), в тесте — те же, явно.
 import { ThemeProvider } from './theme-provider'
 import { LiteProvider } from './lite-provider'
 
 describe('LoginForm', () => {
+  it.each(['en', 'ru'] as const)('sends the locale separately from the registry base (%s)', locale => {
+    const location = { origin: 'https://synergify.com', search: '?utm_source=test&locale=bad' }
+    expect(buildLoginBody('a@example.com', ' name ', locale, location)).toEqual({
+      email: 'a@example.com', telegram_handle: 'name', utm_source: 'test', locale,
+      return_to: location.origin + BASE_PATH,
+    })
+  })
+
   it('email and telegram fields are wired to real <label htmlFor>, with id/name/autoComplete', () => {
     const html = renderToStaticMarkup(<ThemeProvider><LiteProvider><LoginForm locale="ru" /></LiteProvider></ThemeProvider>)
 

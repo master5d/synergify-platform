@@ -59,7 +59,7 @@ const env = {
   SES_SECRET_ACCESS_KEY: 'secret',
   OWNER_EMAIL: 'owner@example.com',
 } as Env
-const p = { email: 'b@e.com', lang: 'ru', verifyUrl: 'https://ai.synergify.com/auth/verify?token=T' }
+const p = { courseSlug: 'tochka-sborki', email: 'b@e.com', lang: 'ru', verifyUrl: 'https://ai.synergify.com/auth/verify?token=T' }
 
 describe('sendWelcomeEmail', () => {
   it('sends via SES with the welcome subject and List-Unsubscribe header, returns true', async () => {

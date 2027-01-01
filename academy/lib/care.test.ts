@@ -14,6 +14,8 @@ describe('care desk (служба заботы школы)', () => {
     expect(getCare('ru').promises.join(' ')).toContain(c.responseTime.ru)
     expect(getCare('en').promises.join(' ')).toContain(c.responseTime.en)
     expect(getCare('ru').form.success).toContain(c.responseTime.ru)
+    expect(getCare('ru').form.success).toBe(`Сообщение принято. Ответим ${c.responseTime.ru}.`)
+    expect(getCare('en').form.success).toBe(`We received your message. We will reply ${c.responseTime.en}.`)
   })
 
   it('has its own route in both locales', () => {

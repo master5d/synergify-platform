@@ -183,6 +183,29 @@ function makeCollectingCtx() {
 }
 
 describe('welcome email trigger', () => {
+  beforeEach(() => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'))
+    return () => { vi.restoreAllMocks() }
+  })
+
+  it.each(['/silence', '/retreat', '/one-to-one'])('only sends the sign-in link to a new student of %s', async path => {
+    const { ctx, settle } = makeCollectingCtx()
+    const req = sendLinkReq({ email: 'new@example.com', return_to: 'https://synergify.com' + path })
+    expect((await handleSendLink(req, makeEnv(), ctx)).status).toBe(200)
+    await settle()
+    expect(sesMock.mock.calls.map(([, msg]) => msg.subject)).toEqual(['Ваша ссылка для входа'])
+  })
+
+  it('welcomes a new student signing in from Tochka Sborki', async () => {
+    const { ctx, settle } = makeCollectingCtx()
+    const req = sendLinkReq({ email: 'new@example.com', return_to: 'https://ai.synergify.com' })
+    expect((await handleSendLink(req, makeEnv(), ctx)).status).toBe(200)
+    await settle()
+    expect(sesMock.mock.calls.map(([, msg]) => msg.subject)).toEqual([
+      'Ваша ссылка для входа', 'Добро пожаловать в Точку Сборки',
+    ])
+  })
+
   it('sends BOTH magic-link and welcome emails for a NEW user', async () => {
     const { ctx, settle } = makeCollectingCtx()
     const res = await handleSendLink(sendLinkReq({ email: 'new@example.com' }), makeEnv({ existing: false }), ctx)
