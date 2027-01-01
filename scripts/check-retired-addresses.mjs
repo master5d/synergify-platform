@@ -18,8 +18,9 @@ const retiredNames = 'praktika|retrit|odin-na-odin|trenazhery|instrumenty|pravil
 const slash = String.raw`(?:\\?/|%2f)`
 const segmentEnd = String.raw`(?=$|${slash}|[\s?#"'\`<>),;\]}]|%(?:23|3f))`
 const linkStart = String.raw`(?:\b(?:href|src|path|url)["']?\s*[:=]\s*\{?\s*["'\`]|\]\()`
+const markdownReferenceStart = String.raw`^[ \t]{0,3}\[(?:\\.|[^\]\\])+\]:[ \t]*<?`
 const retiredPath = new RegExp(
-  String.raw`(?:(?:${slash}|${linkStart})(?:${retiredNames})${segmentEnd}|(?:^|[\s("'\`=])(?:${retiredNames})(?=${slash}))`,
+  String.raw`(?:(?:${slash}|${linkStart}|${markdownReferenceStart})(?:${retiredNames})${segmentEnd}|(?:^|[\s("'\`=])(?:${retiredNames})(?=${slash}))`,
   'i',
 )
 

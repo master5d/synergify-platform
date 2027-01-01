@@ -88,15 +88,19 @@ export interface ResolvedCourse {
   status: CourseStatus
 }
 
-/** Localized course list (registry order preserved) — what the catalog/switcher renders. */
-export function resolveCourses(locale: Locale, r: AcademyRegistry = REGISTRY): ResolvedCourse[] {
-  return r.courses.map((c) => ({
+function resolveCourse(c: CourseEntry, locale: Locale): ResolvedCourse {
+  return {
     slug: c.slug,
     name: c.name[locale],
     tagline: c.tagline[locale],
-    url: c.url,
+    url: locale === 'en' ? `${c.url}/en/` : `${c.url}/`,
     status: c.status,
-  }))
+  }
+}
+
+/** Localized course list (registry order preserved) — what the catalog renders. */
+export function resolveCourses(locale: Locale, r: AcademyRegistry = REGISTRY): ResolvedCourse[] {
+  return r.courses.map((c) => resolveCourse(c, locale))
 }
 
 /** Live courses of the academy other than this app (self identified by url === selfUrl).
@@ -106,7 +110,7 @@ export function resolveOtherCourses(
   selfUrl: string,
   r: AcademyRegistry = REGISTRY,
 ): ResolvedCourse[] {
-  return resolveCourses(locale, r).filter(
-    (c) => c.status === 'live' && c.url !== selfUrl,
-  )
+  return r.courses
+    .filter((c) => c.status === 'live' && c.url !== selfUrl)
+    .map((c) => resolveCourse(c, locale))
 }

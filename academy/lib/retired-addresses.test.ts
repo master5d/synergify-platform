@@ -41,6 +41,9 @@ describe('retired addresses', () => {
         '[Bare](pravila)',
         '[Encoded](/login/?return_to=%2Fodin-na-odin%2F)',
         '[Current](/retreat/)',
+        '[rules]: pravila',
+        '[tools]: <instrumenty> "Tools"',
+        '[current-rules]: rules',
         '',
       ].join('\n'))
       const result = runGuard(tree)
@@ -49,8 +52,11 @@ describe('retired addresses', () => {
       expect(result.stderr).toContain('lesson.mdx:3')
       expect(result.stderr).toContain('lesson.mdx:4')
       expect(result.stderr).toContain('lesson.mdx:5')
+      expect(result.stderr).toContain('lesson.mdx:7')
+      expect(result.stderr).toContain('lesson.mdx:8')
       expect(result.stderr).not.toContain('lesson.mdx:1')
       expect(result.stderr).not.toContain('lesson.mdx:6')
+      expect(result.stderr).not.toContain('lesson.mdx:9')
     })
   })
 

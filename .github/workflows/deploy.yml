@@ -19,8 +19,20 @@ env:
   CF_ACCOUNT: '252b28b0ef2e1866c532e2622060c809'
 
 jobs:
+  check-retired-addresses:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node scripts/check-retired-addresses.mjs
+
   # ── ai.synergify.com (course) ──────────────────────────────
   deploy-web:
+    needs: check-retired-addresses
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -53,6 +65,7 @@ jobs:
 
   # ── master5d.github.io/ts-gitbook (зеркало для чтения, spec 2026-10-11) ──
   deploy-mirror:
+    needs: check-retired-addresses
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-mirror
@@ -105,6 +118,7 @@ jobs:
 
   # ── база знаний в Notion (spec 2026-11-01) — отдельная задача: падение не трогает сайт и зеркало ──
   deploy-notion:
+    needs: check-retired-addresses
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -183,6 +197,7 @@ jobs:
 
   # ── synergify.com (Starseed Academy) ─────────────────────
   deploy-academy:
+    needs: check-retired-addresses
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -260,7 +275,7 @@ jobs:
     uses: ./.github/workflows/test-workers.yml
 
   deploy-workers:
-    needs: test-workers
+    needs: [check-retired-addresses, test-workers]
     runs-on: ubuntu-latest
     permissions:
       contents: read

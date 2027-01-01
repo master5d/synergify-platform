@@ -130,7 +130,7 @@ describe('resolveCourses', () => {
       slug: 'tochka-sborki',
       name: 'Точка Сборки',
       tagline: 'курс по vibe-кодингу',
-      url: 'https://ai.synergify.com',
+      url: 'https://ai.synergify.com/',
       status: 'live',
     })
   })
@@ -164,6 +164,24 @@ describe('COURSE ↔ registry drift-guard', () => {
 })
 
 describe('resolveOtherCourses', () => {
+  it('returns the final address of every course in both languages', () => {
+    const addresses = (locale: 'ru' | 'en') =>
+      Object.fromEntries(resolveOtherCourses(locale, '').map(({ slug, url }) => [slug, url]))
+
+    expect(addresses('ru')).toEqual({
+      'tochka-sborki': 'https://ai.synergify.com/',
+      'living-practice': 'https://synergify.com/silence/',
+      retreat: 'https://synergify.com/retreat/',
+      'one-to-one': 'https://synergify.com/one-to-one/',
+    })
+    expect(addresses('en')).toEqual({
+      'tochka-sborki': 'https://ai.synergify.com/en/',
+      'living-practice': 'https://synergify.com/silence/en/',
+      retreat: 'https://synergify.com/retreat/en/',
+      'one-to-one': 'https://synergify.com/one-to-one/en/',
+    })
+  })
+
   it('returns exactly the live non-self courses of the committed REGISTRY', () => {
     // Для tochka-sborki (единственный live-курс) это по-прежнему [] — dark-ship.
     const expected = REGISTRY.courses
