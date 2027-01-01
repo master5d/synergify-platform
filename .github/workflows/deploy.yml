@@ -36,6 +36,7 @@ jobs:
   # ── ai.synergify.com (course) ──────────────────────────────
   deploy-web:
     needs: check-retired-addresses
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -69,6 +70,7 @@ jobs:
   # ── master5d.github.io/ts-gitbook (зеркало для чтения, spec 2026-10-11) ──
   deploy-mirror:
     needs: check-retired-addresses
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     concurrency:
       group: deploy-mirror
@@ -199,6 +201,7 @@ jobs:
           echo "pack isolation ok"
 
   # ── synergify.com (Starseed Academy) ─────────────────────
+  # Manual run from a branch gives a Pages preview. Every other deploy job runs on main only.
   deploy-academy:
     needs: check-retired-addresses
     runs-on: ubuntu-latest
@@ -268,7 +271,7 @@ jobs:
         run: |
           npx wrangler pages deploy academy/out \
             --project-name=synergify-academy \
-            --branch=main \
+            --branch="$GITHUB_REF_NAME" \
             --commit-message="${{ github.sha }}"
 
   # ── synergify.com forms and mail logo (home Worker) ───────
@@ -276,6 +279,7 @@ jobs:
   # specific /api/subscribe and /api/circle routes must exist first.
   deploy-home:
     needs: check-retired-addresses
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -307,6 +311,7 @@ jobs:
 
   deploy-workers:
     needs: [check-retired-addresses, test-workers, deploy-home]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
