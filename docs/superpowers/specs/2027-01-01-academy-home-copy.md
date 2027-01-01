@@ -23,7 +23,8 @@ reader and is not a word-by-word translation. `[…]` = comes from a config.
 | Circle, no date | The date comes by letter. | Дата придёт письмом. |
 | Field | Where should we send the link? / Your email | Куда прислать ссылку? / Твой email |
 | Under the form | We write about the circle and nothing else. | Пишем только о круге. |
-| Form sent | Check your mail and confirm the address. | Загляни в почту и подтверди адрес. |
+| Form sent | Check your mail and confirm the address. No letter in five minutes? Look in your spam folder. | Загляни в почту и подтверди адрес. Письма нет пять минут? Проверь папку «Спам». |
+| Address confirmed | You are in. The link to the meeting will come by letter before the circle. | Ты в круге. Ссылка на встречу придёт письмом перед началом. |
 | Form error | That did not go through. Check the address and try again. | Не отправилось. Проверь адрес и попробуй ещё раз. |
 | Open today | The Silence Where You Can Hear: Eight steps of attention practice, honest about benefit and risk. | Тишина, в которой слышно: восемь шагов практики внимания, честно про пользу и риск. |
 | | A Retreat From Both Sides: For those who lead retreats and those who host them. | Ретрит с двух сторон: для тех, кто ведёт ретриты, и тех, кто их принимает. |

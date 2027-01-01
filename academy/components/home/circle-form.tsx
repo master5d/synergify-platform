@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { getDictionary, type Locale } from '../../lib/dictionaries'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+type Status = 'idle' | 'sending' | 'sent' | 'confirmed' | 'error'
 
 export function CircleForm({ locale }: { locale: Locale }) {
   const { circle: t, join } = getDictionary(locale).academy
@@ -12,6 +12,8 @@ export function CircleForm({ locale }: { locale: Locale }) {
   useEffect(() => {
     const result = new URLSearchParams(window.location.search).get('circle')
     if (result === 'ok') setStatus('sent')
+    // The confirmation page on the mail host sends people back here.
+    if (result === 'confirmed') setStatus('confirmed')
     if (result === 'invalid' || result === 'error') setStatus('error')
   }, [])
 
